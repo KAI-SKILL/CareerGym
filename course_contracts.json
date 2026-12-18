@@ -4953,7 +4953,7 @@
             "method": "execution",
             "criteria": [
               {
-                "observable": "记录Python版本、安装日志和起始失败；写自己的岗位目标与待确认政策。",
+                "observable": "记录Python版本、安装日志和起始失败；写下本次练习目标与需要确认的排班规则。",
                 "expected": "Python3.11/3.12；pip check无依赖冲突；最后入口明确NotImplementedError并非成功。；依赖安装需要网络；不安装到系统Python。"
               }
             ],
@@ -5481,7 +5481,7 @@
         {
           "id": "14_documentation",
           "handbook_phase": "14-documentation",
-          "goal": "代码可运行之外，招聘评审需要清楚的边界、证据和真实作者贡献。",
+          "goal": "代码可运行之外，项目评审需要清楚的边界、证据和真实作者贡献。",
           "learner_activity": "按本人实操填写贡献、来源和双语README，录制模型/失败/验证解释；简历只声明实际完成并核验的扩展。",
           "requirement_refs": [
             "Q101",

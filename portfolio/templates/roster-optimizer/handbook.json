@@ -4,12 +4,12 @@
   "title": "排班优化工程：合同、独立验证与真实CP-SAT",
   "title_en": "Roster engineering with independent verification and actual CP-SAT",
   "role_targets": [
-    "Optimization Engineer",
-    "Operations Research Engineer",
-    "Python Solver Engineer",
-    "RosterLab-style Optimization Route"
+    "OR-Tools",
+    "约束建模",
+    "CP-SAT",
+    "可行性验证"
   ],
-  "goal": "从空文件夹构建可重复的合成排班作品：明确规则/单位，先验证再建模，真实比较贪心、微枚举和OR-Tools，用独立多人覆盖任务展示自己的工程贡献。",
+  "goal": "把人员可用时间和覆盖要求写成约束，在小样本上比较贪心、枚举和求解器给出的方案。",
   "prerequisites": [
     "Python3.11/3.12、基础函数/字典/集合/异常；可查资料边做边学。",
     "从CareerGym解压根开始；安装依赖需要网络，后续合成算例可本地运行。",
@@ -85,7 +85,7 @@
         }
       ],
       "evidence": [
-        "记录Python版本、安装日志和起始失败；写自己的岗位目标与待确认政策。"
+        "记录Python版本、安装日志和起始失败；写下本次练习目标与需要确认的排班规则。"
       ],
       "learn": [
         "隔离环境、参考代码署名、源文件与生成证据边界。"
@@ -557,7 +557,7 @@
     {
       "id": "14-documentation",
       "title": "14｜双语README、贡献与面试解释",
-      "why": "代码可运行之外，招聘评审需要清楚的边界、证据和真实作者贡献。",
+      "why": "代码可运行之外，项目评审需要清楚的边界、证据和真实作者贡献。",
       "working_directory": "CareerGym/my_projects/roster-optimizer（保持此项目目录，除阶段15导出后显式切换）",
       "copy_files": [
         "README.md"

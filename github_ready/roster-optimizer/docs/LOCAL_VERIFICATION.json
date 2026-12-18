@@ -42,5 +42,6 @@
       "seconds": 0.064
     }
   ],
-  "meaning": "提供材料在此开发环境的真实验收；没有证明用户独立完成、真实业务收益或远端CI通过。"
+  "meaning": "提供材料在此开发环境的真实验收；没有证明用户独立完成、真实业务收益或远端CI通过。",
+  "scope_note": "Historical verification of the original reference. Run the project checks again after any source or fixture changes."
 }

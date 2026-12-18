@@ -2,15 +2,15 @@
   "kind": "provider_reference_engineering_observation",
   "learner_independent_work": false,
   "synthetic": true,
-  "observed_at_utc": "2026-11-16T08:07:55.358736+00:00",
+  "observed_at_utc": "2026-12-18T09:32:18.135467+00:00",
   "platform": "Linux",
-  "python": "3.12.14",
+  "python": "3.12.16",
   "tests": {
     "run": 19,
     "result": "passed"
   },
   "dataset": {
-    "dataset_sha256": "8807a9393042c1ca6895f1cdccf40da45d5066acd6527172c7cb36da3bbf8bf0",
+    "dataset_sha256": "cce3535409caf151418cb2305a33791b49a8176ad3640c3de1da44526e5be0b3",
     "rows": 900,
     "features": [
       "distance_km",
@@ -193,7 +193,7 @@
       "f1": 0.6844919786096256,
       "roc_auc": 0.7942376338602753,
       "average_precision": 0.7385557081712661,
-      "brier": 0.19397424492358376,
+      "brier": 0.19397424492358373,
       "confusion_matrix_tn_fp_fn_tp": [
         57,
         49,

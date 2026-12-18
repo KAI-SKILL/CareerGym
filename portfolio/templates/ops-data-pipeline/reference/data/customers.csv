@@ -1,6 +1,6 @@
 customer_id,name,region
-C001,Kauri Supplies,Auckland
-C002,Harbour Workshop,Auckland
-C003,South Island Studio,Canterbury
-C004,Capital Goods,Wellington
-C005,New Customer,Waikato
+C001,Atlas Supplies,Region_A
+C002,Mosaic Workshop,Region_A
+C003,Canvas Studio,Region_C
+C004,Delta Goods,Region_B
+C005,New Customer,Region_E

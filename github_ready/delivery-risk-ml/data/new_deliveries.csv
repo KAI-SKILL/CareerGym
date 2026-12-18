@@ -1,4 +1,4 @@
 order_id,order_date,distance_km,weight_kg,booked_hour,carrier_backlog,promised_days,service_level,region
-NEW-01,2026-07-01,35,2.4,9,4,3,standard,Auckland
-NEW-02,2026-07-02,780,18,19,59,1,express,Otago
+NEW-01,2026-07-01,35,2.4,9,4,3,standard,Region_A
+NEW-02,2026-07-02,780,18,19,59,1,express,Region_D
 NEW-03,2026-07-03,210,,14,25,2,standard,NewRegion

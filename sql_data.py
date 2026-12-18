@@ -24,7 +24,7 @@ CREATE TABLE order_items(item_id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL 
  product TEXT NOT NULL, qty INTEGER NOT NULL CHECK(qty>0), unit_price_cents INTEGER NOT NULL CHECK(unit_price_cents>=0));
 '''
 BASE = {
- 'customers': [[1,'阿林店','Auckland'],[2,'阿莫店','Hamilton'],[3,'陈记',None],[4,'吴记','Auckland']],
+ 'customers': [[1,'阿林店','City_A'],[2,'阿莫店','City_B'],[3,'陈记',None],[4,'吴记','City_A']],
  'orders': [[101,1,'paid'],[102,1,'paid'],[103,2,'paid'],[104,2,'cancelled'],[105,3,'pending']],
  'order_items': [[1001,101,'咖啡豆',2,1500],[1002,101,'滤纸',1,500],[1003,102,'纸杯',3,400],
                  [1004,103,'茶叶',1,2000],[1005,103,'杯子',2,600],[1006,103,'勺子',1,300],
@@ -38,7 +38,7 @@ TITLES = {
  'split_item': ('变化3：拆分同额明细','把1005数量改为1，新增1009：订单103、杯子、1件、600分。'),
  'same_name': ('变化4：两位客户同名','把客户2的姓名也改成阿林店；客户身份仍由编号区分。'),
  'all_pending': ('变化5：全部待支付','把所有订单改成pending，仍需保留每位客户。'),
- 'new_customer': ('变化6：新增未下单客户','新增客户5、新店、Dunedin；没有新增订单。'),
+ 'new_customer': ('变化6：新增未下单客户','新增客户5、新店、City_C；没有新增订单。'),
  'B': ('新需求B','从原始快照同时调整四条明细，并把105改为paid；请重新手算。'),
  'C': ('新需求C','客户重新编号和改名，104与105已支付，102的明细改变；请从空白查询开始。'),
 }
@@ -54,7 +54,7 @@ def dataset(snapshot_id):
     elif snapshot_id=='same_name': data['customers'][1][1]='阿林店'
     elif snapshot_id=='all_pending':
         for order in data['orders']: order[2]='pending'
-    elif snapshot_id=='new_customer': data['customers'].append([5,'新店','Dunedin'])
+    elif snapshot_id=='new_customer': data['customers'].append([5,'新店','City_C'])
     elif snapshot_id=='B':
         items[1001][3]=1;items[1003][3]=5;items[1005][3]=1;items[1006][4]=400;orders[105][2]='paid'
     elif snapshot_id=='C' or snapshot_id.startswith(('N-','H-')):

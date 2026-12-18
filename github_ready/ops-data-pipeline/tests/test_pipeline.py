@@ -135,7 +135,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_registry_cannot_be_replaced_silently(self):
         self.assertEqual(initialize(self.db,ROOT/'data/customers.csv')['status'],'already_initialized')
-        p=self.path/'customers.csv';p.write_text('customer_id,name,region\nC001,Changed,Auckland\n')
+        p=self.path/'customers.csv';p.write_text('customer_id,name,region\nC001,Changed,Region_A\n')
         with self.assertRaises(ContractError):initialize(self.db,p)
         self.assertEqual(self.query('SELECT COUNT(*) FROM customers')[0][0],5)
 

@@ -24,4 +24,4 @@ Possible résumé wording after genuine independent work and review:
 
 > Extended a guided Python/OR-Tools roster optimizer with [your actual independent feature]; compared integer-cost solutions against bounded enumeration and checked qualification, availability, coverage, overlap and count constraints on synthetic fixtures.
 
-Use only the features you implemented and can explain. Retain provider credit. Do not claim a production roster, RosterLab employment, cost savings, business adoption or regulatory compliance.
+Use only the features you implemented and can explain. Retain provider credit. Do not claim a production roster, employment, cost savings, business adoption or regulatory compliance.

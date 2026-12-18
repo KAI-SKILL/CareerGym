@@ -4,7 +4,7 @@
 <p class="note">Synthetic teaching data only. These measured scores do not establish real delivery performance or commercial impact. Repeated inspection turns a holdout into development data; use a new frozen dataset for a new claim.</p>
 <h2>Frozen evaluation</h2><p>Fit preprocessing and model on train only. Choose F1 threshold on validation only. Evaluate the final frozen model on the later holdout.</p>
 <table><thead><tr><th>Model</th><th>accuracy</th><th>precision</th><th>recall</th><th>f1</th><th>roc_auc</th><th>average_precision</th><th>brier</th></tr></thead><tbody><tr><th>Logistic regression — validation threshold</th><td>0.6722</td><td>0.5664</td><td>0.8649</td><td>0.6845</td><td>0.7942</td><td>0.7386</td><td>0.1940</td></tr><tr><th>Dummy prior — threshold 0.5</th><td>0.5889</td><td>undefined</td><td>0.0000</td><td>0.0000</td><td>0.5000</td><td>0.4111</td><td>0.2523</td></tr></tbody></table><p>Selected threshold: 0.15. Holdout confusion counts [TN, FP, FN, TP]: [57, 49, 10, 64].</p><h2>Dataset and split evidence</h2><pre>{
-  &quot;dataset_sha256&quot;: &quot;8807a9393042c1ca6895f1cdccf40da45d5066acd6527172c7cb36da3bbf8bf0&quot;,
+  &quot;dataset_sha256&quot;: &quot;cce3535409caf151418cb2305a33791b49a8176ad3640c3de1da44526e5be0b3&quot;,
   &quot;rows&quot;: 900,
   &quot;features&quot;: [
     &quot;distance_km&quot;,

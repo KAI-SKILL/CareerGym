@@ -50,7 +50,7 @@ class DataContractTests(unittest.TestCase):
 
     def test_duplicate_identity_rejected(self):
         with self.assertRaisesRegex(ValueError, "duplicate"):
-            load_data(self.changed("region", "Auckland", duplicate=True))
+            load_data(self.changed("region", "Region_A", duplicate=True))
 
     def test_label_must_match_completed_outcome(self):
         original = int(load_data(DATA).iloc[0].delayed)

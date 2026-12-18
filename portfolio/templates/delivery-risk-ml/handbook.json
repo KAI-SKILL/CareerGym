@@ -4,11 +4,12 @@
   "title": "配送延迟风险：从数据合同到批量预测交付",
   "title_en": "Delivery Risk ML: Temporal Evaluation and Batch Inference",
   "role_targets": [
-    "Junior Machine Learning Engineer",
-    "Data Scientist（入门岗位要求因雇主而异）",
-    "Python / Data Developer"
+    "scikit-learn",
+    "时间切分",
+    "特征处理",
+    "模型评估"
   ],
-  "goal": "真实训练一个可复现的表格分类模型，用时间与标签成熟度隔离、基线、验证阈值、保存重载和批量 CLI 建立可审查交付；明确教学复现与个人独立成果的边界。",
+  "goal": "按时间切分配送数据，只使用下单时可见的特征。用验证集选择阈值，再与基线模型比较。",
   "prerequisites": [
     "Python 3.11 或 3.12、终端和基本 Python；安装依赖时需要联网，无 GPU/API key。",
     "先打开终端并进入解压后的 CareerGym 根目录；第 01 阶段命令会创建 starter 并进入 my_projects/delivery-risk-ml，后续保持这个目录。不要提前重复 create；已有项目按第 01 阶段故障恢复跳过创建。Windows 通用工具使用 py -3，虚拟环境优先 py -3.12；POSIX 用 python3。",

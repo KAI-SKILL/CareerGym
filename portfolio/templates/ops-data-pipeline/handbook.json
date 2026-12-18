@@ -4,12 +4,12 @@
   "title": "运营数据管道：质量、事务与可追溯报告",
   "title_en": "Auditable operations data pipeline",
   "role_targets": [
-    "Data Analyst",
-    "BI / Reporting Analyst",
-    "Analytics Engineer",
-    "Junior Data Engineer"
+    "CSV 清洗",
+    "SQLite",
+    "增量导入",
+    "数据核对"
   ],
-  "goal": "从文件夹与数据契约开始，用合成订单构建可复跑的 Python/SQLite 管道，解释坏数据、修订与指标，并用独立历史截止功能形成可核验作品。",
+  "goal": "把客户和订单 CSV 导入 SQLite，隔离无效行，按订单的最新状态汇总已付款金额。",
   "prerequisites": [
     "Python 3.11+；终端可调用 python（Windows 也可用 py -3）或 python3。",
     "理解 Python 函数、字典、异常和基础 SQL SELECT/JOIN/GROUP BY；可边查边学。",
@@ -116,8 +116,8 @@
       ],
       "troubleshooting": [
         {
-          "symptom": "把 23500 当成 NZD 23500",
-          "fix": "字段单位是 cents，展示金额为 NZD 235.00；不要用 float 接受 12.50 这类输入。"
+          "symptom": "把 23500 分直接显示为 23500 个货币单位",
+          "fix": "每 100 分等于 1 个货币单位，23500 分应显示为 235.00；不要用 float 接受 12.50 这类输入。"
         }
       ],
       "evidence": [

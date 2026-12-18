@@ -1,0 +1,3 @@
+# Preserve byte-exact curriculum checks and generated CSV fixtures across checkouts.
+/docs/full_plan/** -text
+*.csv -text

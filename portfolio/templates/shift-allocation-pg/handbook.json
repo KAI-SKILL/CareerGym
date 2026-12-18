@@ -4,12 +4,12 @@
   "title": "真实PostgreSQL班次分配：事务、权限与并发",
   "title_en": "PostgreSQL Shift Allocation — atomicity, authorization and concurrency",
   "role_targets": [
-    "Backend Developer",
-    "Software Engineer",
-    "QA Automation Engineer",
-    "Data/Platform Engineer"
+    "PostgreSQL",
+    "事务",
+    "并发控制",
+    "权限校验"
   ],
-  "goal": "从未完成骨架逐阶段构建真实PG17/FastAPI服务，实测原子写入、可信权限与容量竞争，独立扩展后按标准交付GitHub作品。",
+  "goal": "模拟两个请求同时争抢最后一个名额，检查分配记录与事件是否一起写入。",
   "prerequisites": [
     "Python3.11+、基本JSON/函数/SQL",
     "本机PostgreSQL17与独立合成数据库；不使用生产库",

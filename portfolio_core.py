@@ -126,7 +126,7 @@ def catalog():
     from workspace import APP_VERSION
     guides = [load_guide(i) for i in PROJECTS]
     market_path = ROOT / 'portfolio' / 'market.json'
-    market = read_json(market_path) if market_path.exists() else {'summary': '岗位资料正在整理。', 'roles': [], 'sources': []}
+    market = read_json(market_path) if market_path.exists() else {'summary': '技能指南正在整理。', 'roles': [], 'sources': []}
     return {'schema_version': 1, 'version': APP_VERSION, 'projects': [
         {k: guide[k] for k in ('id', 'title', 'title_en', 'goal', 'role_targets')} |
         {'phases_count': len(guide['phases']), 'href': '/projects?project=' + guide['id'],

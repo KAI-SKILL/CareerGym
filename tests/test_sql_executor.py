@@ -17,7 +17,7 @@ class SqlExecutorTests(unittest.TestCase):
         self.path = Path(self.directory.name) / 'a #? snapshot.sqlite'
         with sqlite3.connect(self.path) as con:
             con.execute('CREATE TABLE customers(customer_id INTEGER PRIMARY KEY, name TEXT, city TEXT)')
-            con.executemany('INSERT INTO customers VALUES(?,?,?)', [(1, '甲', None), (2, '乙', 'Auckland')])
+            con.executemany('INSERT INTO customers VALUES(?,?,?)', [(1, '甲', None), (2, '乙', 'City_A')])
         self.digest = hashlib.sha256(self.path.read_bytes()).hexdigest()
 
     def tearDown(self):
@@ -31,7 +31,7 @@ class SqlExecutorTests(unittest.TestCase):
         r = self.run_query('SELECT customer_id, name, city FROM customers WHERE customer_id >= :threshold ORDER BY customer_id', threshold=1)
         self.assertEqual(r['status'], 'ok', r)
         self.assertEqual(r['columns'], ['customer_id', 'name', 'city'])
-        self.assertEqual(r['rows'], [[1, '甲', None], [2, '乙', 'Auckland']])
+        self.assertEqual(r['rows'], [[1, '甲', None], [2, '乙', 'City_A']])
         self.assertTrue(r['ordered'])
 
     def test_cte_and_correlated_query_are_allowed(self):

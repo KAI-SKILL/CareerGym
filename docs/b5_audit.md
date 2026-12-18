@@ -115,7 +115,7 @@ Python、SQL和Docker分场安排，不要求一次完成三课。每段观察�
 
 | 来源 | 本次采用的具体安排 | 适用限制 |
 |---|---|---|
-| Renkl, Atkinson & Maier（2000），[From Example Study to Problem Solving: Smooth Transitions Help Learning](https://www.psycharchives.org/en/item/869bfeac-4b1c-4114-9d44-bb61a198cfbe)，Freiburg研究报告140，DOI [10.23668/psycharchives.8816](https://doi.org/10.23668/psycharchives.8816) | 例题→部分撤去支架→独立组织，记录撤去每一层后的实际错误，而不是从填空突然跳到全空白；Python保留可查结构参考 | 原报告含现场及实验室研究，优势至少涉及近迁移；不能据此承诺所有领域、复杂长流程或远迁移。该档案为2000报告，不冒充2002期刊版本 |
+| Renkl, Atkinson & Maier（2000），[From Example Study to Problem Solving: Smooth Transitions Help Learning](https://www.psycharchives.org/en/item/869bfeac-4b1c-4114-9d44-bb61a198cfbe)，研究报告 140，DOI [10.23668/psycharchives.8816](https://doi.org/10.23668/psycharchives.8816) | 例题→部分撤去支架→独立组织，记录撤去每一层后的实际错误，而不是从填空突然跳到全空白；Python保留可查结构参考 | 原报告含现场及实验室研究，优势至少涉及近迁移；不能据此承诺所有领域、复杂长流程或远迁移。该档案为2000报告，不冒充2002期刊版本 |
 | Chi, de Leeuw, Chiu & LaVancher（1994），[Eliciting Self-Explanations Improves Understanding](https://education.asu.edu/sites/g/files/litvpz656/files/lcl/chideleeuwchiulavancher_2.pdf)，Cognitive Science 18:439–477，DOI [10.1207/s15516709cog1803_3](https://doi.org/10.1207/s15516709cog1803_3) | 在真实结果之后请学员解释原因，再用反例追问；理解证据与操作成功分栏，不把保存一段文字当理解认证 | 本研究是八年级学生学习人体循环系统文本，使用前后测、复杂问题和解释分析；不能直接推出本编程课程的效应量或有效性 |
 | GOV.UK Service Manual，[Using moderated usability testing](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing) | 采用明确且不透露解法的任务，主持人主要观察与倾听，先固定问题和目标用户，分段观察实际操作 | 官方实践指南，不是本产品学习效果实验；用来发现可用性问题，不用于证明学会知识或长期掌握 |
 

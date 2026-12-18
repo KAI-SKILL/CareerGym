@@ -18,10 +18,10 @@
 
 | customer_id | name | city |
 |---:|---|---|
-| 1 | 阿林店 | Auckland |
-| 2 | 阿莫店 | Hamilton |
+| 1 | 阿林店 | City_A |
+| 2 | 阿莫店 | City_B |
 | 3 | 陈记 | NULL |
-| 4 | 吴记 | Auckland |
+| 4 | 吴记 | City_A |
 
 `orders`：`order_id INTEGER PRIMARY KEY`；`customer_id` 为非空外键；`status` 为非空文本，只允许 paid、pending、cancelled。
 
@@ -119,7 +119,7 @@ ORDER BY order_id;
 
 5. 所有订单改成 pending：四位客户均为0单0分。
 
-6. 新增编号5、姓名新店、城市Dunedin的客户且无订单：多出 `(5,'新店',0,0)`。
+6. 新增编号5、姓名新店、城市为 City_C 的客户且无订单：多出 `(5,'新店',0,0)`。
 
 这组只记录 **“已有查询经变化验证”**（`existing_query_robustness`），至少包含未见的状态变化及行数/身份变化。它证明本次预测与现有查询的稳健性，不能证明能从空白组织新查询，也不共用“迁移通过”标签。
 

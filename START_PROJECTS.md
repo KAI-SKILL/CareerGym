@@ -17,7 +17,7 @@
 | my_projects/<项目> | 你创建后实际编辑的项目，不随课程提供个人完成记录 |
 | github_ready/<项目> | 本次提供的已验证参考源码交付副本；尚非你的独立成果 |
 | docs/github_delivery.md | 从学习项目到GitHub与简历的完整交付手册 |
-| docs/job_market_research.md | 岗位工作、工具、来源、有效性和限制 |
+| docs/job_market_research.md | 六个项目的训练目标、工具与验收方法 |
 | RELEASE.txt | 本版本实际完成项、测试结果、未验证环境 |
 
 课程网页不自动替你在电脑终端执行命令。GitHub上传以实际远端仓库与CI结果为准；只有配置文件不能称为已经上传或已通过CI。

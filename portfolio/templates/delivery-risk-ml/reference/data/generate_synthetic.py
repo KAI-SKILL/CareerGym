@@ -21,10 +21,10 @@ def generate(path):
             weight = round(rng.uniform(.1, 25), 2)
             hour, backlog = rng.randrange(6, 23), rng.randrange(0, 65)
             service = rng.choice(["standard", "standard", "express"])
-            region = rng.choice(["Auckland", "Wellington", "Canterbury", "Otago"])
+            region = rng.choice(["Region_A", "Region_B", "Region_C", "Region_D"])
             promise = 1 if service == "express" else rng.choice([2, 3, 4])
             logit = -4.4 + .002 * distance + .06 * backlog + .9 * (hour >= 16) + .015 * weight
-            logit += .3 * (service == "express") + .5 * (region in ["Canterbury", "Otago"]) - .15 * promise
+            logit += .3 * (service == "express") + .5 * (region in ["Region_C", "Region_D"]) - .15 * promise
             logit += .4 * (i >= 720)  # Explicit synthetic drift; no claim of real-world rates.
             delayed = int(rng.random() < 1 / (1 + math.exp(-logit)))
             actual = promise + rng.randrange(1, 5) if delayed else max(0, promise - rng.randrange(0, 3))

@@ -3,7 +3,7 @@
 
 ## 01 先选一个项目，不要同时混着做
 
-先按目标选一条路线：数据/预测做 ops-data-pipeline → delivery-risk-ml；测试/后端做 shift-quality-lab → support-ticket-api → shift-allocation-pg；优化在掌握 Python、规则和测试后进入 roster-optimizer。先完成一个项目自己的构建、验收和独立变更，再开下一个。路线表示学习依赖，不是岗位数量排名。
+先按目标选一条路线：数据/预测做 ops-data-pipeline → delivery-risk-ml；测试/后端做 shift-quality-lab → support-ticket-api → shift-allocation-pg；优化在掌握 Python、规则和测试后进入 roster-optimizer。先完成一个项目自己的构建、验收和独立变更，再开下一个。按已有基础选择起点，完成一项后再练习下一项。
 解压后的 portfolio/templates/<项目名>/starter 是起始材料，reference 是课程提供的完整参考，handbook.json 是逐步流程。你自己的工作放到 my_projects/<项目名>。github_ready/<项目名> 是本次制作时验证过的参考源码交付副本，便于查阅或从参考版开始；其中的功能不自动算作你的独立成果。
 本机浏览器的“项目实操”只展示步骤和代码。点下一步、复制命令、复制参考文件都不会产生已掌握标记。真正执行在你自己的终端中发生。
 
@@ -131,7 +131,7 @@ git clone https://github.com/YOUR_ACCOUNT/ops-data-pipeline.git
 ## 11 README、演示和简历怎么交
 
 每个仓库至少交：清楚的问题与范围、项目结构、可复制安装/运行命令、输入数据说明、真实测试方式、一个成功案例和一个失败案例、设计取舍、未完成项、来源与个人贡献。
-README开头让招聘者快速知道它做什么；建议录制2–3分钟演示：提出一个业务需求，运行实际命令，展示结果，再讲一个错误如何被挡住。这里是建议的演示长度，不代表已经录制。
+在 README 开头写明输入、处理过程和输出；建议录制2–3分钟演示：提出一个业务需求，运行实际命令，展示结果，再讲一个错误如何被挡住。这里是建议的演示长度，不代表已经录制。
 英文简历模板在每份手册cv字段中；只有完成相应工作后才可使用，并把数字替换为你自己的测量。ML的900行合成数据与F1属于教学实验，不能写成真实客户预测成效；SQLite项目不能改写成生产PostgreSQL经验；本地HTTP重启测试不能称为大规模并发验证。
 贡献记录中尚空白的部分保留未完成。一个能解释、能复现且做过独立改动的项目，比把六个参考仓库都叫作独立商业项目更有证据。
 
@@ -148,7 +148,7 @@ README开头让招聘者快速知道它做什么；建议录制2–3分钟演示
 
 ## 官方资料与检查日期
 
-检查日期：2026-11-16，Pacific/Auckland。命令与CI配置参考GitHub官方文档。云端动作版本以当前README为据，使用actions/checkout@v7与actions/setup-python@v7；自托管runner需要按官方要求更新。本项目使用GitHub托管runner。
+检查日期：2026-11-16。命令与CI配置参考GitHub官方文档。云端动作版本以当前README为据，使用actions/checkout@v7与actions/setup-python@v7；自托管runner需要按官方要求更新。本项目使用GitHub托管runner。
 
 
 - [GitHub CLI创建仓库](https://cli.github.com/manual/gh_repo_create)

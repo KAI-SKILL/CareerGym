@@ -4,11 +4,12 @@
   "title": "支持工单API：从需求、事务到可交接接口",
   "title_en": "Support Ticket API — contracts, transactions and delivery",
   "role_targets": [
-    "Backend Developer",
-    "Software Engineer",
-    "QA Automation Engineer"
+    "HTTP",
+    "接口设计",
+    "SQLite",
+    "集成测试"
   ],
-  "goal": "从未完成骨架逐步构建真实FastAPI/SQLite服务，核对输入、重试、版本冲突与审计，最后独立扩展并交付GitHub作品。",
+  "goal": "创建工单，记录编号，重启服务后按编号读取，再尝试查询一个不存在的编号。",
   "prerequisites": [
     "能在终端确定项目目录与Python解释器",
     "已接触Python函数、条件、JSON与SQL基本查询",

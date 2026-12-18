@@ -9,7 +9,7 @@ This is a provider-authored reference for guided building. It is not evidence th
 An operations analyst receives corrected order exports. How much paid order value is currently recorded, which rows were rejected, and can another person reproduce the result without double-counting a rerun?
 
 - Grain: one current order, identified by `order_id`; larger integer `revision` replaces the current state while old accepted versions remain.
-- Amounts: integer NZD cents. Only current `paid` orders contribute paid value; a zero-valued paid order still counts. `refunded` means fully refunded, not an additional negative order.
+- Amounts: integer cents. Only current `paid` orders contribute paid value; a zero-valued paid order still counts. `refunded` means fully refunded, not an additional negative order.
 - Batch contract: **one source; SHA-256 of exact file bytes is the batch identity**. Renaming a file does not create another batch. This is intentionally narrower than a multi-source `(source_system,batch_id)` protocol.
 - A same-order, same-revision, different-payload conflict rolls back the whole batch. Row field errors and unknown customers are quarantined with source lines.
 

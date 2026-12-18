@@ -26,15 +26,15 @@ class CatalogTests(unittest.TestCase):
         for domain in self.data['domains']:
             self.assertEqual(set(domain['requirement_ids']),set(domain['old_ids']))
 
-    def test_frozen_plan_files_keep_the_original_bytes(self):
+    def test_frozen_plan_files_match_skills_edition(self):
         expected={
-            'capability_domains_detail.md':'4148251f04e6153277ec2bbe956e0aca008866bbe4b78a250cfc7ec327b54723',
-            'capability_map.json':'9fdbaceb0eb379b3257b066b9376bcb1fffbbf7f6fe9dcf2929fcf2f4c991bd1',
-            'coverage_120_detail.md':'700d0b604325684c11cce864552ff158381bf182fd4527b6dc285ae1a0de17db',
+            'capability_domains_detail.md':'0c3125e2b6d0353fe3b8bf8fb3d463232240d5072ea80c087080b13adfb5c43f',
+            'capability_map.json':'bb857043d7a0b8628c65e639cbda9d46ba0376155892df3b2ab6ea2d0a637b5d',
+            'coverage_120_detail.md':'272dc40e22832735a1d70c6b724c15521f21f55991a3b4369221aa75f79ca109',
             'creation_execution_plan.md':'c4f88555b1aeba59b5e7eb55ca02582dcb04ac26f666852da8d4deb7b697a28f',
             'docker_pilot.md':'1cf572be1e8aed90ca5a768fe8af4b1eb2e0ade8862cd7c897263052392a4f45',
             'planning_validation.json':'aa83f436f04c615cff197cc46c92dc2c755d271333b696daa8afe511e0f85c1a',
-            'sql_pilot.md':'d3582a44122ca6d9b374265eaffa294e878f0af9939281da1e39d46d673407bf',
+            'sql_pilot.md':'a3904ce54b008f2e28adb49850ecef2200a0256a6f9e666e4e9c639f65a4cbd6',
         }
         for filename,digest in expected.items():
             self.assertEqual(hashlib.sha256((catalog.PLAN_PATH.parent/filename).read_bytes()).hexdigest(),digest,filename)

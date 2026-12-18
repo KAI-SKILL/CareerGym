@@ -75,7 +75,13 @@
       const title=href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(source.title || source.id || source.url)}</a>` : esc(source.title || source.id || '来源链接尚未提供');
       return title + (source.status ? ` <span class="small-note">（${esc(source.status)}）</span>` : '');
     };
-    return `${summary ? `<p>${esc(summary)}</p>` : ''}${market.as_of ? `<p class="small-note">研究日期：${esc(market.as_of)}${market.timezone ? ' · '+esc(market.timezone) : ''}</p>` : ''}${market.full_report_href === '/market' ? '<p><a class="secondary report-link" href="/market">查看完整岗位样本与研究说明 ↗</a></p>' : ''}<p class="small-note">这是岗位家族与实际工作内容的映射，不是按搜索结果数量计算的职位排名。招聘要求、资历和工具栈须逐条看来源。</p><div class="market-grid">${roles.map(role => `<article class="market-role"><h3>${esc(role.title || role.name || role.id || '')}</h3>${ul(role.work)}<h4>招聘中出现的工具与技能</h4>${tags(role.tools)}${list(role.project_ids).length ? `<p class="small-note">本批相关项目：${list(role.project_ids).map(esc).join(' · ')}</p>` : '<p class="small-note">本批项目仅覆盖部分能力；这类岗位的专项实操继续保留。</p>'}${list(role.source_ids).length ? `<p class="small-note">依据：${list(role.source_ids).map(id => {const item=sources.find(s=>s.id===id);return item ? sourceLink(item) : esc(id);}).join('；')}</p>` : ''}</article>`).join('')}</div>${list(market.limitations).length ? `<details class="market-sources"><summary>这些来源能说明什么，不能说明什么</summary>${ul(market.limitations)}</details>` : ''}${sources.length ? `<details class="market-sources"><summary>查看本批岗位研究来源</summary><ol>${sources.map(source => `<li>${sourceLink(source)}${source.date || source.accessed_at || source.retrieved_at ? ` <span class="small-note">${esc(source.date || source.accessed_at || source.retrieved_at)}</span>` : ''}</li>`).join('')}</ol></details>` : ''}`;
+    const cards = roles.map(role => {
+      const id = list(role.project_ids).find(slug);
+      const link = id ? `<a href="/projects?project=${id}#project-workbench">打开项目手册 →</a>` : '';
+      return `<article class="market-role"><h3>${esc(role.title || role.id)}</h3>${tags(role.tools)}${ul(role.work)}${link}</article>`;
+    }).join('');
+    const refs = sources.length ? `<details class="market-sources"><summary>延伸阅读</summary><ol>${sources.map(item=>`<li>${sourceLink(item)}</li>`).join('')}</ol></details>` : '';
+    return `<p>${esc(summary)}</p><p><a class="secondary report-link" href="/skills">查看技能指南 →</a></p><div class="market-grid">${cards}</div>${refs}`;
   }
 
   function createApp(env) {

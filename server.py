@@ -217,7 +217,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise AppError('not_found','接口不存在。',404)
             else:
                 relative=({'/sql':'sql.html','/sql/':'sql.html','/docker':'docker.html','/docker/':'docker.html',
-                           '/projects':'projects.html','/projects/':'projects.html','/market':'market.html','/market/':'market.html',
+                           '/projects':'projects.html','/projects/':'projects.html','/skills':'market.html','/skills/':'market.html','/market':'market.html','/market/':'market.html',
                            '/rules':'rules.html','/rules/':'rules.html','/git':'git.html','/git/':'git.html','/catalog':'catalog.html','/catalog/':'catalog.html'}.get(request.path)
                           or unquote(request.path).lstrip('/') or 'index.html')
                 path=(WEB_ROOT/relative).resolve()

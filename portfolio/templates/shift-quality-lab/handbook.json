@@ -4,11 +4,12 @@
   "title": "排班质量实验室：真实测试、调试、隔离与重构",
   "title_en": "Shift quality lab: testing, debugging and refactoring",
   "role_targets": [
-    "QA / Test Automation Engineer",
-    "Junior Python Developer",
-    "Data Quality Analyst"
+    "Python",
+    "pytest",
+    "边界测试",
+    "代码重构"
   ],
-  "goal": "从手算与assert到真实pytest红绿、可控故障、夹具隔离、合同重构和可审查独立粒度变更，交付可复跑合成班次CLI。",
+  "goal": "手算一组排班记录的有效工时，写出断言，再用故意出错的版本检查测试能否发现问题。",
   "prerequisites": [
     "Python3.11+、终端与Git；按两平台命令只在项目venv安装pytest9.2.0。",
     "能读字典/列表/函数即可开始；CSV、pytest、规划合同和Git内容检查在本项目显式引入。",

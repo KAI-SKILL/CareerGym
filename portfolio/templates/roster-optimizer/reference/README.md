@@ -2,7 +2,7 @@
 
 A runnable synthetic workforce-scheduling exercise for a solver-engineering portfolio. It translates a strict JSON rule contract into actual OR-Tools CP-SAT binary variables, verifies every returned schedule independently, and compares with a greedy heuristic and a tiny exhaustive enumerator. This is guided reference code; independent extension and human review remain learner work.
 
-面向 RosterLab 类优化工程岗位的练习：不只得到一张排班表，还要解释政策、约束、求解状态、反例、目标单位、数据血缘与交付证据。仅用合成数据，不代表某雇主系统、生产部署、真实收益或法规合规。
+本练习从排班规则出发，训练约束建模、求解结果解释和独立验证。完成排班后，说明目标函数的单位，并用反例检查约束。仅用合成数据，不代表某雇主系统、生产部署、真实收益或法规合规。
 
 ## Run from this project folder
 
