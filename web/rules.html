@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c3b">
+  <title>CareerGym · 把要求变成规则</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/rules.css">
+  <link rel="stylesheet" href="/feedback.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到规则学习内容</a>
+  <div class="app-shell rules-shell">
+    <aside class="sidebar" aria-label="规则课程导航">
+      <a class="brand course-home" href="/rules"><span class="brand-mark" aria-hidden="true">c<span>g</span></span><span>CareerGym<small>把知识变成能做的事</small></span></a>
+      <div class="course-links"><a href="/projects">项目实操与GitHub</a><a href="/catalog">完整课程地图</a><span aria-current="page">合同、决策与状态</span><a href="/">Python 文件练习</a><a href="/sql">SQL 三表查询</a><a href="/docker">Docker 故障实验</a><a href="/git">Git 提交与交接</a></div>
+      <div class="lesson-label">S02 · 三种基础活动</div>
+      <h2 class="sidebar-title">先说清楚，<br>再让代码照着做。</h2>
+      <nav id="navigation" aria-label="基础单元与任务"></nav>
+      <div class="sidebar-note"><span class="dot"></span><strong>规则、判断、真实运行</strong><p>合同与手算留作判断依据。代码实际运行，结果与理解分别记录。</p></div>
+      <button class="text-button sidebar-backup" id="export-state">下载本课学习记录 ↗</button>
+      <button class="text-button sidebar-backup" id="feedback-open">记录这一步的卡点 ↗</button>
+      <button class="text-button sidebar-backup" id="browser-backups">取回浏览器备用草稿 ↗</button>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar"><div class="breadcrumb">规则工作台 <span>/</span><span id="stage-name">正在打开</span></div><div class="save-indicator" id="save-status" role="status"><span class="dot"></span>正在连接本机</div></header>
+      <div id="notice" class="notice" role="alert" hidden></div>
+      <div id="recovery" class="recovery" hidden></div>
+      <main id="main" tabindex="-1"><div class="loading"><span class="spinner"></span><h1>正在打开规则工作台</h1><p>读取自己的草稿与每次真实结果。</p></div></main>
+      <footer class="footer"><span>写清规则，不等于写对代码；跑通，也不等于已经理解。</span><button class="text-button" id="environment-button">查看实际运行环境</button></footer>
+    </div>
+  </div>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><h2 id="dialog-title"></h2><button class="icon-button" id="close-dialog" aria-label="关闭详情">×</button></div><div id="dialog-content"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/common.js" defer></script>
+  <script src="/feedback.js" defer></script>
+  <script src="/rules.js" defer></script>
+</body>
+</html>

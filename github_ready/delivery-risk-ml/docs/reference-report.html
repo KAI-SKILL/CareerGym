@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery Risk — Evaluation</title><style>body{font:18px/1.6 system-ui;background:#f5f5ef;color:#173b39;margin:32px auto;max-width:1100px;padding:20px}table{border-collapse:collapse;display:block;overflow:auto;background:white}th,td{padding:12px;border:1px solid #ccd6d0;text-align:left}code,pre{background:#e5ebe3;padding:12px;overflow:auto}h1{font-size:36px}.note{border-left:5px solid #bd9540;padding:12px}</style>
+<h1>Delivery Risk: a reproducible synthetic-data experiment</h1>
+<p class="note">Synthetic teaching data only. These measured scores do not establish real delivery performance or commercial impact. Repeated inspection turns a holdout into development data; use a new frozen dataset for a new claim.</p>
+<h2>Frozen evaluation</h2><p>Fit preprocessing and model on train only. Choose F1 threshold on validation only. Evaluate the final frozen model on the later holdout.</p>
+<table><thead><tr><th>Model</th><th>accuracy</th><th>precision</th><th>recall</th><th>f1</th><th>roc_auc</th><th>average_precision</th><th>brier</th></tr></thead><tbody><tr><th>Logistic regression — validation threshold</th><td>0.6722</td><td>0.5664</td><td>0.8649</td><td>0.6845</td><td>0.7942</td><td>0.7386</td><td>0.1940</td></tr><tr><th>Dummy prior — threshold 0.5</th><td>0.5889</td><td>undefined</td><td>0.0000</td><td>0.0000</td><td>0.5000</td><td>0.4111</td><td>0.2523</td></tr></tbody></table><p>Selected threshold: 0.15. Holdout confusion counts [TN, FP, FN, TP]: [57, 49, 10, 64].</p><h2>Dataset and split evidence</h2><pre>{
+  &quot;dataset_sha256&quot;: &quot;8807a9393042c1ca6895f1cdccf40da45d5066acd6527172c7cb36da3bbf8bf0&quot;,
+  &quot;rows&quot;: 900,
+  &quot;features&quot;: [
+    &quot;distance_km&quot;,
+    &quot;weight_kg&quot;,
+    &quot;booked_hour&quot;,
+    &quot;carrier_backlog&quot;,
+    &quot;promised_days&quot;,
+    &quot;service_level&quot;,
+    &quot;region&quot;
+  ],
+  &quot;excluded_post_outcome&quot;: [
+    &quot;actual_transit_days&quot;,
+    &quot;delayed&quot;,
+    &quot;label_available_at&quot;
+  ],
+  &quot;splits&quot;: {
+    &quot;train&quot;: {
+      &quot;rows&quot;: 535,
+      &quot;start&quot;: &quot;2024-01-01&quot;,
+      &quot;end&quot;: &quot;2025-06-19&quot;,
+      &quot;window_rows&quot;: 540,
+      &quot;label_cutoff&quot;: &quot;2025-06-23&quot;,
+      &quot;waiting_for_labels&quot;: [
+        &quot;SYN-0534&quot;,
+        &quot;SYN-0537&quot;,
+        &quot;SYN-0538&quot;,
+        &quot;SYN-0539&quot;,
+        &quot;SYN-0540&quot;
+      ],
+      &quot;positive&quot;: 166,
+      &quot;negative&quot;: 369
+    },
+    &quot;validation&quot;: {
+      &quot;rows&quot;: 177,
+      &quot;start&quot;: &quot;2025-06-24&quot;,
+      &quot;end&quot;: &quot;2025-12-17&quot;,
+      &quot;window_rows&quot;: 180,
+      &quot;label_cutoff&quot;: &quot;2025-12-20&quot;,
+      &quot;waiting_for_labels&quot;: [
+        &quot;SYN-0718&quot;,
+        &quot;SYN-0719&quot;,
+        &quot;SYN-0720&quot;
+      ],
+      &quot;positive&quot;: 59,
+      &quot;negative&quot;: 118
+    },
+    &quot;holdout&quot;: {
+      &quot;rows&quot;: 180,
+      &quot;start&quot;: &quot;2025-12-21&quot;,
+      &quot;end&quot;: &quot;2026-06-18&quot;,
+      &quot;window_rows&quot;: 180,
+      &quot;label_cutoff&quot;: &quot;2026-07-01&quot;,
+      &quot;waiting_for_labels&quot;: [],
+      &quot;positive&quot;: 74,
+      &quot;negative&quot;: 106
+    }
+  }
+}</pre><h2>What to explain in a review</h2><ul><li>Why actual_transit_days and delayed never enter features.</li><li>Why the imputation median uses training rows only.</li><li>Which errors matter, and how a different threshold changes them.</li><li>Why synthetic scores cannot justify production deployment.</li></ul></html>

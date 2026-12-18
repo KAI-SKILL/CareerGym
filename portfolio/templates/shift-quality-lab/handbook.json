@@ -1,0 +1,736 @@
+{
+  "schema_version": 1,
+  "id": "shift-quality-lab",
+  "title": "排班质量实验室：真实测试、调试、隔离与重构",
+  "title_en": "Shift quality lab: testing, debugging and refactoring",
+  "role_targets": [
+    "QA / Test Automation Engineer",
+    "Junior Python Developer",
+    "Data Quality Analyst"
+  ],
+  "goal": "从手算与assert到真实pytest红绿、可控故障、夹具隔离、合同重构和可审查独立粒度变更，交付可复跑合成班次CLI。",
+  "prerequisites": [
+    "Python3.11+、终端与Git；按两平台命令只在项目venv安装pytest9.2.0。",
+    "能读字典/列表/函数即可开始；CSV、pytest、规划合同和Git内容检查在本项目显式引入。",
+    "从CareerGym解压根create+cd；phase03/04的--replace-with-backup只为starter替换，先核对并保留备份。"
+  ],
+  "provider_supplied": [
+    "完整reference实现、故障注入工具、固定合成数据、手算基准、pytest与16阶段手册。",
+    "提供者材料、运行/导出/发布都不自动证明学习者独立实现或掌握。"
+  ],
+  "learner_work": [
+    "独立手算、定位缺陷最小层、解释第二次调用生命周期、写真实红绿与修复diff。",
+    "逐层重构并保留每一步行为/失败语义证据；说明fixture隔离和失败产物边界。",
+    "独立实现公司/站点唯一员工指标，提交未实现时失败/实现后通过的测试和review。",
+    "亲自写贡献、限制、英文演示和实际GitHub链接，不虚构生产或业务收益。"
+  ],
+  "deliverables": [
+    "完整项目文件夹、双语README、AUTHORSHIP、来源和配置模板。",
+    "CLI业务JSON、手算表、缺陷工单、最小修复diff、真实pytest/JUnit与隔离证据。",
+    "纯核心/CSV适配/报告分层、冻结旧SQL聚合对照和独立粒度变更。",
+    "人工review后的GitHub源码与实际CI链接（执行后才填写）。"
+  ],
+  "phases": [
+    {
+      "id": "01-intake",
+      "title": "01｜从解压根建立项目与起始失败",
+      "why": "先确认目录、解释器和署名，真实看到starter未实现，防止把复制材料当自己的实现。",
+      "working_directory": "CareerGym 解压根目录，然后进入 my_projects/shift-quality-lab",
+      "copy_files": [
+        "AUTHORSHIP.md",
+        "requirements.txt",
+        ".gitignore",
+        "docs/MY_CONTRIBUTIONS.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 tools/portfolio.py create shift-quality-lab --dest my_projects/shift-quality-lab",
+          "Set-Location my_projects/shift-quality-lab",
+          "py -3 -m venv .venv",
+          "py -3 ../../tools/portfolio.py apply --project . --phase 01-intake",
+          ".\\.venv\\Scripts\\python.exe --version",
+          "git --version",
+          ".\\.venv\\Scripts\\python.exe -m shift_quality"
+        ],
+        "posix": [
+          "python3 tools/portfolio.py create shift-quality-lab --dest my_projects/shift-quality-lab",
+          "cd my_projects/shift-quality-lab",
+          "python3 -m venv .venv",
+          "python3 ../../tools/portfolio.py apply --project . --phase 01-intake",
+          "./.venv/bin/python --version",
+          "git --version",
+          "./.venv/bin/python -m shift_quality"
+        ]
+      },
+      "expected": [
+        "处于解压根运行create，再进入my_projects/shift-quality-lab；项目隔离venv已创建。",
+        "最后python -m shift_quality必须抛NotImplementedError并返回非零，这是预期起点。",
+        "Git可用；依赖未装入系统Python。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "create提示目标已存在",
+          "fix": "保留已有项目，使用新目录名；不得直接删掉独立工作。"
+        },
+        {
+          "symptom": "Windows找不到py",
+          "fix": "安装Python3.11+或使用已确认的python替代py -3，随后明确使用项目venv路径。"
+        }
+      ],
+      "evidence": [
+        "记录Python/Git版本、起始失败退出码；在贡献记录中写明提供者与自己的责任。"
+      ],
+      "learn": [
+        "解压根、项目根、venv各自位置；不需要激活环境。"
+      ]
+    },
+    {
+      "id": "02-contract",
+      "title": "02｜收取合成CSV并手算规则",
+      "why": "先给正确答案独立来源，再让程序计算。",
+      "working_directory": "my_projects/shift-quality-lab",
+      "copy_files": [
+        "fixtures/shifts.csv",
+        "docs/contract.md",
+        "docs/hand-calculated-cases.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 02-contract",
+          ".\\.venv\\Scripts\\python.exe -c \"from pathlib import Path; print(Path('fixtures/shifts.csv').read_text(encoding='utf-8'))\"",
+          ".\\.venv\\Scripts\\python.exe -c \"from pathlib import Path; print(Path('docs/hand-calculated-cases.md').read_text(encoding='utf-8'))\""
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 02-contract",
+          "./.venv/bin/python -c \"from pathlib import Path; print(Path('fixtures/shifts.csv').read_text(encoding='utf-8'))\"",
+          "./.venv/bin/python -c \"from pathlib import Path; print(Path('docs/hand-calculated-cases.md').read_text(encoding='utf-8'))\""
+        ]
+      },
+      "expected": [
+        "自行先手算9逻辑记录、5接受、4拒绝、135完成分钟；取消90分钟不计入。",
+        "说明第2条逻辑记录跨物理3–4行，空物理10行仍拒绝；同员工不同班次接收。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "数出10条记录或225分钟",
+          "fix": "回查引号跨行和取消口径，别用split逗号或总分钟代替合同。"
+        }
+      ],
+      "evidence": [
+        "自己的逐行处置表、独立预期、输入顺序变化的预测。"
+      ],
+      "learn": [
+        "文件协议、记录粒度、状态严格性、先校验再去重。"
+      ]
+    },
+    {
+      "id": "03-assertions",
+      "title": "03｜纯函数与五个独立assert",
+      "why": "在引入框架前建立能真的失败的最小验收。",
+      "working_directory": "my_projects/shift-quality-lab",
+      "copy_files": [
+        "shift_quality/__init__.py",
+        "shift_quality/domain.py",
+        "shift_quality/report.py",
+        "shift_quality/presentation.py",
+        "tools/basic_assertions.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 03-assertions --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe tools/basic_assertions.py"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 03-assertions --replace-with-backup",
+          "./.venv/bin/python tools/basic_assertions.py"
+        ]
+      },
+      "expected": [
+        "5个独立基准场景通过且退出0；核心无文件/数据库/键盘/跨调用状态。",
+        "--replace-with-backup只替换starter __init__，先比较并保留.careergym备份；reference提供代码不是个人完成。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "apply冲突",
+          "fix": "不要无脑覆盖自己的实现；本阶段只为初始TODO给备份替换，核对备份内容。"
+        },
+        {
+          "symptom": "assert只比较函数与自身",
+          "fix": "改成手算字面预期，例如非法后合法同号必须接受30分钟。"
+        }
+      ],
+      "evidence": [
+        "五个预期的推导、实际0退出码；解释核心与中文展示为何共用事实。"
+      ],
+      "learn": [
+        "参数/返回值、无副作用、独立oracle、错误码与展示分离。"
+      ]
+    },
+    {
+      "id": "04-csv-cli",
+      "title": "04｜CSV/BOM适配、CLI与原子报告",
+      "why": "把纯核心连接到可交付文件工单，区分业务拒绝与文件失败。",
+      "working_directory": "my_projects/shift-quality-lab",
+      "copy_files": [
+        "shift_quality/parser.py",
+        "shift_quality/cli.py",
+        "shift_quality/__main__.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 04-csv-cli --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m shift_quality --help",
+          ".\\.venv\\Scripts\\python.exe -m shift_quality --input fixtures/shifts.csv --output artifacts/report.json",
+          ".\\.venv\\Scripts\\python.exe -m shift_quality --input fixtures/shifts.csv --output artifacts/report.json",
+          ".\\.venv\\Scripts\\python.exe -m shift_quality --input fixtures/shifts.csv --output artifacts/report.json --overwrite"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 04-csv-cli --replace-with-backup",
+          "./.venv/bin/python -m shift_quality --help",
+          "./.venv/bin/python -m shift_quality --input fixtures/shifts.csv --output artifacts/report.json",
+          "./.venv/bin/python -m shift_quality --input fixtures/shifts.csv --output artifacts/report.json",
+          "./.venv/bin/python -m shift_quality --input fixtures/shifts.csv --output artifacts/report.json --overwrite"
+        ]
+      },
+      "expected": [
+        "首个报告退出0，stdout只有JSON、stderr accepted=5 rejected=4。第二次同名未授权覆盖退出2且旧字节不变；显式overwrite再成功。",
+        "启动TODO备份后被替换；仍禁止输出指向输入。独立JSON解析器能重新读取报告。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "第二次输出冲突",
+          "fix": "这是正确保护；确认需要后加--overwrite或换新文件名，不删除输入。"
+        },
+        {
+          "symptom": "文件缺列/不存在",
+          "fix": "根据stderr MISSING_COLUMNS/READ_ERROR修输入路径或表头，不更改清洗规则。"
+        }
+      ],
+      "evidence": [
+        "stdout/stderr分开保留、三个退出码、原始CSV前后哈希、实际JSON。"
+      ],
+      "learn": [
+        "utf-8-sig、csv.reader、逻辑/物理行定位、create-if-absent和原子发布边界。"
+      ]
+    },
+    {
+      "id": "05-pytest",
+      "title": "05｜引入真实pytest并保留早期反例",
+      "why": "把已知assert变成可定位的自动测试，类型和边界参数化而不互相抄答案。",
+      "working_directory": "my_projects/shift-quality-lab",
+      "copy_files": [
+        "pytest.ini",
+        "tests/conftest.py",
+        "tests/test_domain.py",
+        "tests/test_parser.py",
+        "tests/test_cli.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 05-pytest",
+          ".\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt",
+          ".\\.venv\\Scripts\\python.exe -m pytest --version",
+          ".\\.venv\\Scripts\\python.exe -m pytest -q tests/test_domain.py tests/test_parser.py tests/test_cli.py --junitxml=artifacts/evidence/phase05.xml"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 05-pytest",
+          "./.venv/bin/python -m pip install -r requirements.txt",
+          "./.venv/bin/python -m pytest --version",
+          "./.venv/bin/python -m pytest -q tests/test_domain.py tests/test_parser.py tests/test_cli.py --junitxml=artifacts/evidence/phase05.xml"
+        ]
+      },
+      "expected": [
+        "安装的是本项目venv的pytest9.2.0；真实测试退出0且无skip/error。",
+        "验证空/BOM/换行/重复/未知状态/先非法后合法/输入不变/取消/已有输出。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "No module named pytest",
+          "fix": "用同一个.venv解释器执行pip install，不安装到系统Python。"
+        },
+        {
+          "symptom": "pytest从解压根执行报import错误",
+          "fix": "先cd到my_projects/shift-quality-lab，使用python -m pytest。"
+        }
+      ],
+      "evidence": [
+        "pytest版本、JUnit、真实日志；逐条解释参数化类型边界。"
+      ],
+      "learn": [
+        "发现/断言/失败/收集错误的不同语义；测试不得自己生成预期。"
+      ]
+    },
+    {
+      "id": "06-dedup-defect",
+      "title": "06｜注入提前去重错误并修复",
+      "why": "证明验收真的能抓错，不把全绿等同测试有效。",
+      "working_directory": "my_projects/shift-quality-lab",
+      "copy_files": [
+        "tools/run_mutant.py",
+        "docs/defect-workbook.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 06-dedup-defect",
+          ".\\.venv\\Scripts\\python.exe tools/run_mutant.py early-dedup --basic",
+          ".\\.venv\\Scripts\\python.exe tools/run_mutant.py early-dedup",
+          ".\\.venv\\Scripts\\python.exe tools/basic_assertions.py"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 06-dedup-defect",
+          "./.venv/bin/python tools/run_mutant.py early-dedup --basic",
+          "./.venv/bin/python tools/run_mutant.py early-dedup",
+          "./.venv/bin/python tools/basic_assertions.py"
+        ]
+      },
+      "expected": [
+        "前两条命令各真实退出1，basic AssertionError与pytest失败均指向非法后合法同号。",
+        "最后正确reference退出0；runtime/mutants中独立副本及日志保留，原源码不改。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "失败退出2或没有pytest",
+          "fix": "这不是成功发现缺陷，是环境/收集错误；先修环境再获得真正断言失败1。"
+        }
+      ],
+      "evidence": [
+        "实际失败日志/退出码、最小两行输入、自己的副本最小diff与恢复后绿日志。"
+      ],
+      "learn": [
+        "seen生命周期与校验顺序；不要修改断言来迎合坏实现。"
+      ]
+    },
+    {
+      "id": "07-status-defect",
+      "title": "07｜从调用关系定位空状态被当完成",
+      "why": "运行反例后找错误层，只改负责规则的最小位置。",
+      "working_directory": "my_projects/shift-quality-lab",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 07-status-defect",
+          ".\\.venv\\Scripts\\python.exe tools/run_mutant.py empty-status",
+          ".\\.venv\\Scripts\\python.exe -m pytest -q tests/test_domain.py::test_empty_status_is_rejected",
+          ".\\.venv\\Scripts\\python.exe tools/basic_assertions.py"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 07-status-defect",
+          "./.venv/bin/python tools/run_mutant.py empty-status",
+          "./.venv/bin/python -m pytest -q tests/test_domain.py::test_empty_status_is_rejected",
+          "./.venv/bin/python tools/basic_assertions.py"
+        ]
+      },
+      "expected": [
+        "mutant退出1，空状态没有被拒绝；正确reference目标测试和旧反例退出0。",
+        "自己按工作单修临时副本默认completed那一处，保留最小修复diff。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "想把parser/CLI全部重写",
+          "fix": "追踪CLI→parser→report→domain；错误是domain默认值，只修该层再跑回归。"
+        }
+      ],
+      "evidence": [
+        "触发/观察/预期/根因/影响范围的完整缺陷工单。"
+      ],
+      "learn": [
+        "最小复现、traceback定位、层间职责、回归范围。"
+      ]
+    },
+    {
+      "id": "08-lifecycle-defect",
+      "title": "08｜仅第二次调用失败的对象生命周期",
+      "why": "单次演示会漏掉跨调用污染，需要真实重复调用与输入缩减。",
+      "working_directory": "my_projects/shift-quality-lab",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 08-lifecycle-defect",
+          ".\\.venv\\Scripts\\python.exe tools/run_mutant.py cross-call",
+          ".\\.venv\\Scripts\\python.exe -m pytest -q tests/test_domain.py::test_no_cross_call_state_and_input_unchanged"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 08-lifecycle-defect",
+          "./.venv/bin/python tools/run_mutant.py cross-call",
+          "./.venv/bin/python -m pytest -q tests/test_domain.py::test_no_cross_call_state_and_input_unchanged"
+        ]
+      },
+      "expected": [
+        "mutant第一次60分钟正常、第二次错误拒绝，pytest真实退出1；正确版本两次各60分钟退出0。",
+        "自己把输入翻倍故障缩成两次单行调用，定位_SHARED_SEEN而不是笼统缓存。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "改成每次不同shift_id后通过",
+          "fix": "这会隐藏缺陷；保留同输入第二次调用，改可变set的生命周期。"
+        }
+      ],
+      "evidence": [
+        "两次调用独立预期、缩小过程、状态对象位置、修复后原输入未变证据。"
+      ],
+      "learn": [
+        "模块状态、局部状态、深复制、重复调用等价。"
+      ]
+    },
+    {
+      "id": "09-planning",
+      "title": "09｜新增规划合同与六类缺岗边界",
+      "why": "需求、容量、分配状态是新模型，不能偷换为已完成工时。",
+      "working_directory": "my_projects/shift-quality-lab",
+      "copy_files": [
+        "shift_quality/planning.py",
+        "fixtures/planning.json",
+        "tests/test_planning.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 09-planning",
+          ".\\.venv\\Scripts\\python.exe -m pytest -q tests/test_planning.py",
+          ".\\.venv\\Scripts\\python.exe tools/run_mutant.py shortage-boundary",
+          ".\\.venv\\Scripts\\python.exe -m pytest -q tests/test_domain.py tests/test_planning.py"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 09-planning",
+          "./.venv/bin/python -m pytest -q tests/test_planning.py",
+          "./.venv/bin/python tools/run_mutant.py shortage-boundary",
+          "./.venv/bin/python -m pytest -q tests/test_domain.py tests/test_planning.py"
+        ]
+      },
+      "expected": [
+        "六类手算+恰好满足边界通过；shortage-boundary错误版本退出1，完整正确版本仍0。",
+        "超需求允许但超容量快照feasible=false且状态写入拒绝；取消恢复沿用同assignment_id。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "超需求也拒绝或规划分钟加入135",
+          "fix": "回查required_headcount与capacity、planning与actual的两个独立合同。"
+        }
+      ],
+      "evidence": [
+        "六类独立边界表、红绿日志、恢复同ID与容量拒绝的输入不变证明。"
+      ],
+      "learn": [
+        "独立业务模型、真正整数、有效active计数、每日上限480/481的后续转移设计。"
+      ]
+    },
+    {
+      "id": "10-fixtures",
+      "title": "10｜两家站点夹具、嵌套隔离与私有路径",
+      "why": "固定合成数据让错误可重复，每个测试拿到自己的可变对象。",
+      "working_directory": "my_projects/shift-quality-lab",
+      "copy_files": [
+        "tests/test_isolation.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 10-fixtures",
+          ".\\.venv\\Scripts\\python.exe -m pytest -q tests/test_isolation.py"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 10-fixtures",
+          "./.venv/bin/python -m pytest -q tests/test_isolation.py"
+        ]
+      },
+      "expected": [
+        "deepcopy嵌套review和sites不串扰，两站点分别60/30分钟且各拒绝1条。",
+        "并发测试各有独立目录，受控操作失败只清理自己临时目录，旁边do-not-delete保持。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "浅拷贝后嵌套列表仍串",
+          "fix": "画出对象引用，再改为factory每次deepcopy；不要加sleep掩盖。"
+        }
+      ],
+      "evidence": [
+        "自己的fixture解释、嵌套变更前后、并发路径不同、失败后邻居文件保留。"
+      ],
+      "learn": [
+        "function scope、factory、tmp_path、TemporaryDirectory、最小清理范围。"
+      ]
+    },
+    {
+      "id": "11-isolation-runs",
+      "title": "11｜单独、全套、反序真实运行",
+      "why": "同一个断言在不同上下文必须保持意义；终验会把每个收集用例逐一单独跑。",
+      "working_directory": "my_projects/shift-quality-lab",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 11-isolation-runs",
+          ".\\.venv\\Scripts\\python.exe -m pytest -q tests/test_isolation.py::test_fresh_fixture_remains_clean --junitxml=artifacts/evidence/phase11-single.xml",
+          ".\\.venv\\Scripts\\python.exe -m pytest -q --junitxml=artifacts/evidence/phase11-full.xml",
+          ".\\.venv\\Scripts\\python.exe -m pytest -q --reverse-order --junitxml=artifacts/evidence/phase11-reverse.xml"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 11-isolation-runs",
+          "./.venv/bin/python -m pytest -q tests/test_isolation.py::test_fresh_fixture_remains_clean --junitxml=artifacts/evidence/phase11-single.xml",
+          "./.venv/bin/python -m pytest -q --junitxml=artifacts/evidence/phase11-full.xml",
+          "./.venv/bin/python -m pytest -q --reverse-order --junitxml=artifacts/evidence/phase11-reverse.xml"
+        ]
+      },
+      "expected": [
+        "三次实际退出0，无skip/error；顺序改变不会改变业务结果。",
+        "pytest可能保留近期临时根用于诊断，不代表复用；每次tmp_path唯一，最终verify还会真实失败留文件后再跑新测试。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "只整套能通过或改序失败",
+          "fix": "检查共享列表/文件名/模块状态；找被前一个测试悄悄准备的前置，不靠等待。"
+        }
+      ],
+      "evidence": [
+        "三份JUnit和真实退出码；自己的共享状态排查清单；数据库fixture转移原则（每测试事务或独立库，不在此阶段提供DB实现）。"
+      ],
+      "learn": [
+        "测试顺序独立、显式依赖、随机性与固定数据、残留产物隔离。"
+      ]
+    },
+    {
+      "id": "12-refactor",
+      "title": "12｜冻结CSV/SQLite长脚本并逐层重构",
+      "why": "先保存可核对行为，再改变内部职责，旧命令/字段/错误不能漂移。",
+      "working_directory": "my_projects/shift-quality-lab",
+      "copy_files": [
+        "legacy/report_v0.py",
+        "fixtures/expected_report.json",
+        "tests/test_refactor.py",
+        "docs/refactor-workbook.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 12-refactor",
+          ".\\.venv\\Scripts\\python.exe legacy/report_v0.py --input fixtures/shifts.csv --output artifacts/legacy-report.json --overwrite",
+          ".\\.venv\\Scripts\\python.exe -m pytest -q tests/test_refactor.py tests/test_parser.py tests/test_domain.py tests/test_cli.py"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 12-refactor",
+          "./.venv/bin/python legacy/report_v0.py --input fixtures/shifts.csv --output artifacts/legacy-report.json --overwrite",
+          "./.venv/bin/python -m pytest -q tests/test_refactor.py tests/test_parser.py tests/test_domain.py tests/test_cli.py"
+        ]
+      },
+      "expected": [
+        "legacy真SQLite聚合与新纯函数各自匹配手算golden135分钟；空/缺列相同错误码/退出2。",
+        "自己在实验副本每拆一层保留diff并跑相关测试；提供after材料不替代自己的重构活动。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "只比较两个程序但都可能错",
+          "fix": "同时对照手写golden和独立边界；不要从被测实现重新生成golden。"
+        }
+      ],
+      "evidence": [
+        "重构前后JSON及失败语义、每一步diff/日志、何处可替换/何处不抽象说明。"
+      ],
+      "learn": [
+        "parser/domain/report依赖边界、SQL聚合移除对照、CSV/内存两入口；完整SQL工单和HTTP入口仍属后续。"
+      ]
+    },
+    {
+      "id": "13-repository-boundary",
+      "title": "13｜配置模板与真实Git内容红红绿",
+      "why": "ignore不是删除历史，更不是内容审查；只用显然无效的训练标记。",
+      "working_directory": "my_projects/shift-quality-lab",
+      "copy_files": [
+        ".env.example",
+        "tools/check_repository.py",
+        "tools/repository_exercise.py",
+        "tests/test_repository.py",
+        "docs/repository-boundary.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 13-repository-boundary",
+          ".\\.venv\\Scripts\\python.exe tools/repository_exercise.py",
+          ".\\.venv\\Scripts\\python.exe -m pytest -q tests/test_repository.py"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 13-repository-boundary",
+          "./.venv/bin/python tools/repository_exercise.py",
+          "./.venv/bin/python -m pytest -q tests/test_repository.py"
+        ]
+      },
+      "expected": [
+        "实际临时Git仓库scanner退出1/1/0：tracked即使后加ignore仍发现，工作文件改净但index仍旧也发现，更新index后才绿。",
+        "测试不使用真实凭据，不提交远端；检查不打印匹配秘密内容。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "工作文件已净但扫描仍红",
+          "fix": "检查git diff --cached和index内容，不能仅看工作文件或文件名。"
+        },
+        {
+          "symptom": "git不可用",
+          "fix": "先安装Git并重新打开终端；缺工具不能记成跳过通过。"
+        }
+      ],
+      "evidence": [
+        "repository-boundary.json与三份日志；说明历史泄漏为何需吊销/轮换、协调历史清理。"
+      ],
+      "learn": [
+        "配置与源码分离、tracked/index内容、有限scanner与人工review边界。"
+      ]
+    },
+    {
+      "id": "14-independent-change",
+      "title": "14｜独立实现公司与站点唯一员工粒度",
+      "why": "把参考运行转为能展示自己的需求理解、测试设计和可核验改动。",
+      "working_directory": "my_projects/shift-quality-lab",
+      "copy_files": [
+        "docs/independent-change.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 14-independent-change",
+          ".\\.venv\\Scripts\\python.exe -c \"from pathlib import Path; print(Path('docs/independent-change.md').read_text(encoding='utf-8'))\"",
+          ".\\.venv\\Scripts\\python.exe -m pytest -q"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 14-independent-change",
+          "./.venv/bin/python -c \"from pathlib import Path; print(Path('docs/independent-change.md').read_text(encoding='utf-8'))\"",
+          "./.venv/bin/python -m pytest -q"
+        ]
+      },
+      "expected": [
+        "这是无答案作业：未实现基线没有新指标；原测试通过不代表独立作业完成。",
+        "自己新增测试须先真实失败，独立实现后通过；公司2、SITE-A2、SITE-B1，公司不能求和为3。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "只改README写完成",
+          "fix": "必须有代码diff、独立预期、真实新测试红绿与人工review，不能靠声明。"
+        }
+      ],
+      "evidence": [
+        "独立需求/测试/实现diff、边界表、本人可解释演示、贡献与限制记录。"
+      ],
+      "learn": [
+        "公司粒度与站点粒度、去重范围、取消/无效/重复不计人数、诚实简历。"
+      ]
+    },
+    {
+      "id": "15-handoff",
+      "title": "15｜双语交接、来源、CI和个人贡献",
+      "why": "把项目交给能复跑的人，所有个人完成和远端结果都需要真实证据。",
+      "working_directory": "my_projects/shift-quality-lab",
+      "copy_files": [
+        "README.md",
+        "README.zh-CN.md",
+        "docs/handoff.md",
+        "docs/sources.json",
+        ".github/workflows/ci.yml"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 15-handoff",
+          ".\\.venv\\Scripts\\python.exe -c \"from pathlib import Path; print(Path('docs/handoff.md').read_text(encoding='utf-8'))\"",
+          ".\\.venv\\Scripts\\python.exe -m pytest -q"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 15-handoff",
+          "./.venv/bin/python -c \"from pathlib import Path; print(Path('docs/handoff.md').read_text(encoding='utf-8'))\"",
+          "./.venv/bin/python -m pytest -q"
+        ]
+      },
+      "expected": [
+        "一页运行说明、一分钟英文真实结果提纲可用；你亲自填贡献、限制和未测平台。",
+        "CI只配置Ubuntu/Windows×3.11/3.12，没远端run URL就不声称通过。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "把参考样例数字当本人实测",
+          "fix": "打开自己的JSON和日志，复跑演示后再填实际结果和时间。"
+        }
+      ],
+      "evidence": [
+        "本人英文演示、已确认的结果与一个未覆盖情形、来源/署名/贡献记录review。"
+      ],
+      "learn": [
+        "技术交接、可复跑README、来源说明、配置与真实执行的区别。"
+      ]
+    },
+    {
+      "id": "16-release",
+      "title": "16｜完整验收、导出与GitHub交付准备",
+      "why": "完整真实子进程验收阻止假绿，导出后再review和推送本人仓库。",
+      "working_directory": "my_projects/shift-quality-lab",
+      "copy_files": [
+        "tools/verify_project.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 16-release",
+          ".\\.venv\\Scripts\\python.exe tools/verify_project.py",
+          ".\\.venv\\Scripts\\python.exe ../../tools/portfolio.py verify --project .",
+          ".\\.venv\\Scripts\\python.exe ../../tools/portfolio.py publish-check --project .",
+          ".\\.venv\\Scripts\\python.exe ../../tools/portfolio.py export --project . --dest ../../github_projects/shift-quality-lab"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 16-release",
+          "./.venv/bin/python tools/verify_project.py",
+          "./.venv/bin/python ../../tools/portfolio.py verify --project .",
+          "./.venv/bin/python ../../tools/portfolio.py publish-check --project .",
+          "./.venv/bin/python ../../tools/portfolio.py export --project . --dest ../../github_projects/shift-quality-lab"
+        ]
+      },
+      "expected": [
+        "reference全套/反序/每个测试逐一单跑均0；4个pytest mutant各真实1且只有目标失败；basic mutant1；失败残留后的新测试0。",
+        "artifacts/verification/latest.json和index.html是本机provider验收，不是学习完成；publish-check/export不执行GitHub push。",
+        "导出目标在github_projects，按README建立自己的空GitHub仓库、审查暂存diff、commit/push；没有凭据或URL不宣称上传。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "known mutant意外通过、跳过或收集错",
+          "fix": "验收必须失败；检查目标测试/变异锚点/依赖，不能把非1当抓到错误。"
+        },
+        {
+          "symptom": "export目标已存在",
+          "fix": "保留旧成果选新导出目录，不覆盖自己的作业。"
+        }
+      ],
+      "evidence": [
+        "完整日志与JUnit、真实子进程returncode、source与独立diff审查；本人push URL/远端Actions URL执行后再填。"
+      ],
+      "learn": [
+        "严格退出码与JUnit计数、能力证据边界、干净源码交付、GitHub可复跑作品。"
+      ]
+    }
+  ],
+  "independent_change": {
+    "title": "公司唯一完成员工与各站点人数的独立统计",
+    "brief": "提供者代码不含新指标。自己设计并实现公司和每站点unique_completed_employees，不能把站点人数相加；先写红测试再改实现。",
+    "acceptance": [
+      "E1跨A/B，E2仅A完成：公司2、A2、B1；E3仅取消、E4非法、E5同号重复不增加人数。",
+      "原accepted顺序/reject内容/summary字段/CLI错误语义保留；完成分钟仍135。",
+      "空批次0；仅取消站点展示方式先明确且一致；每人多班次只计一次。",
+      "新测试在原基线上真实失败，修改后通过且原合同测试继续通过。",
+      "人工review本人diff、指标定义、红绿记录、贡献与限制；不能由apply/verify自动认定。"
+    ],
+    "evidence": [
+      "独立设计/实现diff、手算与测试红绿、真实演示与人工review。",
+      "自己填写docs/MY_CONTRIBUTIONS.md并保留AUTHORSHIP来源。"
+    ],
+    "answer_provided": false
+  },
+  "cv": {
+    "safe_after_independent_work": [
+      "Extended a guided Python shift-quality CLI with independently tested company and site employee metrics, preserving cancellation, deduplication and JSON contracts on synthetic data. Use only after implementing and reviewing that change.",
+      "Diagnosed reproducible validation and cross-call state defects and documented real pytest red/green evidence, fixture isolation and behavior-preserving refactoring. State only the portions you personally completed."
+    ],
+    "must_not_claim": [
+      "Entire reference independently authored; production adoption, real employer data or measured business impact not evidenced.",
+      "Windows/Python3.11/remote GitHub Actions passed before actual runs.",
+      "Complete SQL/HTTP work orders, all Q037/Q038 competence, or independent task done from copying/running materials."
+    ]
+  },
+  "verification": {
+    "commands": [
+      [
+        "tools/verify_project.py"
+      ]
+    ],
+    "expected_artifacts": [
+      "artifacts/verification/latest.json",
+      "artifacts/verification/index.html"
+    ]
+  }
+}

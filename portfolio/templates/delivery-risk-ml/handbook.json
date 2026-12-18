@@ -1,0 +1,604 @@
+{
+  "schema_version": 1,
+  "id": "delivery-risk-ml",
+  "title": "配送延迟风险：从数据合同到批量预测交付",
+  "title_en": "Delivery Risk ML: Temporal Evaluation and Batch Inference",
+  "role_targets": [
+    "Junior Machine Learning Engineer",
+    "Data Scientist（入门岗位要求因雇主而异）",
+    "Python / Data Developer"
+  ],
+  "goal": "真实训练一个可复现的表格分类模型，用时间与标签成熟度隔离、基线、验证阈值、保存重载和批量 CLI 建立可审查交付；明确教学复现与个人独立成果的边界。",
+  "prerequisites": [
+    "Python 3.11 或 3.12、终端和基本 Python；安装依赖时需要联网，无 GPU/API key。",
+    "先打开终端并进入解压后的 CareerGym 根目录；第 01 阶段命令会创建 starter 并进入 my_projects/delivery-risk-ml，后续保持这个目录。不要提前重复 create；已有项目按第 01 阶段故障恢复跳过创建。Windows 通用工具使用 py -3，虚拟环境优先 py -3.12；POSIX 用 python3。",
+    "starter 故意留有未实现的数据合同；不要直接复制整个 reference 冒充完成。每阶段先读对应文件，再执行 apply，已有同名不同内容将备份后替换。",
+    "GitHub 上传需本人账号及已授权连接/CLI；按根目录发布流程操作，不在文件或聊天中粘贴 token。"
+  ],
+  "provider_supplied": [
+    "完整参考实现、900 条合成训练数据、3 条推理输入、生成器、数据卡与来源。",
+    "19 项行为测试、真实工程观察和计算报告、跨平台 CI 配置以及逐步 copy_files；这些内容均由课程/AI 提供。",
+    "参考运行记录不代表学习者运行；配置 CI 不代表 GitHub Actions 已运行。"
+  ],
+  "learner_work": [
+    "逐阶段解释输入输出和时点，运行命令并保留本人证据；记录失败及修复。",
+    "先比较 starter TODO 与参考合同，逐文件阅读应用；copy/apply 属于学习复现，不计独立编程。",
+    "独立完成末尾成本与容量变更，写有理由的设计、测试、提交和 MY_CONTRIBUTIONS，并接受人工评审。"
+  ],
+  "deliverables": [
+    "可重新安装并运行的独立源码仓库，含中英文 README、AUTHORSHIP、数据卡、测试和 CI。",
+    "本人 artifacts/run-001 下的 7 个训练文件：model.joblib、manifest.json、metrics.json、dataset_summary.json、split_manifest.csv、holdout_predictions.csv、report.html。",
+    "本人批量 new_predictions.csv、运行/测试证据及人工 acceptance 核验；这些运行目录默认不上传 GitHub。",
+    "真实仓库 URL、提交 SHA、可核对的远端 CI 结果（仅实际产生后填写）；独立变更未完成时必须明确标记。"
+  ],
+  "phases": [
+    {
+      "id": "01-brief",
+      "title": "把需求写成可验收边界",
+      "why": "先确认预测时点、可得标签与项目真实范围，再碰模型。",
+      "working_directory": "CareerGym 解压根目录 → my_projects/delivery-risk-ml",
+      "copy_files": [
+        "docs/brief.md",
+        "AUTHORSHIP.md",
+        "docs/MY_CONTRIBUTIONS.md",
+        ".gitignore",
+        "docs/sources.json"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 tools/portfolio.py create delivery-risk-ml --dest my_projects/delivery-risk-ml",
+          "Set-Location my_projects/delivery-risk-ml",
+          "py -3 ../../tools/portfolio.py apply --project . --phase 01-brief --replace-with-backup",
+          "Get-Content docs/brief.md",
+          "Get-Content AUTHORSHIP.md"
+        ],
+        "posix": [
+          "python3 tools/portfolio.py create delivery-risk-ml --dest my_projects/delivery-risk-ml",
+          "cd my_projects/delivery-risk-ml",
+          "python3 ../../tools/portfolio.py apply --project . --phase 01-brief --replace-with-backup",
+          "cat docs/brief.md",
+          "cat AUTHORSHIP.md"
+        ]
+      },
+      "expected": [
+        "看到业务问题、合成数据边界与提供者署名。",
+        "create 只生成 starter；此时训练和 inspect 未完成，不能称交付。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "找不到 ../../tools/portfolio.py",
+          "fix": "先在解压后的 CareerGym 根目录执行 create，再进入 my_projects/delivery-risk-ml；不要单独移动子目录后继续调用父级工具。"
+        },
+        {
+          "symptom": "create 提示目录已存在",
+          "fix": "create 仅做一次；若已创建项目，在 CareerGym 根目录只执行进入目录的第二条命令，再从 apply 开始；若当前已在项目目录，则跳过 create 和 cd 两条。不要删除已有学习成果。"
+        }
+      ],
+      "evidence": [
+        "在 docs/MY_CONTRIBUTIONS.md 写出预测时点、目标及一个不可用的未来字段。"
+      ],
+      "learn": [
+        "预测发生在接单时；实际运输天数和标签属于未来。",
+        "按阶段读取差异再 apply；--replace-with-backup 会保留被替换内容到 .careergym/backups。复制参考代码不算独立编程。"
+      ]
+    },
+    {
+      "id": "02-environment",
+      "title": "创建隔离环境并安装固定依赖",
+      "why": "先固定可复现环境，后面每个命令都显式使用本项目解释器。",
+      "working_directory": "my_projects/delivery-risk-ml",
+      "copy_files": [
+        "requirements.txt"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 02-environment --replace-with-backup",
+          "py -3.12 -m venv .venv",
+          ".\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt",
+          ".\\.venv\\Scripts\\python.exe -c \"import sklearn,pandas,numpy; print(sklearn.__version__,pandas.__version__,numpy.__version__)\""
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 02-environment --replace-with-backup",
+          "python3 -m venv .venv",
+          "./.venv/bin/python -m pip install -r requirements.txt",
+          "./.venv/bin/python -c \"import sklearn,pandas,numpy; print(sklearn.__version__,pandas.__version__,numpy.__version__)\""
+        ]
+      },
+      "expected": [
+        "scikit-learn 1.8.0、pandas 2.2.3、numpy 2.3.5；使用 Python 3.11 或 3.12。",
+        "不用 GPU、API key 或 notebook；全程无需激活脚本。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "py -3.12 不存在",
+          "fix": "安装 Python 3.12，或已装 3.11 时用 py -3.11 -m venv .venv；POSIX 先确认 python3 --version 为 3.11/3.12。"
+        },
+        {
+          "symptom": "pip 下载失败",
+          "fix": "检查联网与所用解释器；不要删版本号换成任意最新版后仍声称复现。"
+        }
+      ],
+      "evidence": [
+        "保存解释器版本、依赖安装完成记录；不要提交 .venv。"
+      ],
+      "learn": [
+        "requirements 固定六个直接依赖；运行 manifest 记录实际版本。",
+        "Windows 命令是提供的目标流程，本次工程实测平台是 Linux；CI 通过前不能声称 Windows 已验收。"
+      ]
+    },
+    {
+      "id": "03-data",
+      "title": "读数据卡并识别可用字段",
+      "why": "在训练前逐列说明采集时间、单位、合法缺失与目标计算方式。",
+      "working_directory": "my_projects/delivery-risk-ml",
+      "copy_files": [
+        "data/DATA_CARD.md",
+        "data/deliveries.csv",
+        "data/new_deliveries.csv",
+        "data/generate_synthetic.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 03-data --replace-with-backup",
+          "Get-Content data/DATA_CARD.md",
+          "Get-Content data/deliveries.csv -TotalCount 5"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 03-data --replace-with-backup",
+          "cat data/DATA_CARD.md",
+          "head -n 5 data/deliveries.csv"
+        ]
+      },
+      "expected": [
+        "900 条固定种子的合成接单记录，非真实客户数据；另有 3 条批量预测输入。",
+        "仅 weight_kg 允许空；结果字段必须留在评估数据、不能进入预测输入。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "误把实际运输时间作为特征",
+          "fix": "对照 DATA_CARD 的可用时间，保留 outcome 在训练表用于审计，但从特征 allowlist 排除。"
+        }
+      ],
+      "evidence": [
+        "列出 7 个允许特征与每个特征为何在接单时已知；核对 delayed 的定义。"
+      ],
+      "learn": [
+        "generate_synthetic.py 是数据来源代码；不可把合成相关性描述为物流行业结论。",
+        "生成器拒绝覆盖现有文件；教学阶段用冻结 CSV，不随意重生成后套用旧报告。"
+      ]
+    },
+    {
+      "id": "04-data-contract",
+      "title": "实现输入合同与明确失败",
+      "why": "先读 starter TODO 并尝试解释校验条件，再逐文件对比提供者实现。",
+      "working_directory": "my_projects/delivery-risk-ml",
+      "copy_files": [
+        "delivery_risk/__init__.py",
+        "delivery_risk/__main__.py",
+        "delivery_risk/data.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 04-data-contract --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m delivery_risk inspect --data data/deliveries.csv"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 04-data-contract --replace-with-backup",
+          "./.venv/bin/python -m delivery_risk inspect --data data/deliveries.csv"
+        ]
+      },
+      "expected": [
+        "输出 JSON：总行数 900、数据 SHA256、特征列表、时间窗口、成熟标签样本数。",
+        "缺列、重复 ID、非法数字、结果不一致均非静默纠正。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "出现 NotImplementedError",
+          "fix": "尚未完成或应用 phase 04；先对比 starter TODO 和 reference/data.py，确认 apply 日志与备份。"
+        },
+        {
+          "symptom": "数据合同失败",
+          "fix": "从报错字段定位坏值，在自己的副本复现；不要绕过检查去 fit。"
+        }
+      ],
+      "evidence": [
+        "保留 inspect 输出；解释一条错误输入为何必须失败及一条合法缺失为何允许。"
+      ],
+      "learn": [
+        "同名 starter 文件将先备份再替换；提交前检查差异。",
+        "按列名选择特征允许列重排；严格拒绝未知列，预测文件拒绝未来结果字段。"
+      ]
+    },
+    {
+      "id": "05-time-gates",
+      "title": "同时检查订单时间与标签成熟度",
+      "why": "按订单日期排序只是第一层，训练截止日后才知道的标签也必须排除。",
+      "working_directory": "my_projects/delivery-risk-ml",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 05-time-gates --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m delivery_risk inspect --data data/deliveries.csv"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 05-time-gates --replace-with-backup",
+          "./.venv/bin/python -m delivery_risk inspect --data data/deliveries.csv"
+        ]
+      },
+      "expected": [
+        "订单窗口为 540/180/180；成熟标签后为 train 535、validation 177、holdout 180。",
+        "train 截止 2025-06-23，validation 截止 2025-12-20，观察冻结日 2026-07-01。",
+        "输出包含等待标签的订单 ID；不是随机移到其他集合。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "为什么不是整齐的 540/180/180",
+          "fix": "有 5 条训练和 3 条验证标签在窗口末日尚不可得；读取 waiting_for_label_ids，而非硬凑样本数。"
+        },
+        {
+          "symptom": "更换数据后不足两类",
+          "fix": "增加合法的时间跨度和成熟样本；不通过随机重排破坏时间合同。"
+        }
+      ],
+      "evidence": [
+        "手工追踪 SYN-0534 的 order_date、label_available_at 与排除原因；写下每个 cutoff。"
+      ],
+      "learn": [
+        "同一天的订单不会跨集合；按特征可用时点和标签可用时点双重检查。",
+        "数据修订版本、真实线上延迟和分组评估并未全面实现，不能扩大覆盖声明。"
+      ]
+    },
+    {
+      "id": "06-pipeline",
+      "title": "真正拟合预处理与逻辑回归",
+      "why": "数值填补、标准化和类别编码都必须只在训练样本中学到参数。",
+      "working_directory": "my_projects/delivery-risk-ml",
+      "copy_files": [
+        "delivery_risk/model.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 06-pipeline --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -c \"from delivery_risk.data import load_data,split_chronologically,FEATURES; from delivery_risk.model import build_pipeline; parts=split_chronologically(load_data('data/deliveries.csv')); model=build_pipeline().fit(parts['train'][FEATURES],parts['train'].delayed); print('fitted_train_rows',len(parts['train'])); print(model.named_steps['preprocess'].named_transformers_['numeric'].named_steps['imputer'].statistics_)\""
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 06-pipeline --replace-with-backup",
+          "./.venv/bin/python -c \"from delivery_risk.data import load_data,split_chronologically,FEATURES; from delivery_risk.model import build_pipeline; parts=split_chronologically(load_data('data/deliveries.csv')); model=build_pipeline().fit(parts['train'][FEATURES],parts['train'].delayed); print('fitted_train_rows',len(parts['train'])); print(model.named_steps['preprocess'].named_transformers_['numeric'].named_steps['imputer'].statistics_)\""
+        ]
+      },
+      "expected": [
+        "真实 fit 输出 fitted_train_rows 535 与 5 个数值列的训练中位数。",
+        "Pipeline 采用 median 填补、StandardScaler、OneHotEncoder 与 LogisticRegression。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "ModuleNotFoundError",
+          "fix": "确认当前项目目录和 .venv 解释器，重跑 phase 02 固定依赖安装。"
+        }
+      ],
+      "evidence": [
+        "解释 imputer.statistics_ 的来源；故意构造泄漏方案并说明为何拒绝它，勿改冻结交付数据。"
+      ],
+      "learn": [
+        "先全表计算均值或编码再划分会泄漏；Pipeline 的位置与 fit 数据同样重要。",
+        "未知 region 可编码为未知类别；这不是模型了解新地区的证据。"
+      ]
+    },
+    {
+      "id": "07-threshold",
+      "title": "只用验证集选阈值并定义基线",
+      "why": "把概率、业务决策与评估分开，不用最终留出集挑一个好看的阈值。",
+      "working_directory": "my_projects/delivery-risk-ml",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 07-threshold --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -c \"from delivery_risk.data import load_data,split_chronologically,FEATURES; from delivery_risk.model import build_pipeline,select_threshold; p=split_chronologically(load_data('data/deliveries.csv')); m=build_pipeline().fit(p['train'][FEATURES],p['train'].delayed); t,grid=select_threshold(p['validation'].delayed,m.predict_proba(p['validation'][FEATURES])[:,1]); print('validation_only_threshold',t); print(grid)\""
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 07-threshold --replace-with-backup",
+          "./.venv/bin/python -c \"from delivery_risk.data import load_data,split_chronologically,FEATURES; from delivery_risk.model import build_pipeline,select_threshold; p=split_chronologically(load_data('data/deliveries.csv')); m=build_pipeline().fit(p['train'][FEATURES],p['train'].delayed); t,grid=select_threshold(p['validation'].delayed,m.predict_proba(p['validation'][FEATURES])[:,1]); print('validation_only_threshold',t); print(grid)\""
+        ]
+      },
+      "expected": [
+        "固定 0.05 至 0.95 的网格，按 validation F1 选择；此数据参考阈值为 0.15。",
+        "并列先取接近 0.5，再取较大值；本命令不计算 holdout 指标。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "想看到 holdout 后再调阈值",
+          "fix": "把当前 holdout 标记为已观察；新的调优需要另设开发数据和新的冻结评估集。"
+        }
+      ],
+      "evidence": [
+        "用一个网格点的混淆矩阵复算 F1；说明 Dummy prior 的训练来源与 0.5 阈值。"
+      ],
+      "learn": [
+        "必须诚实报告是否优于基线；一次合成结果不代表新数据。",
+        "F1 策略尚未考虑每日容量或误报/漏报成本，那属于末尾独立变更。"
+      ]
+    },
+    {
+      "id": "08-artifacts",
+      "title": "构建训练、保存和验证入口",
+      "why": "将训练过程交付为可以复跑的 CLI，并让版本、数据、源码与产物能互相核对。",
+      "working_directory": "my_projects/delivery-risk-ml",
+      "copy_files": [
+        "delivery_risk/report.py",
+        "delivery_risk/workflow.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 08-artifacts --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m delivery_risk --help",
+          ".\\.venv\\Scripts\\python.exe -m delivery_risk train --help"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 08-artifacts --replace-with-backup",
+          "./.venv/bin/python -m delivery_risk --help",
+          "./.venv/bin/python -m delivery_risk train --help"
+        ]
+      },
+      "expected": [
+        "CLI 有 inspect/train/verify/predict；train 要求新目录，避免覆盖旧证据。",
+        "训练会保存模型、指标、预测、切分清单、数据摘要、HTML 与 manifest。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "尝试加载下载的陌生模型",
+          "fix": "停止加载；重新用本项目源码和合成 CSV 训练自己的模型。"
+        }
+      ],
+      "evidence": [
+        "画出从输入 CSV 到 7 个训练交付文件的对应关系，说明各自审查用途。"
+      ],
+      "learn": [
+        "joblib 是可执行反序列化，只加载本项目自己生成且信任的模型；哈希一致不等于来源可信。",
+        "保存后重载并对比概率；完整性校验不是业务有效性认证。"
+      ]
+    },
+    {
+      "id": "09-behavior-tests",
+      "title": "运行行为测试和独立临时烟测",
+      "why": "检查真实风险边界，而不是只看文件是否存在。",
+      "working_directory": "my_projects/delivery-risk-ml",
+      "copy_files": [
+        "tests/test_delivery_risk.py",
+        "tools/smoke.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 09-behavior-tests --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v",
+          ".\\.venv\\Scripts\\python.exe tools/smoke.py"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 09-behavior-tests --replace-with-backup",
+          "./.venv/bin/python -m unittest discover -s tests -v",
+          "./.venv/bin/python tools/smoke.py"
+        ]
+      },
+      "expected": [
+        "19 项测试通过；烟测在新临时目录真实 train→verify→predict 3 行后删除临时目录。",
+        "覆盖缺列、换列、未知类别、合法缺失、标签成熟度、训练中位数、阈值隔离、重载一致和哈希篡改。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "测试失败后想删除断言",
+          "fix": "先定位输入、预期与实际；保留失败证据并修复根因，不降低验收条件。"
+        }
+      ],
+      "evidence": [
+        "保存测试命令、环境与结果；挑两项解释如果删除保护会发生什么。"
+      ],
+      "learn": [
+        "自动测试通过仅证明工程边界；不证明学习者已理解或已保存自己的交付件。",
+        "零分母指标使用 null 与 metric_defined/denominators，不能伪装成满分。"
+      ]
+    },
+    {
+      "id": "10-frozen-evaluation",
+      "title": "生成自己的冻结评估与可读报告",
+      "why": "进入留出评估后记录结果，不再以这组结果驱动调参。",
+      "working_directory": "my_projects/delivery-risk-ml",
+      "copy_files": [
+        "docs/reference-observation.json",
+        "docs/reference-report.html"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 10-frozen-evaluation --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m delivery_risk train --data data/deliveries.csv --out artifacts/run-001",
+          ".\\.venv\\Scripts\\python.exe -m delivery_risk verify --artifacts artifacts/run-001",
+          "Start-Process artifacts/run-001/report.html"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 10-frozen-evaluation --replace-with-backup",
+          "./.venv/bin/python -m delivery_risk train --data data/deliveries.csv --out artifacts/run-001",
+          "./.venv/bin/python -m delivery_risk verify --artifacts artifacts/run-001",
+          "./.venv/bin/python -c \"from pathlib import Path; import webbrowser; webbrowser.open(Path('artifacts/run-001/report.html').resolve().as_uri())\""
+        ]
+      },
+      "expected": [
+        "生成真实 artifacts/run-001；verify 检查 6 个文件哈希。",
+        "提供者实测 holdout F1 0.6844919786096256、Dummy F1 0.0，仅供本冻结合成实验核对；自己的报告以自己运行为准。",
+        "reference-observation 是提供者工程观察，不能拿来代替个人运行记录。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "目录已存在",
+          "fix": "保留旧证据；需要新运行时换 --out artifacts/run-002，并同步后续路径，不覆盖。"
+        },
+        {
+          "symptom": "HTML 没自动打开",
+          "fix": "用文件管理器打开 artifacts/run-001/report.html；无桌面环境可下载到本机浏览器。"
+        }
+      ],
+      "evidence": [
+        "保存 manifest、metrics、dataset_summary、split_manifest、holdout_predictions、report.html；实际阅读并解释一个漏报样本。"
+      ],
+      "learn": [
+        "被展示过的 holdout 也算已观察，不能作为无限反复调参的独立证据。",
+        "参考观察只报告 Linux 实际测试；没有真实 GitHub Actions 运行就不能声称远端 CI 已通过。"
+      ]
+    },
+    {
+      "id": "11-batch-inference",
+      "title": "用保存模型做批量预测",
+      "why": "把训练和推理输入合同分离，验证无标签新订单的完整往返流程。",
+      "working_directory": "my_projects/delivery-risk-ml",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 11-batch-inference --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m delivery_risk predict --model artifacts/run-001/model.joblib --input data/new_deliveries.csv --output artifacts/run-001/new_predictions.csv",
+          "Get-Content artifacts/run-001/new_predictions.csv"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 11-batch-inference --replace-with-backup",
+          "./.venv/bin/python -m delivery_risk predict --model artifacts/run-001/model.joblib --input data/new_deliveries.csv --output artifacts/run-001/new_predictions.csv",
+          "cat artifacts/run-001/new_predictions.csv"
+        ]
+      },
+      "expected": [
+        "输出 3 行含 order_id、风险概率、阈值与预测类别；包含合法空 weight 和新 region。",
+        "输入多出结果列、缺必需列或输出文件已存在时退出失败。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "输出已存在",
+          "fix": "保留旧预测，改为 new_predictions-002.csv；不要删证据只为得到一次绿色输出。"
+        },
+        {
+          "symptom": "模型依赖版本不符",
+          "fix": "使用训练时的固定依赖和项目环境重新训练；不要强行跨版本反序列化。"
+        }
+      ],
+      "evidence": [
+        "保存 new_predictions.csv 和运行命令；手动检查三条 ID 与输入一一对应。"
+      ],
+      "learn": [
+        "概率来自合成模型，不是现实延迟承诺；缺失值与未知地区可运行并不代表有可靠性能。",
+        "本项目提供批处理 CLI，未实现 HTTP 在线模型服务、监控或生产部署。"
+      ]
+    },
+    {
+      "id": "12-handoff",
+      "title": "整理源码、CI 和贡献记录再交付",
+      "why": "将提供者复现、学习者独立变更和 GitHub 发布状态分别记录。",
+      "working_directory": "my_projects/delivery-risk-ml",
+      "copy_files": [
+        "README.md",
+        "README.zh-CN.md",
+        "docs/acceptance.md",
+        "docs/independent-change.md",
+        ".github/workflows/ci.yml"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 12-handoff --replace-with-backup",
+          "Get-Content docs/acceptance.md",
+          "Get-Content docs/independent-change.md",
+          ".\\.venv\\Scripts\\python.exe ../../tools/portfolio.py verify --project .",
+          "git init",
+          "git branch -M main",
+          "git add .",
+          "git status --short",
+          "git diff --cached --stat"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 12-handoff --replace-with-backup",
+          "cat docs/acceptance.md",
+          "cat docs/independent-change.md",
+          "./.venv/bin/python ../../tools/portfolio.py verify --project .",
+          "git init",
+          "git branch -M main",
+          "git add .",
+          "git status --short",
+          "git diff --cached --stat"
+        ]
+      },
+      "expected": [
+        "通用 verify 通过是临时工程复跑；还要人工核验第 10/11 步实际交付件。",
+        "Git 暂存区只含源码、数据卡、合成数据、测试、说明与 CI；不得含模型二进制、虚拟环境或凭据。",
+        "CI 已配置 Linux/Windows × Python 3.11/3.12；远端运行和独立变更仍须实际完成。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "git 命令不存在",
+          "fix": "安装 Git 后重试；工程 verify 可以先完成，但 GitHub 发布必须另留真实结果。"
+        },
+        {
+          "symptom": "verify 通过却没有 artifacts",
+          "fix": "这是预期：smoke 使用临时目录；另做第 10/11 步保存并人工验收交付。"
+        },
+        {
+          "symptom": "apply 提示内容冲突",
+          "fix": "先查看差异；当前命令用 --replace-with-backup 保留旧内容，若已做独立变更切勿不读差异就覆盖。"
+        }
+      ],
+      "evidence": [
+        "按 acceptance 表逐项对应自己的运行证据；填写 MY_CONTRIBUTIONS 为真实状态，初始独立变更未完成。",
+        "使用 CareerGym 根目录 GitHub 交付流程完成实际提交、仓库创建/推送与链接记录；本阶段暂存不等于已上传。"
+      ],
+      "learn": [
+        "对照 docs/independent-change.md 实现未给答案的新需求，并经人工 rubric 评审后再写个人成果。",
+        "简历可描述完成合成教学项目复现；不能把参考代码署为独立开发或声称商业提效。"
+      ]
+    }
+  ],
+  "independent_change": {
+    "title": "成本敏感、每日容量受限的复核队列",
+    "brief": "每漏报一次损失 4 单位，每误报一次损失 1 单位；每天最多复核 5 单。另建每天多订单的开发数据与新的冻结评估集，保留时点/成熟度边界。当前一日一单 fixture 无法验证容量，禁止用已看过的 holdout 调优。",
+    "acceptance": [
+      "明确成本公式与 tie-break；策略仅在开发/验证集选择。",
+      "同日分组与 label_available_at 门禁仍成立；实际选中队列每天不超过 5 条。",
+      "测试零候选、同分、多于 5 条、无正例、晚到标签；零分母显式未定义。",
+      "在新冻结评估集比较成本、每日选中量、漏报、precision/recall；结果不要求优于原策略但解释必须符合证据。",
+      "保留失败测试、修复与真实提交；更新 README、MY_CONTRIBUTIONS 和数据/源码哈希，由人核验设计与解释。"
+    ],
+    "evidence": [
+      "新数据卡和冻结声明",
+      "可审查 diff 与提交序列",
+      "至少一条真实失败到修复记录",
+      "新评估报告和日容量清单",
+      "人工评审记录与实际贡献说明"
+    ],
+    "answer_provided": false
+  },
+  "cv": {
+    "safe_after_independent_work": [
+      "Extended an attributed synthetic delivery-risk training project with a validation-selected cost and daily-capacity policy; documented temporal label availability, baseline comparisons and reproducible CLI tests. Replace this wording with the exact work and measured results you can demonstrate."
+    ],
+    "must_not_claim": [
+      "独立从零开发提供者参考代码",
+      "真实物流业务降本、上线、用户量或商业效果",
+      "仅复制源码就完成独立编程",
+      "未实际运行的 Windows/GitHub CI 或未实际上传的仓库",
+      "合成 holdout 指标可代表现实生产准确率"
+    ]
+  },
+  "verification": {
+    "commands": [
+      [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      [
+        "tools/smoke.py"
+      ],
+      [
+        "-m",
+        "delivery_risk",
+        "inspect",
+        "--data",
+        "data/deliveries.csv"
+      ]
+    ],
+    "expected_artifacts": []
+  }
+}

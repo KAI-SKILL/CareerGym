@@ -1,0 +1,35 @@
+{
+  "release": "3.8.0-portfolio Windows startup hotfix",
+  "base_archive_sha256": "7b1d4a5618b7d7de3529ad2eb50d54dd2ca6850c0333200b22b86a22cd902ce5",
+  "validation_host": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "linux",
+  "tests": {
+    "startup_diagnostics": 3,
+    "workspace_lifecycle": 3,
+    "failures": 0
+  },
+  "archive_smoke": {
+    "fresh_extraction_chinese_and_space_path": true,
+    "runtime_version_and_path_printed": true,
+    "catalog_http_200": true,
+    "bootstrap_http_200": true,
+    "duplicate_start_reuses_session": true,
+    "clean_sigint_exit": true
+  },
+  "changes": [
+    "Start_CareerGym.bat",
+    "run.py",
+    "README.md",
+    "RELEASE.txt"
+  ],
+  "added": [
+    "docs/windows_startup.md",
+    "tests/test_startup_diagnostics.py",
+    "docs/startup_fix_validation.json"
+  ],
+  "limitations": [
+    "No Windows CMD or double-click execution on this Linux host.",
+    "The 3.11.11 guard test simulates version metadata; host runtime is recorded separately.",
+    "Previous full-project, Docker, PostgreSQL, ML and optimization checks were not repeated for this focused launcher patch."
+  ]
+}

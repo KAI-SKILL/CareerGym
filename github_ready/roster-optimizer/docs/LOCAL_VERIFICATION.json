@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "project_id": "roster-optimizer",
+  "at": "2026-11-16T10:58:04.244917+00:00",
+  "status": "passed",
+  "source_digest": "93a06dfd4301f97de46fa647d36dc8d8e8a84309b8a78872256d2406d54c9671",
+  "platform": "linux",
+  "learner_mastery": false,
+  "independent_change_verified": false,
+  "github_uploaded": false,
+  "github_ci_verified": false,
+  "commands": [
+    {
+      "argv": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 1.786
+    },
+    {
+      "argv": [
+        "tools/verify_project.py"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.622
+    },
+    {
+      "argv": [
+        "tools/check_lineage.py",
+        "--report",
+        "artifacts/verification/latest.json"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.064
+    }
+  ],
+  "meaning": "提供材料在此开发环境的真实验收；没有证明用户独立完成、真实业务收益或远端CI通过。"
+}

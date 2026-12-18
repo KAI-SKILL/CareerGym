@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c3b">
+  <title>CareerGym · 完整课程地图</title>
+  <link rel="stylesheet" href="/catalog.css">
+  <script src="/catalog.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">跳到课程地图</a>
+  <header class="site-header">
+    <a class="brand" href="/catalog"><span aria-hidden="true">cg</span><div>CareerGym<small>把知识变成能做的事</small></div></a>
+    <nav aria-label="可打开的工作台"><a href="/projects">项目实操</a><a href="/market">岗位研究</a><a href="/rules">规则基础</a><a href="/">Python</a><a href="/sql">SQL</a><a href="/docker">Docker</a><a href="/git">Git</a></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="catalog-title">
+      <div><p class="eyebrow">完整范围 · 逐项建设</p><h1 id="catalog-title">看见整条路，<br>知道今天能做什么。</h1><p class="lead">从真实文件、查询和版本协作出发，走向软件、数据、AI 与优化项目。已能打开的单元和待建设的能力分别标注。</p></div>
+      <div class="scope-card" aria-label="原规划范围"><div class="scope-numbers"><span><strong>24</strong>能力领域</span><span><strong>47</strong>候选阶段</span><span><strong>120</strong>原始要求</span><span><strong>5</strong>职业路线</span></div><p>这是完整建设范围，<strong>不是已完成的课数或个人成绩</strong>。一个样例不会使整个领域自动完成。</p></div>
+    </section>
+    <div id="catalog-notice" class="notice" role="alert" hidden></div>
+    <section aria-labelledby="available-title" class="available-section"><div class="section-heading"><div><p class="eyebrow">现在可以打开</p><h2 id="available-title">保留各自的真实工作方式</h2></div><p>课程入口不代表已经掌握；运行、工程验收与真人教学效果分开记录。</p></div><div id="available-units" class="unit-grid" aria-busy="true"><p>正在读取单元与范围……</p></div></section>
+    <section class="map-section" aria-labelledby="scope-title">
+      <div class="section-heading"><div><p class="eyebrow">所有要求都有去处</p><h2 id="scope-title">浏览完整能力地图</h2></div><p>展开后查看目标、真实产物、验收、反例和前置。筛选只改变视图，不删除其他路线。</p></div>
+      <div class="filters">
+        <label for="catalog-search">搜索能力或原要求<input type="search" id="catalog-search" placeholder="例如：事务、Q031、S06、RAG" autocomplete="off"></label>
+        <label for="route-select">按路线查看<select id="route-select"><option value="">所有路线与完整范围</option></select></label>
+        <label class="check-label" for="include-conditional"><input type="checkbox" id="include-conditional" checked>包含本路线的条件领域</label>
+        <button id="reset-filters" class="quiet">清除筛选</button>
+      </div>
+      <div id="route-description" class="route-description" hidden></div>
+      <div class="view-bar"><div class="view-tabs" role="group" aria-label="地图显示方式"><button data-view="domains" aria-pressed="true">24 个领域</button><button data-view="stages" aria-pressed="false">47 个阶段</button><button data-view="requirements" aria-pressed="false">120 条原要求</button></div><p id="result-count" role="status" aria-live="polite"></p></div>
+      <div id="catalog-results" class="catalog-grid" aria-busy="true"></div>
+    </section>
+    <section class="reading-note" aria-labelledby="reading-title"><h2 id="reading-title">怎样阅读这些状态</h2><dl><div><dt>有局部单元</dt><dd>可以进入某个实际样例，其覆盖边界在单元中列明；其余要求仍保留。</dd></div><div><dt>待建设</dt><dd>目标、产物和验收已登记，尚没有对应的完整学习单元入口。</dd></div><div><dt>真人待验证</dt><dd>开发检查可以核对程序行为；能否看懂、解释、迁移和隔几天再做，需要真人试用。</dd></div></dl><p>原规划文件保留设计时的状态。这里另列当前实现情况，不用旧状态冒充最新进度，也不从浏览记录推算掌握程度。</p></section>
+  </main>
+  <footer>CareerGym · 范围保留，证据逐项补齐。地图不修改学习记录。</footer>
+  <dialog id="catalog-detail" aria-labelledby="detail-title"><div class="dialog-heading"><h2 id="detail-title"></h2><button id="close-detail" aria-label="关闭详情">×</button></div><div id="detail-content"></div></dialog>
+</body>
+</html>

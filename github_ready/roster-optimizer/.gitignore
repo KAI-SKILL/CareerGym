@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.careergym/
+artifacts/
+evidence/
+runtime/
+.env
+.env.*
+!.env.example

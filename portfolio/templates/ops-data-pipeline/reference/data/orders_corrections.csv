@@ -1,0 +1,5 @@
+order_id,revision,customer_id,order_date,status,amount_cents
+ORD-001,2,C001,2026-01-02,paid,13500
+ORD-003,2,C001,2026-01-03,paid,3000
+ORD-005,2,C002,2026-01-04,refunded,7000
+ORD-008,1,C004,2026-01-06,paid,900

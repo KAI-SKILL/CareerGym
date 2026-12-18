@@ -1,0 +1,46 @@
+# Prepared for one isolated CareerGym experiment; keep the generated .env.
+services:
+  api:
+    labels:
+      io.careergym.lab: ${COMPOSE_PROJECT_NAME}
+    build:
+      context: ./api
+    ports:
+      - "127.0.0.1:${APP_PORT}:8000"
+    environment:
+      DB_HOST: __INITIAL_DB_HOST__
+      DB_PORT: "5432"
+      DB_USER: learner
+      DB_NAME: lab
+      DB_PASSWORD: ${LAB_DB_PASSWORD:?Use the generated .env}
+    depends_on:
+      __DB_SERVICE__:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+  __DB_SERVICE__:
+    labels:
+      io.careergym.lab: ${COMPOSE_PROJECT_NAME}
+    image: postgres:17.12-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7
+    environment:
+      POSTGRES_USER: learner
+      POSTGRES_DB: lab
+      POSTGRES_PASSWORD: ${LAB_DB_PASSWORD:?Use the generated .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/001-notes.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=\"$$POSTGRES_PASSWORD\" psql -h 127.0.0.1 -U learner -d lab -v ON_ERROR_STOP=1 -tAc 'SELECT count(*) FROM notes' >/dev/null"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+volumes:
+  pgdata:
+    labels:
+      io.careergym.lab: ${COMPOSE_PROJECT_NAME}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#183c3b">
+  <title>CareerGym · 岗位实操与项目交付</title>
+  <link rel="stylesheet" href="/projects.css">
+  <script src="/projects.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#project-workbench">跳到项目流程手册</a>
+  <header class="site-header">
+    <a class="brand" href="/catalog"><span aria-hidden="true">cg</span><div>CareerGym<small>把知识变成能做的事</small></div></a>
+    <nav aria-label="其他工作台"><a href="/catalog">完整课程地图</a><a href="/rules">规则基础</a><a href="/">Python</a><a href="/sql">SQL</a><a href="/docker">Docker</a><a href="/git">Git</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div><p class="eyebrow">岗位任务 · 本机实操 · 可复现交付</p><h1 id="page-title">把工作任务，<br>做成能交付的项目。</h1><p class="lead">从建立文件夹开始，按步骤使用终端、代码和真实文件。每一步都写清在哪里做、运行什么、应该看到什么，以及失败后怎么查。</p></div>
+      <div class="hero-note"><span class="note-label">这份手册怎样用</span><ol><li><strong>选一个项目</strong><span>先看它对应的岗位工作与交付物。</span></li><li><strong>在本机逐步构建</strong><span>复制材料后，亲自运行、检查和记录差异。</span></li><li><strong>独立改一项需求</strong><span>留下自己的修改、测试和解释。</span></li><li><strong>验收后再交付</strong><span>整理README、证据和GitHub版本。</span></li></ol></div>
+    </section>
+    <div id="projects-notice" class="notice" role="alert" hidden></div>
+    <section id="market-section" class="market-section" aria-labelledby="market-title" hidden><details id="market-details"><summary><span class="eyebrow">先看岗位工作</span><span id="market-title">这些项目对应什么工作？</span><span class="summary-hint">展开岗位、工具与来源</span></summary><div id="market-content"></div></details></section>
+    <section aria-labelledby="choose-title" class="choose-section"><div class="section-heading"><div><p class="eyebrow">本批可以实际构建</p><h2 id="choose-title">选择一份项目流程手册</h2></div><p>完成参考流程、独立修改和本人掌握，是三件分别取证的事。</p></div><div id="project-cards" class="project-grid" aria-busy="true"><p>正在读取项目……</p></div></section>
+    <section id="project-workbench" class="workbench" tabindex="-1" aria-label="项目流程手册"><aside class="phase-sidebar"><div class="sidebar-title"><p class="eyebrow">阅读位置</p><h2 id="phase-project-title">项目步骤</h2><p>点击步骤只是打开手册，不会执行代码或判定完成。</p></div><nav id="phase-navigation" aria-label="项目构建阶段"></nav><a class="publish-link" href="/portfolio-publish.html">GitHub上传与简历交付手册 <span aria-hidden="true">↗</span></a></aside><div id="project-content" class="project-content" aria-busy="true"><p>正在打开项目流程手册……</p></div></section>
+  </main>
+  <footer><span>CareerGym · 运行发生在你的本机，交付来自可检查的证据。</span><a href="/catalog">查看完整能力范围</a></footer>
+  <dialog id="source-dialog" aria-labelledby="source-title"><div class="dialog-heading"><div><p class="eyebrow">课程提供的参考文件</p><h2 id="source-title">文件内容</h2></div><button id="source-close" class="icon-button" aria-label="关闭参考文件">×</button></div><p class="small-note">这份源码用于学习和逐步构建。复制它不代表你已独立实现；个人改动和验收记录另行保留。</p><div id="source-notice" class="notice" role="status" hidden></div><pre id="source-code" tabindex="0"></pre><div class="actions"><button id="source-copy" class="primary" disabled>复制完整文件</button><button id="source-manual" class="secondary" hidden>选中完整文件，手动复制</button></div></dialog>
+  <dialog id="copy-dialog" aria-labelledby="copy-title"><div class="dialog-heading"><h2 id="copy-title">手动复制这段内容</h2><button id="copy-close" class="icon-button" aria-label="关闭手动复制">×</button></div><p>浏览器未允许自动复制。下面内容仍完整保留，请选中后按 <kbd>Ctrl</kbd> + <kbd>C</kbd>；macOS使用 <kbd>⌘</kbd> + <kbd>C</kbd>。</p><textarea id="copy-text" readonly aria-label="待手动复制的完整内容" spellcheck="false"></textarea><button id="copy-select" class="primary">全选内容</button></dialog>
+  <p id="copy-status" class="toast" role="status" aria-live="polite" hidden></p>
+</body>
+</html>

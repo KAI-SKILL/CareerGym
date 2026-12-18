@@ -1,0 +1,724 @@
+{
+  "schema_version": 1,
+  "id": "roster-optimizer",
+  "title": "排班优化工程：合同、独立验证与真实CP-SAT",
+  "title_en": "Roster engineering with independent verification and actual CP-SAT",
+  "role_targets": [
+    "Optimization Engineer",
+    "Operations Research Engineer",
+    "Python Solver Engineer",
+    "RosterLab-style Optimization Route"
+  ],
+  "goal": "从空文件夹构建可重复的合成排班作品：明确规则/单位，先验证再建模，真实比较贪心、微枚举和OR-Tools，用独立多人覆盖任务展示自己的工程贡献。",
+  "prerequisites": [
+    "Python3.11/3.12、基础函数/字典/集合/异常；可查资料边做边学。",
+    "从CareerGym解压根开始；安装依赖需要网络，后续合成算例可本地运行。",
+    "无需商业求解器、真实员工数据或付费API；用项目.venv隔离ORTools。",
+    "阶段顺序建立依赖；所有命令有明确cwd；替换starter必须--replace-with-backup。"
+  ],
+  "provider_supplied": [
+    "完整参考实现、6个合成夹具、60个基线测试、19-run实测报告生成器、双语README和15阶段手册。",
+    "四类基础规则加可选次数cap；运行不认定独立写作、掌握或工作经验。"
+  ],
+  "learner_work": [
+    "逐条澄清规则并写正反例、人工最优与greedy可行见证。",
+    "亲自运行并解释真实版本/参数/状态/报告血缘；记录自己观察。",
+    "独立多人数覆盖新版本、先失败后通过的测试、diff和人工review。",
+    "设备检修场景迁移；贡献署名、GitHub审查与诚实简历。"
+  ],
+  "deliverables": [
+    "独立源码项目文件夹及规则合同/数据来源/双语README/AUTHORSHIP。",
+    "实际JSON/HTML基准、独立检查结果、版本参数和input/code SHA-256血缘。",
+    "greedy失败但可行见证、微型最优对照、未知与infeasible区分证据。",
+    "独立多人覆盖需求实现与人工评审证据（参考未提供答案）。",
+    "干净GitHub项目、实际远端Actions结果、与本人贡献一致的简历描述。"
+  ],
+  "phases": [
+    {
+      "id": "01-intake",
+      "title": "01｜从解压根创建目录与隔离环境",
+      "why": "先声明提供者代码、训练假设与交付边界，起点真实未实现。",
+      "working_directory": "从CareerGym解压根目录开始；create后显式cd/Set-Location进入my_projects/roster-optimizer",
+      "copy_files": [
+        "AUTHORSHIP.md",
+        "requirements.txt",
+        ".gitignore"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 tools/portfolio.py create roster-optimizer --dest my_projects/roster-optimizer",
+          "Set-Location my_projects/roster-optimizer",
+          "py -3 -m venv .venv",
+          "py -3 ../../tools/portfolio.py apply --project . --phase 01-intake",
+          ".\\.venv\\Scripts\\python.exe --version",
+          ".\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt",
+          ".\\.venv\\Scripts\\python.exe -m pip check",
+          ".\\.venv\\Scripts\\python.exe -m roster_optimizer"
+        ],
+        "posix": [
+          "python3 tools/portfolio.py create roster-optimizer --dest my_projects/roster-optimizer",
+          "cd my_projects/roster-optimizer",
+          "python3 -m venv .venv",
+          "python3 ../../tools/portfolio.py apply --project . --phase 01-intake",
+          "./.venv/bin/python --version",
+          "./.venv/bin/python -m pip install -r requirements.txt",
+          "./.venv/bin/python -m pip check",
+          "./.venv/bin/python -m roster_optimizer"
+        ]
+      },
+      "expected": [
+        "Python3.11/3.12；pip check无依赖冲突；最后入口明确NotImplementedError并非成功。",
+        "依赖安装需要网络；不安装到系统Python。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "py/python3不存在",
+          "fix": "安装Python3.11/3.12后重开终端；Windows也可用python -m venv .venv。"
+        },
+        {
+          "symptom": "create目标已存在",
+          "fix": "保留原目录，选择my_projects下新的同层目录；不要覆盖独立作业。"
+        },
+        {
+          "symptom": "pip下载失败",
+          "fix": "检查网络与官方包索引可达性，保留错误；不要把未安装依赖标为通过。"
+        }
+      ],
+      "evidence": [
+        "记录Python版本、安装日志和起始失败；写自己的岗位目标与待确认政策。"
+      ],
+      "learn": [
+        "隔离环境、参考代码署名、源文件与生成证据边界。"
+      ]
+    },
+    {
+      "id": "02-contract",
+      "title": "02｜事实、政策澄清、单位与二元模型",
+      "why": "先写清业务规则，不能拿求解器替代政策定义。",
+      "working_directory": "CareerGym/my_projects/roster-optimizer（保持此项目目录，除阶段15导出后显式切换）",
+      "copy_files": [
+        "roster_optimizer/contract.py",
+        "docs/contract.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 02-contract",
+          ".\\.venv\\Scripts\\python.exe -c \"from roster_optimizer.contract import VERSION, SUPPORTED_RULES; print(VERSION, sorted(SUPPORTED_RULES))\""
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 02-contract",
+          "./.venv/bin/python -c \"from roster_optimizer.contract import VERSION, SUPPORTED_RULES; print(VERSION, sorted(SUPPORTED_RULES))\""
+        ]
+      },
+      "expected": [
+        "roster-v1支持基础四规则和可选次数上限；不支持公平/工时/休息/跨周。",
+        "每个成本是非负整数synthetic_point；目标是已选组合成本总和。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "找不到模块、data文件或相对路径",
+          "fix": "确认当前目录是 my_projects/roster-optimizer；按编号应用前面所有阶段，使用本项目 .venv 的 Python。"
+        }
+      ],
+      "evidence": [
+        "自己的变量/约束/目标映射表；硬规则各一正一反例；公平比较人群、个人偏好权重和周工时口径的待澄清问题。"
+      ],
+      "learn": [
+        "读docs/contract.md；资格、可用性、覆盖、时间、次数字段逐项映射。",
+        "经理要求平均夜班但某人不能夜班时，资格不放宽；先澄清比较人群。"
+      ]
+    },
+    {
+      "id": "03-data",
+      "title": "03｜八人七天三班的可复现合成输入",
+      "why": "真实员工数据无需进入作品；先手算小例再扩大。",
+      "working_directory": "CareerGym/my_projects/roster-optimizer（保持此项目目录，除阶段15导出后显式切换）",
+      "copy_files": [
+        "data/tiny.json",
+        "data/greedy_trap.json",
+        "data/empty.json",
+        "data/infeasible.json",
+        "data/enum_limit.json",
+        "data/week.json",
+        "tools/generate_data.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 03-data",
+          ".\\.venv\\Scripts\\python.exe tools/generate_data.py",
+          ".\\.venv\\Scripts\\python.exe -c \"from roster_optimizer.contract import load_problem; p=load_problem('data/week.json'); print(len(p['employees']), len(p['slots']), p['shift_types'])\""
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 03-data",
+          "./.venv/bin/python tools/generate_data.py",
+          "./.venv/bin/python -c \"from roster_optimizer.contract import load_problem; p=load_problem('data/week.json'); print(len(p['employees']), len(p['slots']), p['shift_types'])\""
+        ]
+      },
+      "expected": [
+        "六个提交夹具与固定生成器一致；week输出8员工、21slot、3类班次。",
+        "空集合、无候选、重复ID是不同边界；重复ID属于输入错误。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "找不到模块、data文件或相对路径",
+          "fix": "确认当前目录是 my_projects/roster-optimizer；按编号应用前面所有阶段，使用本项目 .venv 的 Python。"
+        }
+      ],
+      "evidence": [
+        "保存自己的字段解释、tiny四种分配9/3/13/7的手算表；写明合成来源与固定日期。"
+      ],
+      "learn": [
+        "可复现夹具；ISO时间偏移与半开区间；次数不等于小时。"
+      ]
+    },
+    {
+      "id": "04-checker",
+      "title": "04｜先写独立检查器，再信任候选解",
+      "why": "最优标签不能替代逐条合法性证据。",
+      "working_directory": "CareerGym/my_projects/roster-optimizer（保持此项目目录，除阶段15导出后显式切换）",
+      "copy_files": [
+        "roster_optimizer/checker.py",
+        "tests/test_checker.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 04-checker",
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -p test_checker.py -v"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 04-checker",
+          "./.venv/bin/python -m unittest discover -s tests -p test_checker.py -v"
+        ]
+      },
+      "expected": [
+        "独立检查覆盖、重复/缺失/额外slot、未知员工、资格、可用性、重叠、整数成本和启用的次数限制。",
+        "伪造optimal的非法候选失败；合法候选即使标签infeasible仍按内容通过。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "找不到模块、data文件或相对路径",
+          "fix": "确认当前目录是 my_projects/roster-optimizer；按编号应用前面所有阶段，使用本项目 .venv 的 Python。"
+        }
+      ],
+      "evidence": [
+        "运行前预测各反例规则名与错误ID；运行后写实际差异。"
+      ],
+      "learn": [
+        "checker不导入solver；共享schema/parser仍有共同失误风险，需人工例子交叉核对。",
+        "基础四规则单独启用可跑；次数上限恰等通过、多一班失败。"
+      ]
+    },
+    {
+      "id": "05-contract-tests",
+      "title": "05｜严格输入与人工证明",
+      "why": "坏合同必须显式拒绝，不能静默略过未支持规则。",
+      "working_directory": "CareerGym/my_projects/roster-optimizer（保持此项目目录，除阶段15导出后显式切换）",
+      "copy_files": [
+        "tests/test_contract.py",
+        "docs/manual_examples.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 05-contract-tests",
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -p test_contract.py -v"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 05-contract-tests",
+          "./.venv/bin/python -m unittest discover -s tests -p test_contract.py -v"
+        ]
+      },
+      "expected": [
+        "未知版本/规则/字段、重复ID、cost浮点或bool、无时区时间、coverage2均被拒绝。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "找不到模块、data文件或相对路径",
+          "fix": "确认当前目录是 my_projects/roster-optimizer；按编号应用前面所有阶段，使用本项目 .venv 的 Python。"
+        }
+      ],
+      "evidence": [
+        "逐项说明空问题与infeasible、重复ID的差别；写greedy反例的人工可行见证。"
+      ],
+      "learn": [
+        "读manual_examples；每项硬规则有满足/违反样例，避免只展示快乐路径。"
+      ]
+    },
+    {
+      "id": "06-greedy",
+      "title": "06｜建立会诚实失败的贪心基线",
+      "why": "先让简单算法暴露限制，不把缺班伪装成问题无解。",
+      "working_directory": "CareerGym/my_projects/roster-optimizer（保持此项目目录，除阶段15导出后显式切换）",
+      "copy_files": [
+        "roster_optimizer/__init__.py",
+        "roster_optimizer/__main__.py",
+        "roster_optimizer/solvers.py",
+        "roster_optimizer/report.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 06-greedy --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m roster_optimizer solve --input data/greedy_trap.json --method greedy --output artifacts/greedy-trap.json",
+          ".\\.venv\\Scripts\\python.exe -m roster_optimizer solve --input data/tiny.json --method greedy --output artifacts/greedy-tiny.json"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 06-greedy --replace-with-backup",
+          "./.venv/bin/python -m roster_optimizer solve --input data/greedy_trap.json --method greedy --output artifacts/greedy-trap.json",
+          "./.venv/bin/python -m roster_optimizer solve --input data/tiny.json --method greedy --output artifacts/greedy-tiny.json"
+        ]
+      },
+      "expected": [
+        "greedy_trap status=partial、一个未覆盖slot、成本1；候选checker覆盖失败可见。",
+        "tiny greedy完整合法cost9，但手算最优3；feasible不是optimal。",
+        "本阶段复制完整算法模块供后续逐项学习；复制不表示你已独立写完CP-SAT/枚举。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "找不到模块、data文件或相对路径",
+          "fix": "确认当前目录是 my_projects/roster-optimizer；按编号应用前面所有阶段，使用本项目 .venv 的 Python。"
+        }
+      ],
+      "evidence": [
+        "记录覆盖1/2、违反1条、实际耗时、员工/班次顺序；解释为什么人工见证B/flex+A/exclusive仍可行。"
+      ],
+      "learn": [
+        "NotImplementedError入口由明确backup替换；旧文件可在.careergym/backups找回。",
+        "按输入顺序的局部选择可能挡住后续唯一候选。"
+      ]
+    },
+    {
+      "id": "07-order",
+      "title": "07｜改变顺序验证贪心失败原因",
+      "why": "改变顺序可改变启发式结果，不能改变同一个模型的可行性。",
+      "working_directory": "CareerGym/my_projects/roster-optimizer（保持此项目目录，除阶段15导出后显式切换）",
+      "copy_files": [
+        "tools/order_exercise.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 07-order",
+          ".\\.venv\\Scripts\\python.exe tools/order_exercise.py"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 07-order",
+          "./.venv/bin/python tools/order_exercise.py"
+        ]
+      },
+      "expected": [
+        "原顺序partial；逆slot顺序和逆employee顺序都feasible；三者枚举最优cost3。",
+        "输出artifacts/order-exercise下3个JSON及独立checker结果。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "找不到模块、data文件或相对路径",
+          "fix": "确认当前目录是 my_projects/roster-optimizer；按编号应用前面所有阶段，使用本项目 .venv 的 Python。"
+        }
+      ],
+      "evidence": [
+        "比较三个输入顺序和输出，自己解释为什么无须放宽资格；写随机化版本应保存种子和多次分布。"
+      ],
+      "learn": [
+        "顺序敏感、可行见证、搜索失败与无解的区别。"
+      ]
+    },
+    {
+      "id": "08-cpsat",
+      "title": "08｜真正调用OR-Tools并解码",
+      "why": "让二元变量、模型统计、实际版本和独立检查形成可核验链。",
+      "working_directory": "CareerGym/my_projects/roster-optimizer（保持此项目目录，除阶段15导出后显式切换）",
+      "copy_files": [
+        "docs/statuses.md",
+        "tools/record_environment.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 08-cpsat",
+          ".\\.venv\\Scripts\\python.exe tools/record_environment.py",
+          ".\\.venv\\Scripts\\python.exe -m roster_optimizer solve --input data/tiny.json --method cp-sat --time-limit 10 --seed 17 --output artifacts/cpsat-tiny.json",
+          ".\\.venv\\Scripts\\python.exe -m roster_optimizer verify --input data/tiny.json --solution artifacts/cpsat-tiny.json --output artifacts/cpsat-tiny-check.json"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 08-cpsat",
+          "./.venv/bin/python tools/record_environment.py",
+          "./.venv/bin/python -m roster_optimizer solve --input data/tiny.json --method cp-sat --time-limit 10 --seed 17 --output artifacts/cpsat-tiny.json",
+          "./.venv/bin/python -m roster_optimizer verify --input data/tiny.json --solution artifacts/cpsat-tiny.json --output artifacts/cpsat-tiny-check.json"
+        ]
+      },
+      "expected": [
+        "实际ortools.CpSolver.solve；tiny4个binary变量，最优3，独立verify=true。",
+        "记录版本、seed17、1worker、10秒预算与实测时间；FEASIBLE/MODEL_INVALID映射测试不冒充实际触发。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "找不到模块、data文件或相对路径",
+          "fix": "确认当前目录是 my_projects/roster-optimizer；按编号应用前面所有阶段，使用本项目 .venv 的 Python。"
+        }
+      ],
+      "evidence": [
+        "用自己的话解释x[e,s]、禁止组合=0、覆盖=1、重叠对<=1、次数上限和成本和；记录model_size。"
+      ],
+      "learn": [
+        "目标值与合法性分开；搜索时限不包括模型建立/checker时间。"
+      ]
+    },
+    {
+      "id": "09-enumeration",
+      "title": "09｜微型最优交叉核对与枚举边界",
+      "why": "穷举是可人工核验的小规模证明，不能假装通用solver。",
+      "working_directory": "CareerGym/my_projects/roster-optimizer（保持此项目目录，除阶段15导出后显式切换）",
+      "copy_files": [
+        "tests/test_solvers.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 09-enumeration",
+          ".\\.venv\\Scripts\\python.exe -m roster_optimizer solve --input data/enum_limit.json --method enumerate --output artifacts/enum-limit.json",
+          ".\\.venv\\Scripts\\python.exe -m roster_optimizer solve --input data/infeasible.json --method cp-sat --output artifacts/infeasible.json",
+          ".\\.venv\\Scripts\\python.exe -m roster_optimizer solve --input data/empty.json --method cp-sat --output artifacts/empty.json",
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -p test_solvers.py -v"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 09-enumeration",
+          "./.venv/bin/python -m roster_optimizer solve --input data/enum_limit.json --method enumerate --output artifacts/enum-limit.json",
+          "./.venv/bin/python -m roster_optimizer solve --input data/infeasible.json --method cp-sat --output artifacts/infeasible.json",
+          "./.venv/bin/python -m roster_optimizer solve --input data/empty.json --method cp-sat --output artifacts/empty.json",
+          "./.venv/bin/python -m unittest discover -s tests -p test_solvers.py -v"
+        ]
+      },
+      "expected": [
+        "131072>100000返回not_solved/examined0，不返回infeasible；无候选返回infeasible；空问题空解cost0。",
+        "同成本不同解以独立合法性与目标值比较，不要求精确相同employee顺序。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "找不到模块、data文件或相对路径",
+          "fix": "确认当前目录是 my_projects/roster-optimizer；按编号应用前面所有阶段，使用本项目 .venv 的 Python。"
+        }
+      ],
+      "evidence": [
+        "tiny手算/枚举/CP-SAT成本对照；区分not_solved、unknown、feasible、optimal、infeasible。"
+      ],
+      "learn": [
+        "枚举cap先检查，超范围不作证明；空解标trivial_empty_proof。"
+      ]
+    },
+    {
+      "id": "10-regression",
+      "title": "10｜CLI错误与全部回归",
+      "why": "从API到实际命令都必须保留诚实状态和输入边界。",
+      "working_directory": "CareerGym/my_projects/roster-optimizer（保持此项目目录，除阶段15导出后显式切换）",
+      "copy_files": [
+        "tests/test_cli.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 10-regression",
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 10-regression",
+          "./.venv/bin/python -m unittest discover -s tests -v"
+        ]
+      },
+      "expected": [
+        "60个提供者基线测试全部通过；包括真实solve→verify、非法candidate退出1、坏输入退出2、source覆盖拒绝。",
+        "这些测试不是自己的独立扩展测试；通过不代表掌握。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "找不到模块、data文件或相对路径",
+          "fix": "确认当前目录是 my_projects/roster-optimizer；按编号应用前面所有阶段，使用本项目 .venv 的 Python。"
+        }
+      ],
+      "evidence": [
+        "保存实际测试输出；选择一个未知规则和一个重叠反例，先预测再讲解。"
+      ],
+      "learn": [
+        "错误码与数学状态不同；solve退出0只说明状态报告成功，不表示可行。"
+      ]
+    },
+    {
+      "id": "11-benchmark",
+      "title": "11｜真实基准、JSON和HTML报告",
+      "why": "比较同一输入和声明规则，保留失败行与有限时间观察。",
+      "working_directory": "CareerGym/my_projects/roster-optimizer（保持此项目目录，除阶段15导出后显式切换）",
+      "copy_files": [
+        "tools/verify_project.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 11-benchmark",
+          ".\\.venv\\Scripts\\python.exe tools/verify_project.py",
+          ".\\.venv\\Scripts\\python.exe -m roster_optimizer benchmark --output-dir artifacts/benchmark"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 11-benchmark",
+          "./.venv/bin/python tools/verify_project.py",
+          "./.venv/bin/python -m roster_optimizer benchmark --output-dir artifacts/benchmark"
+        ]
+      },
+      "expected": [
+        "每份报告19次实际运行，3组微型最优对照；week实际168变量/57约束。",
+        "参考环境week optimal342点、greedy379点；必须以自己的实际report为准。",
+        "zero-budget记录实际状态；参考实测UNKNOWN，不能预先编造timeout。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "找不到模块、data文件或相对路径",
+          "fix": "确认当前目录是 my_projects/roster-optimizer；按编号应用前面所有阶段，使用本项目 .venv 的 Python。"
+        }
+      ],
+      "evidence": [
+        "打开artifacts/verification/index.html；保留latest.json；解释覆盖/违反/无candidate的null，而非伪造全通过。"
+      ],
+      "learn": [
+        "单次耗时不是统计性能结论；合成point差不是实际成本收益。"
+      ]
+    },
+    {
+      "id": "12-lineage",
+      "title": "12｜来源、数据血缘与当前源码核对",
+      "why": "旧运行报告不能充当新代码证据。",
+      "working_directory": "CareerGym/my_projects/roster-optimizer（保持此项目目录，除阶段15导出后显式切换）",
+      "copy_files": [
+        "SOURCES.md",
+        "tools/check_lineage.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 12-lineage",
+          ".\\.venv\\Scripts\\python.exe tools/generate_data.py",
+          ".\\.venv\\Scripts\\python.exe tools/check_lineage.py --report artifacts/verification/latest.json",
+          ".\\.venv\\Scripts\\python.exe -m pip check"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 12-lineage",
+          "./.venv/bin/python tools/generate_data.py",
+          "./.venv/bin/python tools/check_lineage.py --report artifacts/verification/latest.json",
+          "./.venv/bin/python -m pip check"
+        ]
+      },
+      "expected": [
+        "数据和code SHA-256与当前文件相同；保存的完整候选再次独立验证。",
+        "源码变更后旧report应显示stale，必须重新跑benchmark，而不是手改hash。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "找不到模块、data文件或相对路径",
+          "fix": "确认当前目录是 my_projects/roster-optimizer；按编号应用前面所有阶段，使用本项目 .venv 的 Python。"
+        }
+      ],
+      "evidence": [
+        "写来源与数据生成说明；解释为什么hash不能证明作者身份/真实执行环境未被篡改。"
+      ],
+      "learn": [
+        "官方API优先；参照思路不等于复制上游规则或声称雇主采用。"
+      ]
+    },
+    {
+      "id": "13-independent",
+      "title": "13｜独立多人数覆盖需求与迁移",
+      "why": "新需求必须由自己实现并经反例验收；答案未提供。",
+      "working_directory": "CareerGym/my_projects/roster-optimizer（保持此项目目录，除阶段15导出后显式切换）",
+      "copy_files": [
+        "docs/independent_task.md",
+        "docs/contribution.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 13-independent",
+          ".\\.venv\\Scripts\\python.exe -c \"from pathlib import Path; print(Path('docs/independent_task.md').read_text(encoding='utf-8'))\"",
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 13-independent",
+          "./.venv/bin/python -c \"from pathlib import Path; print(Path('docs/independent_task.md').read_text(encoding='utf-8'))\"",
+          "./.venv/bin/python -m unittest discover -s tests -v"
+        ]
+      },
+      "expected": [
+        "参考v1仍拒绝coverage2；这是预期，不是独立任务完成。",
+        "阅读后自行编写新版本合同、失败测试、实现与证据；本阶段命令只重跑原基线。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "找不到模块、data文件或相对路径",
+          "fix": "确认当前目录是 my_projects/roster-optimizer；按编号应用前面所有阶段，使用本项目 .venv 的 Python。"
+        }
+      ],
+      "evidence": [
+        "自己的新增测试先失败再通过日志、代码diff、至少两个人工最优例、独立checker和真实solver对照、未见过夹具的人工review。",
+        "设备检修迁移：写可复用集合/需重建约束与旧模型失败反例。"
+      ],
+      "learn": [
+        "多人覆盖涉及distinct员工、计数/成本、枚举规模、partial头数、版本兼容，不能只把coverage从1改2。",
+        "Q104周工时/最短休息/连续工作天与历史仍未来边界。"
+      ]
+    },
+    {
+      "id": "14-documentation",
+      "title": "14｜双语README、贡献与面试解释",
+      "why": "代码可运行之外，招聘评审需要清楚的边界、证据和真实作者贡献。",
+      "working_directory": "CareerGym/my_projects/roster-optimizer（保持此项目目录，除阶段15导出后显式切换）",
+      "copy_files": [
+        "README.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 14-documentation --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -c \"from pathlib import Path; print(Path('AUTHORSHIP.md').read_text(encoding='utf-8'))\""
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 14-documentation --replace-with-backup",
+          "./.venv/bin/python -c \"from pathlib import Path; print(Path('AUTHORSHIP.md').read_text(encoding='utf-8'))\""
+        ]
+      },
+      "expected": [
+        "README替换starter并备份；读者能独立安装、运行、解释报告和找到来源。",
+        "贡献记录保持pending，直到本人实作、review后按事实填写；不要直接把提供者结果当个人成就。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "找不到模块、data文件或相对路径",
+          "fix": "确认当前目录是 my_projects/roster-optimizer；按编号应用前面所有阶段，使用本项目 .venv 的 Python。"
+        }
+      ],
+      "evidence": [
+        "更新AUTHORSHIP及docs/contribution的真实范围；一段英文CV只写自己扩展和核验的部分；录下3分钟模型/失败/验证讲解。"
+      ],
+      "learn": [
+        "公开作品不等于生产经验；不声称节省真实排班成本、雇主采用、劳动法合规。"
+      ]
+    },
+    {
+      "id": "15-delivery",
+      "title": "15｜验收、导出独立项目与GitHub交付",
+      "why": "将完整项目文件夹变成可审查作品，先确认导出内容再推送。",
+      "working_directory": "CareerGym/my_projects/roster-optimizer（保持此项目目录，除阶段15导出后显式切换）",
+      "copy_files": [
+        "docs/delivery.md",
+        ".github/workflows/ci.yml"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 15-delivery",
+          "py -3 ../../tools/portfolio.py verify --project .",
+          "py -3 ../../tools/portfolio.py publish-check --project .",
+          "py -3 ../../tools/portfolio.py export --project . --dest ../../github_projects/roster-optimizer",
+          "Set-Location ../../github_projects/roster-optimizer",
+          "git init",
+          "git add .",
+          "git status --short",
+          "git diff --cached --check",
+          "git diff --cached --stat",
+          "git diff --cached",
+          "git commit -m \"Add synthetic roster optimizer and reproducible checks\"",
+          "git branch -M main",
+          "gh auth status",
+          "gh api user --jq .login",
+          "gh repo create roster-optimizer --public --source=. --remote=origin --push",
+          "gh run list --limit 5"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 15-delivery",
+          "python3 ../../tools/portfolio.py verify --project .",
+          "python3 ../../tools/portfolio.py publish-check --project .",
+          "python3 ../../tools/portfolio.py export --project . --dest ../../github_projects/roster-optimizer",
+          "cd ../../github_projects/roster-optimizer",
+          "git init",
+          "git add .",
+          "git status --short",
+          "git diff --cached --check",
+          "git diff --cached --stat",
+          "git diff --cached",
+          "git commit -m \"Add synthetic roster optimizer and reproducible checks\"",
+          "git branch -M main",
+          "gh auth status",
+          "gh api user --jq .login",
+          "gh repo create roster-optimizer --public --source=. --remote=origin --push",
+          "gh run list --limit 5"
+        ]
+      },
+      "expected": [
+        "verify当前通过后publish-check及export；导出不含venv、运行输出、私人日志。",
+        "CI已配置Linux/Windows×Python3.11/3.12、checkout/setup-python v7；只有远端实际运行后才能填写passed。",
+        "GitHub命令需要本人的已授权登录；gh api user确认当前账号。--public将源码公开，选择私有可改--private；以下流程不证明已上传。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "publish-check显示source变化或无当前pass",
+          "fix": "完成自己的修改后重跑verify；不要手改状态文件。"
+        },
+        {
+          "symptom": "gh未登录或仓库名已存在",
+          "fix": "本人完成gh auth login；已有同名项目则选择新名字或先核实正确remote，禁止force push。"
+        },
+        {
+          "symptom": "Git缺user.name/email",
+          "fix": "配置你希望在公开commit中使用的身份后重试；不要使用提供者身份。"
+        }
+      ],
+      "evidence": [
+        "本地verify摘要、导出目录检查记录、GitHub URL、实际Actions运行URL、审查后的贡献说明。"
+      ],
+      "learn": [
+        "本地验证、独立作品审核、远端CI是不同证据；source改变须重新verify。"
+      ]
+    }
+  ],
+  "independent_change": {
+    "title": "独立扩展多人数覆盖与版本迁移",
+    "brief": "参考roster-v1只允许coverage=1。自行写新规则版本，支持每slot多名不同员工，贯通model/checker/greedy/enumerator/report；docs/independent_task.md给验收无代码答案。",
+    "acceptance": [
+      "保留全部v1行为与回归；新版本明确exactly/at-least和coverage0政策。",
+      "同slot两名不同合格可用员工合法；同人重复、人数不足/超额、未知员工被独立checker拒绝。",
+      "只一名合格员工却需2人时完整求解/枚举证明infeasible；重叠及次数边界不削弱。",
+      "两个人工小最优对照实际CP-SAT/枚举；包括同成本不同员工集，只比较合法和目标。",
+      "空问题0成本、未知版本拒绝、枚举超100000 not_solved保留；多人数覆盖率/成本/血缘同步更新。",
+      "保存基线新增测试先失败、实现后通过、自己的diff和未见夹具人工review；Q104仍未实现。"
+    ],
+    "evidence": [
+      "设计与版本迁移说明",
+      "人工最优算例与反例",
+      "真实失败/通过日志、model/checker结果",
+      "代码diff、贡献说明与人工review"
+    ],
+    "answer_provided": false
+  },
+  "cv": {
+    "safe_after_independent_work": [
+      "Extended a guided Python/OR-Tools roster optimizer with [your independently implemented feature], validating synthetic schedules against an independent rule checker and bounded exhaustive optimum comparisons.",
+      "Documented solver statuses, reproducible fixtures and input/code provenance for synthetic scheduling experiments; replace this with the exact parts you authored and reviewed."
+    ],
+    "must_not_claim": [
+      "Production deployment, real staff schedules, employer/client adoption, real monetary savings or labor-law compliance.",
+      "Entirely independently authored provider code or tests.",
+      "Remote CI passes before actual GitHub Actions execution.",
+      "Fairness, weekly hours, minimum rest, consecutive days or cross-week state that are not implemented.",
+      "Multi-person coverage completion before your independent implementation and review."
+    ]
+  },
+  "verification": {
+    "commands": [
+      [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      [
+        "tools/verify_project.py"
+      ],
+      [
+        "tools/check_lineage.py",
+        "--report",
+        "artifacts/verification/latest.json"
+      ]
+    ],
+    "expected_artifacts": [
+      "artifacts/verification/latest.json",
+      "artifacts/verification/index.html"
+    ]
+  }
+}

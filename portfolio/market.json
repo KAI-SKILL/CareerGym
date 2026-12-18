@@ -1,0 +1,382 @@
+{
+  "as_of": "2026-11-16",
+  "timezone": "Pacific/Auckland",
+  "summary": "目的抽样：优先雇主官网/ATS，补充雇主 LinkedIn 与行业协会。选取 16 个不同雇主—职位组合描述工作内容，含明确标记的历史/关闭样本；不是岗位普查，不构建数量排名。页面可读/有 Apply 只表示检索时观察到的状态，不等于申请流程已核验。 另补充1条RosterLab官方优化工程职位，供优化专项对齐；不把单条职位视为普遍需求。",
+  "roles": [
+    {
+      "id": "software",
+      "title": "软件开发 / 后端 / 全栈",
+      "work": [
+        "拆解业务需求，建模、实现 API/界面、集成、迁移、评审、测试与线上维护。",
+        "需求与验收映射、可运行系统、API 契约、失败测试、迁移和设计决策。"
+      ],
+      "tools": [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "HTML/CSS",
+        ".NET/Python（加分）",
+        "AWS/其他云（加分）",
+        "C#",
+        ".NET Framework",
+        "SQL Server",
+        "API design",
+        "AI coding harnesses",
+        "automated verification"
+      ],
+      "project_ids": [
+        "support-ticket-api",
+        "shift-allocation-pg"
+      ],
+      "source_ids": [
+        "J01",
+        "J02"
+      ]
+    },
+    {
+      "id": "analytics",
+      "title": "数据分析 / BI",
+      "work": [
+        "明确业务指标口径，SQL 清洗联表，解释变化原因，制作报告并提出可行动建议。",
+        "指标字典、可复算 SQL、数据质量记录、仪表盘和结论限制。"
+      ],
+      "tools": [
+        "Excel",
+        "Power BI（理想）",
+        "commercial KPI analysis",
+        "SQL",
+        "Power BI",
+        "SAP ECC/BW/Analytics Cloud（加分）"
+      ],
+      "project_ids": [
+        "ops-data-pipeline"
+      ],
+      "source_ids": [
+        "J04",
+        "J05"
+      ]
+    },
+    {
+      "id": "data_engineering",
+      "title": "数据工程 / 数据平台",
+      "work": [
+        "接入、转换和建模数据，保证幂等、质量、监控、血缘、治理与可恢复性。",
+        "原始到模型的管道、质量关卡、重复运行/坏数据/恢复演练及运行日志。"
+      ],
+      "tools": [
+        "SQL Server",
+        "SQL Server RDS",
+        "Aurora Postgres RDS",
+        "AWS observability",
+        "query tuning",
+        "SQL",
+        "Snowflake",
+        "dbt",
+        "Azure Data Factory",
+        "Databricks",
+        "cloud platforms",
+        "Terraform/CI/CD",
+        "SQL/NoSQL",
+        "CI/CD",
+        "data observability",
+        "two of C/C++/C#/Rust/Go/Python/JavaScript",
+        "MQTT/ZMQ（加分）",
+        "SQL joins/window functions/CTEs",
+        "Python",
+        "Fivetran",
+        "AWS"
+      ],
+      "project_ids": [
+        "ops-data-pipeline"
+      ],
+      "source_ids": [
+        "J03",
+        "J06",
+        "J07",
+        "J08"
+      ]
+    },
+    {
+      "id": "qa",
+      "title": "测试 / QA 自动化",
+      "work": [
+        "按风险设计测试，定位并复现缺陷，维护 API/UI/设备验证，接入 CI 并提供发布证据。",
+        "测试策略、故障注入、缺陷报告、自动化报告、修复前后证据。"
+      ],
+      "tools": [
+        "Playwright/Cypress/WebdriverIO",
+        "TypeScript/Kotlin/Java",
+        "API testing",
+        "CI pipelines",
+        "Java/Kotlin",
+        "Linux/Ubuntu",
+        "Python/Bash",
+        "UART/SPI/I2C/RS-232/RS-485/USB CDC",
+        "JUnit/TestNG/GitHub Actions（加分）"
+      ],
+      "project_ids": [
+        "shift-quality-lab",
+        "support-ticket-api",
+        "shift-allocation-pg"
+      ],
+      "source_ids": [
+        "J09",
+        "J10"
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "云 / DevOps / 平台工程",
+      "work": [
+        "搭建安全运行环境和部署流水线，管理配置、可观测性、事故、恢复与成本。",
+        "IaC、CI/CD、健康检查、部署/回滚与恢复手册；未实际部署不得写生产云经验。"
+      ],
+      "tools": [
+        "AWS/GCP/Azure",
+        "Terraform",
+        "PostgreSQL",
+        "REST/GraphQL",
+        "Kubernetes/Go/observability tools（加分）",
+        "Azure",
+        "Bicep/Terraform",
+        "CI/CD",
+        "identity/network/security",
+        "observability"
+      ],
+      "project_ids": [],
+      "source_ids": [
+        "J11",
+        "J12"
+      ]
+    },
+    {
+      "id": "ai_automation",
+      "title": "AI 应用 / 业务自动化",
+      "work": [
+        "理解业务流程和数据权限，构建集成/检索/助手，评估失败、交接和培训。",
+        "流程图、连接器边界、检索评估、拒答/人工复核、失败回退与用户手册。"
+      ],
+      "tools": [
+        "Power Automate",
+        "Azure Logic Apps",
+        "Power Apps",
+        "Microsoft 365 APIs/connectors",
+        "Copilot Studio/Azure AI",
+        "Python",
+        "JavaScript/TypeScript",
+        "RAG/LLM tools/structured output",
+        "Databricks/MCP",
+        "Terraform/AWS/CI/CD"
+      ],
+      "project_ids": [
+        "support-ticket-api",
+        "ops-data-pipeline"
+      ],
+      "source_ids": [
+        "J13",
+        "J14"
+      ]
+    },
+    {
+      "id": "ml",
+      "title": "机器学习工程",
+      "work": [
+        "把训练与研究结果变成可复现、可测试、可服务和可监控的模型系统。",
+        "基线、正确切分、无泄漏评估、模型卡、服务一致性测试和模型版本。"
+      ],
+      "tools": [
+        "Python",
+        "Ray Serve/SageMaker（举例）",
+        "MLflow（举例）",
+        "MLOps",
+        "CI/CD",
+        "SQL",
+        "Spark/Dask",
+        "MLflow/TensorFlow/PyTorch（加分）",
+        "Airflow/Prefect（加分）"
+      ],
+      "project_ids": [
+        "delivery-risk-ml"
+      ],
+      "source_ids": [
+        "J15",
+        "J16"
+      ]
+    },
+    {
+      "id": "optimisation",
+      "title": "优化工程 / 运筹优化（专项补充）",
+      "work": [
+        "将排班需求转为数学模型，改进解质量、鲁棒性和计算性能。",
+        "进行算法原型、基准比较；岗位还涉及LLM与优化引擎协作。"
+      ],
+      "tools": [
+        "integer programming",
+        "decomposition",
+        "metaheuristics",
+        "constraint programming",
+        "AI/LLM agents"
+      ],
+      "project_ids": [
+        "roster-optimizer"
+      ],
+      "source_ids": [
+        "J17"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "J01",
+      "title": "Contact Energy — Junior Software Engineer",
+      "url": "https://jobs.smartrecruiters.com/ContactEnergy/744000160744348-junior-software-engineer",
+      "status": "ATS 明确显示 expired；仅作历史岗位要求样本",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J02",
+      "title": "Xero — Senior Full Stack Engineer - AI Harness",
+      "url": "https://careers.xero.com/jobs/9f47da32-dd07-46ea-94ea-1e77d661af92/senior-full-stack-engineer-ai-harness/",
+      "status": "页面可读，有申请入口；未实际提交申请核验",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J03",
+      "title": "Xero — Senior Engineer - Database",
+      "url": "https://careers.xero.com/jobs/e878c8be-687d-459d-a7b0-3578dcc6b3b1/senior-engineer-database/",
+      "status": "页面可读，有申请入口；未实际提交申请核验",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J04",
+      "title": "The Warehouse Group — Retail Insights Analyst",
+      "url": "https://jobs.smartrecruiters.com/TheWarehouseGroup1/744000156899079",
+      "status": "页面可读，有申请入口；未实际提交申请核验",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J05",
+      "title": "DB Breweries / HEINEKEN — Data Analyst",
+      "url": "https://brewersguild.org.nz/job/data-analyst-db/",
+      "status": "页面可读，有申请入口；未实际提交申请核验",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J06",
+      "title": "WM New Zealand / Waste Management — Data Engineer",
+      "url": "https://jobs.smartrecruiters.com/WasteManagement8/6000000001567659-data-engineer",
+      "status": "页面可读，有申请入口；未实际提交申请核验",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J07",
+      "title": "Basis — Senior Data Engineer",
+      "url": "https://careers.wearebasis.com/jobs/8565366-senior-data-engineer",
+      "status": "页面可读，有申请入口；未实际提交申请核验",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J08",
+      "title": "ZURU — Junior Data & AI Engineer",
+      "url": "https://nz.linkedin.com/jobs/view/junior-data-ai-engineer-at-zuru-4474133727",
+      "status": "页面可读，有申请入口；未实际提交申请核验",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J09",
+      "title": "Emerge — Senior Quality Engineer",
+      "url": "https://www.emerge.nz/join-the-team/senior-quality-engineer",
+      "status": "页面可读，有申请入口；未实际提交申请核验",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J10",
+      "title": "EROAD — Junior QA Automation Engineer (Embedded Devices)",
+      "url": "https://nz.linkedin.com/jobs/view/junior-qa-automation-engineer-embedded-devices-at-eroad-4480003713",
+      "status": "页面可读，有申请入口；未实际提交申请核验",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J11",
+      "title": "Basis — Senior Platform Engineer",
+      "url": "https://careers.wearebasis.com/jobs/8565367-senior-platform-engineer",
+      "status": "页面可读，有申请入口；未实际提交申请核验",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J12",
+      "title": "WorkSafe New Zealand — DevOps Engineer",
+      "url": "https://careers.worksafe.govt.nz/jobtools/jncustomsearch.viewFullSingle?in_jnCounter=226721480&in_organid=18285",
+      "status": "页面可读，有申请入口；未实际提交申请核验",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J13",
+      "title": "Abano Healthcare — Automation & AI Engineer",
+      "url": "https://jobs.smartrecruiters.com/AbanoHealthcare/6000000001250498-data-operations-engineer-",
+      "status": "页面可读，有申请入口；未实际提交申请核验",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J14",
+      "title": "ZURU — Junior AI Integration Engineer",
+      "url": "https://nz.linkedin.com/jobs/view/junior-ai-integration-engineer-at-zuru-4411408596",
+      "status": "页面可读，有申请入口；未实际提交申请核验",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J15",
+      "title": "PredictHQ — Senior Machine Learning Engineer",
+      "url": "https://predicthq.teamtailor.com/jobs/8151938-senior-machine-learning-engineer",
+      "status": "历史样本；直接打开返回 410 Gone",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J16",
+      "title": "Xero — Senior ML Engineer (AI Products)",
+      "url": "https://nz.linkedin.com/jobs/view/senior-ml-engineer-ai-products-at-xero-4479940914",
+      "status": "明确 No longer accepting applications；历史要求样本",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "R01",
+      "title": "Hays New Zealand — Technology Snapshot FY26/27",
+      "url": "https://www.hays.net.nz/press-release/content/technology-snapshot-fy26-27",
+      "status": "市场报告，不是岗位数量排名",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "R02",
+      "title": "Robert Half New Zealand — 2026 Technology Salary Guide",
+      "url": "https://www.roberthalf.com/nz/en/insights/salary-guide/technology",
+      "status": "市场报告，不是岗位数量排名",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "R03",
+      "title": "SEEK New Zealand — Employment Report – September 2026",
+      "url": "https://nz.seek.com/about/news/article/seek-nz-employment-report-september26",
+      "status": "市场报告，不是岗位数量排名",
+      "retrieved_at": "2026-11-16"
+    },
+    {
+      "id": "J17",
+      "title": "RosterLab — Optimisation Engineer — Mathematical Optimisation & AI",
+      "url": "https://rosterlab.com/careers/optimisation-engineer",
+      "accessed_at": "2026-11-16",
+      "status": "雇主官网可读并显示Now Hiring；未核验实际申请处理情况"
+    }
+  ],
+  "limitations": [
+    "岗位家族是学习地图，不是按需求数量排序。样本刻意覆盖不同工作，不能统计岗位占比。",
+    "J01 过期、J15 页面已移除、J16 关闭；它们只说明曾出现的真实岗位要求。其他记录也须申请前复核。",
+    "初级样本的存在不说明初级岗位多、容易申请或保证录用。岗位标题 junior 也可能要求跨栈能力。",
+    "2026 年证据不能保证 2027 年岗位仍在。相对发布时间和搜索缓存日期不当作精确发布日期。",
+    "AI 技能提及不等于专职 AI 岗位。AI 应用集成、ML 工程、数据科学研究不是同一种工作。",
+    "安全、IT 支持、业务分析等也在招聘报告出现；本包编程作品不覆盖所有 ICT 工作。",
+    "作品只能支持实际完成的能力；简历不虚构商业用户、云环境、生产运维、性能提升或独立完成程度。",
+    "GitHub 发布需干净数据、可复现命令、明确个人贡献/AI 协助、测试证据和限制；仅上传文件不能证明项目完成。",
+    "RosterLab岗位要求STEM硕士/博士、建模与编程能力。本项目仅覆盖基础排班优化，不实现分解、元启发式或LLM代理，不证明达到该职位全部要求。"
+  ],
+  "full_report_href": "/market"
+}

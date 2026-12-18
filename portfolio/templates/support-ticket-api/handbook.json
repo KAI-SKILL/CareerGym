@@ -1,0 +1,607 @@
+{
+  "schema_version": 1,
+  "id": "support-ticket-api",
+  "title": "支持工单API：从需求、事务到可交接接口",
+  "title_en": "Support Ticket API — contracts, transactions and delivery",
+  "role_targets": [
+    "Backend Developer",
+    "Software Engineer",
+    "QA Automation Engineer"
+  ],
+  "goal": "从未完成骨架逐步构建真实FastAPI/SQLite服务，核对输入、重试、版本冲突与审计，最后独立扩展并交付GitHub作品。",
+  "prerequisites": [
+    "能在终端确定项目目录与Python解释器",
+    "已接触Python函数、条件、JSON与SQL基本查询",
+    "Python3.11+；首次依赖安装需要网络；本课程服务只在本机运行"
+  ],
+  "provider_supplied": [
+    "参考API、测试、合成示例、严格合同、事务实现与说明均为课程/AI辅助提供",
+    "apply按阶段复制材料，复制本身不计独立编程",
+    "开发检查在Linux完成；Windows命令尚不代表Windows实测"
+  ],
+  "learner_work": [
+    "先预测失败/重试/冲突结果，再实际调用并解释",
+    "记录合同与事务取舍，不能仅抄术语",
+    "独立完成双工单合并、失败测试、审计与贡献提交；答案不提供"
+  ],
+  "deliverables": [
+    "可独立运行的FastAPI项目与固定依赖",
+    "严格请求合同、SQLite事务和测试",
+    "真实HTTP与重启报告",
+    "英文README、中文构建说明、贡献记录、交付清单",
+    "实际GitHub仓库与验证后CI链接（上传前不预填）"
+  ],
+  "phases": [
+    {
+      "id": "01-intake",
+      "title": "创建项目文件夹，读清真实交付要求",
+      "why": "先知道用户要解决的问题和范围。create只给未完成骨架；apply复制提供者材料，不能记成自己完成编程。替换前查看自己的改动，--replace-with-backup保留旧稿到.careergym/backups。",
+      "working_directory": "CareerGym 解压根目录，然后进入 my_projects/support-ticket-api",
+      "copy_files": [
+        "README.md",
+        "README.zh-CN.md",
+        "AUTHORSHIP.md",
+        "docs/brief.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 tools\\portfolio.py create support-ticket-api --dest my_projects/support-ticket-api",
+          "Set-Location .\\my_projects\\support-ticket-api",
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 01-intake --replace-with-backup"
+        ],
+        "posix": [
+          "python3 tools/portfolio.py create support-ticket-api --dest my_projects/support-ticket-api",
+          "cd my_projects/support-ticket-api",
+          "python3 ../../tools/portfolio.py apply --project . --phase 01-intake --replace-with-backup"
+        ]
+      },
+      "expected": [
+        "自己的my_projects/support-ticket-api存在；starter入口明确未完成。",
+        "能区分处理进度status与服务维护状态service_state。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "提示目标目录已经存在",
+          "fix": "不要覆盖；选择新的空目录或进入现有项目先看已有材料。"
+        }
+      ],
+      "evidence": [
+        "写下一个重复创建、一个过期修改、一个停机与维护重叠例子。"
+      ],
+      "learn": [
+        "需求、范围和接受标准先于代码。",
+        "本例无认证/对象授权，不能放到公网处理真实工单。"
+      ]
+    },
+    {
+      "id": "02-environment",
+      "title": "建立项目专用Python环境",
+      "why": "用独立解释器安装固定依赖，避免系统Python和Anaconda混用。不需要激活虚拟环境，也不需要改变PowerShell执行策略。",
+      "working_directory": "my_projects/support-ticket-api",
+      "copy_files": [
+        "requirements.txt",
+        ".gitignore",
+        "ticket_api/__init__.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 02-environment --replace-with-backup",
+          "py -3 --version",
+          "py -3 -m venv .venv",
+          ".\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt",
+          ".\\.venv\\Scripts\\python.exe -m pip check"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 02-environment --replace-with-backup",
+          "python3 --version",
+          "python3 -m venv .venv",
+          ".venv/bin/python -m pip install -r requirements.txt",
+          ".venv/bin/python -m pip check"
+        ]
+      },
+      "expected": [
+        "Python3.11+；pip check报告无损坏依赖。",
+        "此时完整API还没有实现，不能提前说验收通过。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "下载或安装失败",
+          "fix": "保留完整错误；检查网络与Python版本，别删掉版本约束碰运气。"
+        }
+      ],
+      "evidence": [
+        "记录Python版本和依赖安装结果，不上传.venv。"
+      ],
+      "learn": [
+        "项目环境隔离与锁定版本。"
+      ]
+    },
+    {
+      "id": "03-contract",
+      "title": "先约束请求字段与更新合同",
+      "why": "在数据库写入前拒绝模糊输入。阅读每个字段和Strict配置，然后用反例说明为何true/10.0不等于人数整数。",
+      "working_directory": "my_projects/support-ticket-api",
+      "copy_files": [
+        "ticket_api/models.py",
+        "tests/test_models.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 03-contract --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -p test_models.py -v"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 03-contract --replace-with-backup",
+          ".venv/bin/python -m unittest discover -s tests -p test_models.py -v"
+        ]
+      },
+      "expected": [
+        "3个合同测试通过；布尔/浮点/字符串人数、未知键、空更新和显式null被拒绝。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "ModuleNotFoundError",
+          "fix": "确认正在项目目录并用项目.venv解释器。"
+        }
+      ],
+      "evidence": [
+        "保存至少一个被拒绝的输入及理由；解释不是靠字段名称猜类型。"
+      ],
+      "learn": [
+        "数据边界、类型转换风险、PATCH的遗漏与null区别。"
+      ]
+    },
+    {
+      "id": "04-policy",
+      "title": "把优先级和状态迁移写成独立规则",
+      "why": "先手画停机→关键服务→人数阈值的判断顺序，维护只作用于未停机的high。处理状态与维护状态不同。",
+      "working_directory": "my_projects/support-ticket-api",
+      "copy_files": [
+        "ticket_api/rules.py",
+        "tests/test_rules.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 04-policy --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -p test_rules.py -v"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 04-policy --replace-with-backup",
+          ".venv/bin/python -m unittest discover -s tests -p test_rules.py -v"
+        ]
+      },
+      "expected": [
+        "3个规则测试通过；维护不能覆盖停机；resolved必须先重开才能in_progress。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "优先级测试失败",
+          "fix": "对照具体输入，检查判断顺序；不要改expected来迁就错误实现。"
+        }
+      ],
+      "evidence": [
+        "解释两个都为high却原因不同的工单；指出哪一行代码体现停机优先。"
+      ],
+      "learn": [
+        "业务规则从HTTP和SQL分离；阈值与交叉条件需要各自反例。"
+      ]
+    },
+    {
+      "id": "05-storage",
+      "title": "持久化工单、重放回执和审计",
+      "why": "三份数据同一事务提交。先看BEGIN IMMEDIATE和异常回滚，再运行故意使审计失败的测试。",
+      "working_directory": "my_projects/support-ticket-api",
+      "copy_files": [
+        "ticket_api/repository.py",
+        "tests/test_repository.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 05-storage --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -p test_repository.py -v"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 05-storage --replace-with-backup",
+          ".venv/bin/python -m unittest discover -s tests -p test_repository.py -v"
+        ]
+      },
+      "expected": [
+        "3个仓库测试通过；重开保持数据；审计失败不留下工单或重放回执。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "数据库锁住或路径不可写",
+          "fix": "保留文件，检查是否另有写操作和目录权限；测试使用临时库，不删除自己的工作库。"
+        }
+      ],
+      "evidence": [
+        "写出创建事务内的三个写入以及其中第二步失败时的预期。"
+      ],
+      "learn": [
+        "参数化SQL、提交边界、原始响应与当前记录、版本比较。"
+      ]
+    },
+    {
+      "id": "06-http",
+      "title": "把合同和事务接到真实HTTP路由",
+      "why": "HTTP层只负责输入、状态码和请求编号；业务计算和事务不散落到多个路由里。",
+      "working_directory": "my_projects/support-ticket-api",
+      "copy_files": [
+        "ticket_api/app.py",
+        "ticket_api/__main__.py",
+        "tests/test_api.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 06-http --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 06-http --replace-with-backup",
+          ".venv/bin/python -m unittest discover -s tests -v"
+        ]
+      },
+      "expected": [
+        "目前28个测试通过，包括重试、冲突、输入错误、失败回滚及本机两线程竞争。",
+        "TestClient是进程内请求；后面另做真实TCP验收。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "出现TestClient关于httpx的弃用提醒",
+          "fix": "当前固定版本仍可运行；不要把提醒当测试通过或失败证据。升级要单独改依赖并重跑。"
+        }
+      ],
+      "evidence": [
+        "保留命令、实际测试数和失败时完整报错。"
+      ],
+      "learn": [
+        "422/404/409/503的区别；成功审计如何用X-Request-ID对应请求。"
+      ]
+    },
+    {
+      "id": "07-start-server",
+      "title": "终端一启动服务，浏览接口合同",
+      "why": "此步命令会持续运行。保持终端一打开，下一步必须在同项目目录的第二个终端操作。",
+      "working_directory": "my_projects/support-ticket-api",
+      "copy_files": [
+        "examples/create.json",
+        "tools/demo_client.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 07-start-server --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m ticket_api --db runtime\\tickets.sqlite3 --port 8000"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 07-start-server --replace-with-backup",
+          ".venv/bin/python -m ticket_api --db runtime/tickets.sqlite3 --port 8000"
+        ]
+      },
+      "expected": [
+        "服务监听127.0.0.1:8000；浏览器打开http://127.0.0.1:8000/docs。",
+        "runtime中生成本地数据库；它不属于Git交付。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "8000端口被占用",
+          "fix": "Ctrl+C停止本次启动，改--port 8001，并把后续URL一并改8001；不要结束未知进程。"
+        }
+      ],
+      "evidence": [
+        "记录实际端口和/health返回，不截图冒充HTTP检查。"
+      ],
+      "learn": [
+        "服务进程、请求客户端与数据文件是三件不同的东西。"
+      ]
+    },
+    {
+      "id": "08-manual-request",
+      "title": "终端二创建、读取与更新一条工单",
+      "why": "先亲手发送一条合成创建请求，然后运行可重复的演示客户端完成另一条工单的创建、读取、修改、审计。下面命令在同项目目录第二个终端执行；终端一继续运行。",
+      "working_directory": "my_projects/support-ticket-api",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          "Invoke-RestMethod http://127.0.0.1:8000/health",
+          "Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/tickets -ContentType 'application/json' -Headers @{'Idempotency-Key'='manual-create-001'} -Body (Get-Content -Raw examples\\create.json) | ConvertTo-Json -Depth 6",
+          ".\\.venv\\Scripts\\python.exe tools\\demo_client.py --base-url http://127.0.0.1:8000 --output evidence\\manual-demo.json",
+          "Get-Content evidence\\manual-demo.json"
+        ],
+        "posix": [
+          "curl -i -H 'Content-Type: application/json' -H 'Idempotency-Key: manual-create-001' --data-binary @examples/create.json http://127.0.0.1:8000/tickets",
+          ".venv/bin/python tools/demo_client.py --base-url http://127.0.0.1:8000 --output evidence/manual-demo.json",
+          "cat evidence/manual-demo.json"
+        ]
+      },
+      "expected": [
+        "手工请求首次201、同请求重放200；演示客户端使用另一key，首次创建201、读取200、更新后version=2、审计created/updated。",
+        "重复运行演示不再新增工单，会先读取当前版本决定是否更新。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "连接被拒绝",
+          "fix": "确认终端一仍运行、两边端口一致；不要先改业务代码。"
+        }
+      ],
+      "evidence": [
+        "保留合成请求响应报告；自己解释每个HTTP状态。"
+      ],
+      "learn": [
+        "创建响应、当前资源、审计事件各自代表什么时间点。"
+      ]
+    },
+    {
+      "id": "09-retry-and-conflict",
+      "title": "对照网络重试与过期修改",
+      "why": "重试创建用原key与原请求，不能修改请求后继续复用key。更新读当前版本，不能盲目重放旧expected_version。",
+      "working_directory": "my_projects/support-ticket-api",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -p test_api.py -v"
+        ],
+        "posix": [
+          ".venv/bin/python -m unittest discover -s tests -p test_api.py -v"
+        ]
+      },
+      "expected": [
+        "同key不同payload409；相同payload重放创建快照；过期更新409且最新状态不变。",
+        "两线程测试用独立连接和启动屏障，仍只是本机SQLite写竞争检查。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "第二次创建得到version1但GET得到version2",
+          "fix": "这是原始创建回执的明确合同；用GET获得当前记录，不篡改历史回执。"
+        }
+      ],
+      "evidence": [
+        "在两个终端分别读取同version后修改，保留一成功一冲突的证据并说明处理决定。"
+      ],
+      "learn": [
+        "幂等不是忽略所有重复请求；乐观版本不是认证或分布式一致性保证。"
+      ]
+    },
+    {
+      "id": "10-reject-bad-input",
+      "title": "主动发送坏输入并核对未写入",
+      "why": "把true当人数是本任务的错误输入。预期422属于合同正常拒绝，不能改成200让演示变绿。",
+      "working_directory": "my_projects/support-ticket-api",
+      "copy_files": [
+        "examples/invalid.json"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 10-reject-bad-input --replace-with-backup",
+          "try { Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/tickets -ContentType 'application/json' -Headers @{'Idempotency-Key'='manual-invalid-001'} -Body (Get-Content -Raw examples\\invalid.json) } catch { Write-Output $_.Exception.Message }",
+          "Invoke-RestMethod http://127.0.0.1:8000/tickets | ConvertTo-Json -Depth 6"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 10-reject-bad-input --replace-with-backup",
+          "curl -i -H 'Content-Type: application/json' -H 'Idempotency-Key: manual-invalid-001' --data-binary @examples/invalid.json http://127.0.0.1:8000/tickets",
+          "curl http://127.0.0.1:8000/tickets"
+        ]
+      },
+      "expected": [
+        "坏请求422；列表没有新添一条无效工单。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "命令显示422错误",
+          "fix": "对照字段类型，这是预期拒绝；如果数量增加才是实现缺陷。"
+        }
+      ],
+      "evidence": [
+        "坏输入、返回状态以及请求前后列表数量。"
+      ],
+      "learn": [
+        "失败状态与数据副作用必须一起验收。"
+      ]
+    },
+    {
+      "id": "11-real-http-restart",
+      "title": "独立进程做HTTP与重启验收",
+      "why": "脚本创建临时库和临时端口，实际启动服务、发TCP请求、停止再重启同库。不依赖TestClient，也不碰你的工作库。",
+      "working_directory": "my_projects/support-ticket-api",
+      "copy_files": [
+        "tools/smoke.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 11-real-http-restart --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe tools\\smoke.py --output evidence\\http-smoke.json",
+          "Get-Content evidence\\http-smoke.json"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 11-real-http-restart --replace-with-backup",
+          ".venv/bin/python tools/smoke.py --output evidence/http-smoke.json",
+          "cat evidence/http-smoke.json"
+        ]
+      },
+      "expected": [
+        "status=passed，actual_http=true，共10个实际检查。",
+        "重启后当前记录version2与原始创建回执version1分别保持。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "smoke超时或失败",
+          "fix": "检查实际错误和服务启动，不能删除断言/跳过重启；脚本失败返回非零，不生成通过报告。"
+        }
+      ],
+      "evidence": [
+        "真实HTTP报告、实际平台/Python版本；不得把Linux结果标Windows。"
+      ],
+      "learn": [
+        "端到端验证与单元测试不同；控制进程生命周期并核对持久化。"
+      ]
+    },
+    {
+      "id": "12-review-transaction",
+      "title": "回到代码说明事务和失败恢复",
+      "why": "运行通过之后审查边界。看目录依赖与事务图，用自己的语言解释失败为何不会留下半条工单。",
+      "working_directory": "my_projects/support-ticket-api",
+      "copy_files": [
+        "docs/architecture.md",
+        "docs/sources.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 12-review-transaction --replace-with-backup",
+          "Get-Content docs\\architecture.md",
+          "Get-Content ticket_api\\repository.py"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 12-review-transaction --replace-with-backup",
+          "cat docs/architecture.md",
+          "cat ticket_api/repository.py"
+        ]
+      },
+      "expected": [
+        "能指出BEGIN、commit、rollback、请求哈希与版本判断的位置。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "只会复述函数名",
+          "fix": "选一个审计写入失败的具体输入，从SQL写入顺序解释回滚。"
+        }
+      ],
+      "evidence": [
+        "为架构文档六个问题写自己的回答，保留未确定项供复核。"
+      ],
+      "learn": [
+        "审计记录不是不可篡改外部账本；单机锁不等于多服务容量保护。"
+      ]
+    },
+    {
+      "id": "13-independent-change",
+      "title": "独立增加重复工单合并",
+      "why": "此步不提供合并实现。先写失败测试，再设计双记录版本校验与事务。提供参考代码不等于完成这一要求。",
+      "working_directory": "my_projects/support-ticket-api",
+      "copy_files": [
+        "docs/independent-change.md",
+        "docs/contribution.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 13-independent-change --replace-with-backup",
+          "Get-Content docs\\independent-change.md",
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 13-independent-change --replace-with-backup",
+          "cat docs/independent-change.md",
+          ".venv/bin/python -m unittest discover -s tests -v"
+        ]
+      },
+      "expected": [
+        "旧回归通过只能证明旧合同；新增合并需求仍待你实现并验收。",
+        "个人贡献记录必须填写实际修改与测试。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "旧测试都绿但没有合并端点",
+          "fix": "不要标独立任务完成；补新需求的失败测试和实现。"
+        }
+      ],
+      "evidence": [
+        "独立需求决定表、失败→修复证据、个人提交差异与新增HTTP场景。"
+      ],
+      "learn": [
+        "需求变更、先失败后修复、跨记录事务和可解释个人贡献。"
+      ]
+    },
+    {
+      "id": "14-delivery",
+      "title": "整理交付、复现说明与简历证据",
+      "why": "先从新目录验证，再准备GitHub。仓库里要说明提供者材料、个人变更和未验证范围，不用测试数量冒充业务收益。",
+      "working_directory": "my_projects/support-ticket-api",
+      "copy_files": [
+        "docs/acceptance.md",
+        "docs/demo-script.md",
+        ".github/workflows/ci.yml"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 14-delivery --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v",
+          ".\\.venv\\Scripts\\python.exe tools\\smoke.py --output evidence\\http-smoke.json",
+          "git diff --check",
+          "git status --short",
+          "Get-Content docs\\acceptance.md"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 14-delivery --replace-with-backup",
+          ".venv/bin/python -m unittest discover -s tests -v",
+          ".venv/bin/python tools/smoke.py --output evidence/http-smoke.json",
+          "git diff --check",
+          "git status --short",
+          "cat docs/acceptance.md"
+        ]
+      },
+      "expected": [
+        "本地验收证据与待上传的准确commit一致。",
+        "如果尚未git init，先按课程统一GitHub交付流程初始化；不能把git命令失败当验收完成。",
+        "排除.venv/runtime/.env；GitHub CI必须等真实运行链接，不能因有YAML就写通过。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "准备上传发现个人路径或秘密",
+          "fix": "先从提交中去掉；如果秘密已公开则轮换并处理历史，不能仅删工作区文件。"
+        }
+      ],
+      "evidence": [
+        "贡献记录、实际检查摘要、仓库提交、CI链接及2–3分钟演示。"
+      ],
+      "learn": [
+        "陌生目录复现、代码审阅、提交边界、诚实的简历与面试演示。"
+      ]
+    }
+  ],
+  "independent_change": {
+    "title": "合并重复工单并保留双边审计",
+    "brief": "增加带双expected_version和幂等合同的合并操作；来源与目标必须同一事务校验和更新，失败不能只改一边。完整要求见docs/independent-change.md。",
+    "acceptance": [
+      "拒绝自合并、非法目标、过期任一版本和重复产生审计",
+      "成功时两条版本各递增一次并保留可关联的双边审计",
+      "新增真实HTTP、重启、事务中途失败及旧合同回归",
+      "贡献记录描述实际独立实现，保留提供者基线"
+    ],
+    "evidence": [
+      "新需求决定表",
+      "失败→修复测试",
+      "个人提交diff",
+      "实际HTTP报告和演示"
+    ],
+    "answer_provided": false
+  },
+  "cv": {
+    "safe_after_independent_work": [
+      "Extended an AI-assisted FastAPI/SQLite support-ticket service with [your independently implemented change], strict request validation, transactional audit history and version-conflict tests.",
+      "Verified [actual scenarios] through an independently started HTTP service and restart checks; documented replay semantics, failure recovery and deployment limitations."
+    ],
+    "must_not_claim": [
+      "Do not call copied course code independently authored work",
+      "Do not claim production users, employer experience, uptime, throughput or savings",
+      "Do not claim authentication, object authorization, PostgreSQL, cloud deployment or Windows validation unless actually added and verified"
+    ]
+  },
+  "verification": {
+    "commands": [
+      [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      [
+        "tools/smoke.py",
+        "--output",
+        "evidence/http-smoke.json"
+      ]
+    ],
+    "expected_artifacts": [
+      "evidence/http-smoke.json"
+    ]
+  }
+}

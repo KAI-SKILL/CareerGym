@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "project_id": "delivery-risk-ml",
+  "at": "2026-11-16T10:57:13.167843+00:00",
+  "status": "passed",
+  "source_digest": "533e943c05a2064cf82b526b3ea232544f54ae9dd873ac26546eefa8d73d5d3a",
+  "platform": "linux",
+  "learner_mastery": false,
+  "independent_change_verified": false,
+  "github_uploaded": false,
+  "github_ci_verified": false,
+  "commands": [
+    {
+      "argv": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 3.645
+    },
+    {
+      "argv": [
+        "tools/smoke.py"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 1.936
+    },
+    {
+      "argv": [
+        "-m",
+        "delivery_risk",
+        "inspect",
+        "--data",
+        "data/deliveries.csv"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 0.568
+    }
+  ],
+  "meaning": "提供材料在此开发环境的真实验收；没有证明用户独立完成、真实业务收益或远端CI通过。"
+}

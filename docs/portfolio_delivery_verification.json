@@ -1,0 +1,81 @@
+{
+  "version": "3.8.0-portfolio",
+  "environment": "Linux / CPython 3.12.14; clean dependency environment; genuine PostgreSQL17 for PG project",
+  "projects": [
+    {
+      "project_id": "ops-data-pipeline",
+      "phases": 12,
+      "reference_files": 25,
+      "verification_commands": 2,
+      "status": "passed",
+      "exported_files": 26,
+      "source_digest": "857c465743a97ccf317cc2bfff6f5e46a509f21b0c7cc3956f80d3dd85cbdd55",
+      "github_uploaded": false,
+      "github_ci_verified": false,
+      "learner_mastery": false
+    },
+    {
+      "project_id": "support-ticket-api",
+      "phases": 14,
+      "reference_files": 27,
+      "verification_commands": 2,
+      "status": "passed",
+      "exported_files": 28,
+      "source_digest": "dfe470c83dd5064942462dafee6c76ef73ec036035afa155cc36541e39b14007",
+      "github_uploaded": false,
+      "github_ci_verified": false,
+      "learner_mastery": false
+    },
+    {
+      "project_id": "delivery-risk-ml",
+      "phases": 12,
+      "reference_files": 25,
+      "verification_commands": 3,
+      "status": "passed",
+      "exported_files": 26,
+      "source_digest": "533e943c05a2064cf82b526b3ea232544f54ae9dd873ac26546eefa8d73d5d3a",
+      "github_uploaded": false,
+      "github_ci_verified": false,
+      "learner_mastery": false
+    },
+    {
+      "project_id": "shift-quality-lab",
+      "phases": 16,
+      "reference_files": 42,
+      "verification_commands": 1,
+      "status": "passed",
+      "exported_files": 43,
+      "source_digest": "a6d4bdb9e70a2366af41c8670f59efd1004ff6fbc4598b07a3b1d8d5b6a5f8bd",
+      "github_uploaded": false,
+      "github_ci_verified": false,
+      "learner_mastery": false
+    },
+    {
+      "project_id": "shift-allocation-pg",
+      "phases": 16,
+      "reference_files": 38,
+      "verification_commands": 1,
+      "status": "passed",
+      "exported_files": 39,
+      "source_digest": "5b154e2c12abc69013b063c5132b07aabbce1edf5b7cc410ad3df6c7b2b05da8",
+      "github_uploaded": false,
+      "github_ci_verified": false,
+      "learner_mastery": false
+    },
+    {
+      "project_id": "roster-optimizer",
+      "phases": 15,
+      "reference_files": 33,
+      "verification_commands": 3,
+      "status": "passed",
+      "exported_files": 34,
+      "source_digest": "93a06dfd4301f97de46fa647d36dc8d8e8a84309b8a78872256d2406d54c9671",
+      "github_uploaded": false,
+      "github_ci_verified": false,
+      "learner_mastery": false
+    }
+  ],
+  "github_uploaded": false,
+  "github_ci_verified": false,
+  "learner_mastery": false
+}

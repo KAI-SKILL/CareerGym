@@ -1,0 +1,711 @@
+{
+  "schema_version": 1,
+  "id": "shift-allocation-pg",
+  "title": "真实PostgreSQL班次分配：事务、权限与并发",
+  "title_en": "PostgreSQL Shift Allocation — atomicity, authorization and concurrency",
+  "role_targets": [
+    "Backend Developer",
+    "Software Engineer",
+    "QA Automation Engineer",
+    "Data/Platform Engineer"
+  ],
+  "goal": "从未完成骨架逐阶段构建真实PG17/FastAPI服务，实测原子写入、可信权限与容量竞争，独立扩展后按标准交付GitHub作品。",
+  "prerequisites": [
+    "Python3.11+、基本JSON/函数/SQL",
+    "本机PostgreSQL17与独立合成数据库；不使用生产库",
+    "了解终端cwd与Python解释器；首次安装需要网络"
+  ],
+  "provider_supplied": [
+    "参考代码/合成数据/测试/16阶段手册/CI为课程AI辅助提供",
+    "apply复制不算独立编程，验证通过不算学习完成",
+    "开发验证Linux真实PG17；PowerShell说明不等于真实Windows运行"
+  ],
+  "learner_work": [
+    "先预测再执行，记录实际失败与解释",
+    "逐表核对事务证据、真实并发同步点与授权矩阵",
+    "独立设计/实现/测试跨班次原子调岗，记录个人commit与AI辅助边界"
+  ],
+  "deliverables": [
+    "真实PG持久化API和SQL schema",
+    "严格输入/当前对象授权/事务事件幂等",
+    "真实HTTP+SQL+重启+并发+回滚报告",
+    "中英文README、分步构建、独立贡献与交付清单",
+    "实际GitHub仓库和实际CI链接；未上传不预填"
+  ],
+  "phases": [
+    {
+      "id": "01-intake",
+      "title": "创建项目，保留初始预测与未完成骨架",
+      "why": "先界定组织、门店、容量与交付。create只给TODO；apply是提供者材料复制，不能算独立实现。覆盖修改必须先看差异；--replace-with-backup将旧稿放.careergym/backups。",
+      "working_directory": "CareerGym 解压根目录，然后进入 my_projects/shift-allocation-pg",
+      "copy_files": [
+        "README.md",
+        "README.zh-CN.md",
+        "AUTHORSHIP.md",
+        "MY_CONTRIBUTIONS.md",
+        "docs/brief.md",
+        "docs/decision-journal.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 tools\\portfolio.py create shift-allocation-pg --dest my_projects/shift-allocation-pg",
+          "Set-Location .\\my_projects\\shift-allocation-pg",
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 01-intake --replace-with-backup",
+          "py -3 shift_api\\app.py"
+        ],
+        "posix": [
+          "python3 tools/portfolio.py create shift-allocation-pg --dest my_projects/shift-allocation-pg",
+          "cd my_projects/shift-allocation-pg",
+          "python3 ../../tools/portfolio.py apply --project . --phase 01-intake --replace-with-backup",
+          "python3 shift_api/app.py"
+        ]
+      },
+      "expected": [
+        "自己的项目目录建立，starter明确未实现。",
+        "同一事件重送、另一来源同编号、取消恢复和最后名额分别有自己的初始预测。",
+        "最后一条starter命令预期NotImplementedError、退出1；这是明确未完成起点，不登记验证通过。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "目标已存在",
+          "fix": "进入原目录检查；不要删除已有练习。选新空目录时将后续cwd一起改。"
+        }
+      ],
+      "evidence": [
+        "在docs/decision-journal.md写下4种边界预测；标记课程提供与个人待做。"
+      ],
+      "learn": [
+        "业务身份和事件身份不同。",
+        "复制、运行、理解、独立贡献是不同状态。"
+      ]
+    },
+    {
+      "id": "02-environment",
+      "title": "建立专用Python环境与固定依赖",
+      "why": "从3.11+独立venv开始；命令使用完整解释器，无需激活或放宽PowerShell策略。",
+      "working_directory": "my_projects/shift-allocation-pg",
+      "copy_files": [
+        "requirements.txt",
+        ".gitignore",
+        "shift_api/__init__.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 02-environment --replace-with-backup",
+          "py -3 --version",
+          "py -3 -m venv .venv",
+          ".\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt",
+          ".\\.venv\\Scripts\\python.exe -m pip check"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 02-environment --replace-with-backup",
+          "python3 --version",
+          "python3 -m venv .venv",
+          ".venv/bin/python -m pip install -r requirements.txt",
+          ".venv/bin/python -m pip check"
+        ]
+      },
+      "expected": [
+        "venv内有固定FastAPI/psycopg3/httpx依赖；pip check无冲突。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "下载失败",
+          "fix": "检查网络与解释器版本，保留报错；不要去掉版本固定来掩盖问题。"
+        }
+      ],
+      "evidence": [
+        "记录Python版本与依赖安装结果。"
+      ],
+      "learn": [
+        "依赖环境和数据库环境是两件事。"
+      ]
+    },
+    {
+      "id": "03-postgresql",
+      "title": "配置自己的PG17合成数据库并验证连接",
+      "why": "先按setup文档创建非superuser角色/专用库并配置私密密码；缺失PG必须阻塞。下面DSN仅在尚未设置时填本机默认连接，不包含密码。",
+      "working_directory": "my_projects/shift-allocation-pg",
+      "copy_files": [
+        "shift_api/db.py",
+        "tools/_bootstrap.py",
+        "tools/check_environment.py",
+        "docs/setup.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 03-postgresql --replace-with-backup",
+          "Get-Content docs\\setup.md",
+          "if (-not $env:B8_PG_DSN) { $env:B8_PG_DSN = \"host=127.0.0.1 port=5432 dbname=careergym_shift user=careergym_shift\" }",
+          "if (-not $env:B8_PG_SCHEMA) { $env:B8_PG_SCHEMA = \"careergym_shift_demo\" }",
+          ".\\.venv\\Scripts\\python.exe tools\\check_environment.py"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 03-postgresql --replace-with-backup",
+          "cat docs/setup.md",
+          "export B8_PG_DSN=\"${B8_PG_DSN:-host=127.0.0.1 port=5432 dbname=careergym_shift user=careergym_shift}\"",
+          "export B8_PG_SCHEMA=\"${B8_PG_SCHEMA:-careergym_shift_demo}\"",
+          ".venv/bin/python tools/check_environment.py"
+        ]
+      },
+      "expected": [
+        "ready且postgres_version_num主版本17；密码不出现在报告。",
+        "未连接时退出2/environment_blocked，先修环境。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "connection unavailable或版本不符",
+          "fix": "按setup核对服务/端口/数据库/用户名/私密密码；不能转SQLite或跳过此关。"
+        }
+      ],
+      "evidence": [
+        "记录安全的版本输出，不截图密码输入。"
+      ],
+      "learn": [
+        "服务、数据库、schema、连接角色的边界。"
+      ]
+    },
+    {
+      "id": "04-schema",
+      "title": "建立合成模型并核对需求量和容量",
+      "why": "新schema初始化不覆盖旧schema；复合外键保证班次和员工site一致。required_headcount是需求，capacity是上限。",
+      "working_directory": "my_projects/shift-allocation-pg",
+      "copy_files": [
+        "shift_api/schema.sql",
+        "shift_api/seed.py",
+        "tools/init_demo.py",
+        "tools/inspect_db.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 04-schema --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe tools\\init_demo.py",
+          ".\\.venv\\Scripts\\python.exe tools\\inspect_db.py"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 04-schema --replace-with-backup",
+          ".venv/bin/python tools/init_demo.py",
+          ".venv/bin/python tools/inspect_db.py"
+        ]
+      },
+      "expected": [
+        "两组织三门店，shift-a2需求1/容量2；运行目录有私密随机token文件。",
+        "重复init拒绝，不清空旧数据。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "schema已存在或token文件已存在",
+          "fix": "保留原schema和token；需要新练习时使用新项目目录与新schema，别DROP DATABASE。"
+        }
+      ],
+      "evidence": [
+        "独立SQL概况与自己的需求/容量解释。"
+      ],
+      "learn": [
+        "主键/复合外键与状态约束。",
+        "业务ID不因事件来源改变。"
+      ]
+    },
+    {
+      "id": "05-contract",
+      "title": "把输入与状态合同变成失败测试",
+      "why": "先观察bool/float/string版本、额外身份字段和非法键为什么必须拒绝。",
+      "working_directory": "my_projects/shift-allocation-pg",
+      "copy_files": [
+        "shift_api/models.py",
+        "tests/__init__.py",
+        "tests/test_contract.py",
+        "docs/api-contract.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 05-contract --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m unittest tests.test_contract -v"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 05-contract --replace-with-backup",
+          ".venv/bin/python -m unittest tests.test_contract -v"
+        ]
+      },
+      "expected": [
+        "4合同测试通过；true、1.0、字符串版本均不被静默转换。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "导入pydantic失败",
+          "fix": "使用本项目.venv解释器；检查阶段02。"
+        }
+      ],
+      "evidence": [
+        "保存一个无效输入及其应有结果；区分422/401/403/404/409。"
+      ],
+      "learn": [
+        "语法验证不替代对象授权与数据库约束。"
+      ]
+    },
+    {
+      "id": "06-identity",
+      "title": "将随机令牌绑定到服务端当前主体与门店",
+      "why": "身份、角色、租户和source来自服务器映射；客户端owner header不能授予权限。令牌散列/原文均不公开。",
+      "working_directory": "my_projects/shift-allocation-pg",
+      "copy_files": [
+        "shift_api/auth.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 06-identity --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe tools\\inspect_db.py --identities"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 06-identity --replace-with-backup",
+          ".venv/bin/python tools/inspect_db.py --identities"
+        ]
+      },
+      "expected": [
+        "查看七个主体及site授权但不输出token_hash或token。",
+        "员工只读自己，经理只管当前有权门店。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "令牌八小时后失效",
+          "fix": "按setup使用新的独立demo身份；不得把认证检查删掉。"
+        }
+      ],
+      "evidence": [
+        "手画权限矩阵，预测同tenant另一site和另一tenant结果。"
+      ],
+      "learn": [
+        "本地教学token不是生产OAuth。",
+        "权限撤销后不能复用旧缓存绕过。"
+      ]
+    },
+    {
+      "id": "07-transaction",
+      "title": "把分配与事件收据放进同一个真实PG事务",
+      "why": "连接上下文管理commit/rollback/close；同source/event唯一，先授权再重放。",
+      "working_directory": "my_projects/shift-allocation-pg",
+      "copy_files": [
+        "shift_api/service.py",
+        "tests/test_postgres.py",
+        "docs/transaction-design.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 07-transaction --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m unittest tests.test_postgres.PostgreSQLTests.test_success_commits_both_tables tests.test_postgres.PostgreSQLTests.test_exact_replay_and_payload_conflict tests.test_postgres.PostgreSQLTests.test_same_event_number_other_source_is_independent -v"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 07-transaction --replace-with-backup",
+          ".venv/bin/python -m unittest tests.test_postgres.PostgreSQLTests.test_success_commits_both_tables tests.test_postgres.PostgreSQLTests.test_exact_replay_and_payload_conflict tests.test_postgres.PostgreSQLTests.test_same_event_number_other_source_is_independent -v"
+        ]
+      },
+      "expected": [
+        "3个真实PG测试通过；同来源重送只一条，另一来源相同编号可并存。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "UndefinedTable或模块缺失",
+          "fix": "确认阶段04 schema/seed、05 models、06 auth都已复制；不要只运行最后代码。"
+        }
+      ],
+      "evidence": [
+        "在journal解释交易边界与复合事件身份，记录真实PG结果。"
+      ],
+      "learn": [
+        "异常必须穿出事务context才回滚；不能catch-all返回空结果。"
+      ]
+    },
+    {
+      "id": "08-http",
+      "title": "启动真实本机HTTP并手动调用",
+      "why": "将服务暴露到loopback；先用两个终端完成一次创建/原事件重试。持续服务是本阶段人工操作，不是有限verify命令。",
+      "working_directory": "my_projects/shift-allocation-pg",
+      "copy_files": [
+        "shift_api/app.py",
+        "tools/serve.py",
+        "tools/demo_request.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 08-http --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe tools\\serve.py --port 8767"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 08-http --replace-with-backup",
+          ".venv/bin/python tools/serve.py --port 8767"
+        ]
+      },
+      "expected": [
+        "终端A保持运行，127.0.0.1:8767可访问。",
+        "终端B进入同一个my_projects/shift-allocation-pg，用项目解释器执行tools/demo_request.py create --event-id manual-1两次；响应ID一致。",
+        "终端B只发HTTP无需DB环境；若要直接SQL则重新设本机DB环境。Ctrl+C停止终端A自己启动的服务。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "端口占用",
+          "fix": "停止自己上次启动的进程或选新端口；客户端--port同步改，别杀不属于自己的进程。"
+        }
+      ],
+      "evidence": [
+        "自己的实际HTTP响应与同ID重放；不展示私密token文件。"
+      ],
+      "learn": [
+        "真实TCP与直接函数调用不同。"
+      ]
+    },
+    {
+      "id": "09-persistence",
+      "title": "用独立SQL与API重启证明持久化",
+      "why": "smoke自己启动和停止API，不依赖阶段08的持续服务；随机测试schema不会污染手动demo。",
+      "working_directory": "my_projects/shift-allocation-pg",
+      "copy_files": [
+        "tools/smoke.py",
+        "docs/testing.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 09-persistence --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe tools\\smoke.py --scenario persistence --output evidence/persistence.json"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 09-persistence --replace-with-backup",
+          ".venv/bin/python tools/smoke.py --scenario persistence --output evidence/persistence.json"
+        ]
+      },
+      "expected": [
+        "真实HTTP创建→独立SQL可见→API重启→同ID读取，报告passed。",
+        "请求连接释放；丢弃应用确认后同事件重试恢复结果。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "子进程启动失败",
+          "fix": "看本次runtime服务器日志；核对PG和完整服务文件；旧报告不能替代本次结果。"
+        }
+      ],
+      "evidence": [
+        "evidence/persistence.json和对丢确认模拟边界的说明。"
+      ],
+      "learn": [
+        "服务重启不等于数据库重建。"
+      ]
+    },
+    {
+      "id": "10-rollback",
+      "title": "触发真实第二写失败并对账两张表",
+      "why": "测试用PG NOT NULL约束产生真实故障；覆盖新增与已有分配状态变更，证明没有半提交。",
+      "working_directory": "my_projects/shift-allocation-pg",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 10-rollback --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m unittest tests.test_postgres.PostgreSQLTests.test_second_write_real_constraint_failure_rolls_back_create tests.test_postgres.PostgreSQLTests.test_second_write_failure_rolls_back_existing_state -v",
+          ".\\.venv\\Scripts\\python.exe tools\\smoke.py --scenario rollback --output evidence/rollback.json"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 10-rollback --replace-with-backup",
+          ".venv/bin/python -m unittest tests.test_postgres.PostgreSQLTests.test_second_write_real_constraint_failure_rolls_back_create tests.test_postgres.PostgreSQLTests.test_second_write_failure_rolls_back_existing_state -v",
+          ".venv/bin/python tools/smoke.py --scenario rollback --output evidence/rollback.json"
+        ]
+      },
+      "expected": [
+        "故障请求503，assignment与event_receipts的before/after一致。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "有孤立assignment或版本改变",
+          "fix": "停在此关，检查事务边界；保留失败快照，不只重跑成功路径。"
+        }
+      ],
+      "evidence": [
+        "两表快照逐字段对照，解释mock返回值为什么不能替代。"
+      ],
+      "learn": [
+        "DB故障不等于空结果，不清库掩盖。"
+      ]
+    },
+    {
+      "id": "11-authorization",
+      "title": "检验越权、撤权、过期与幂等缓存命中",
+      "why": "另一组织/门店404、员工只读自己，旧授权撤销后旧事件重放也拒绝；不同主体不能猜键读缓存。",
+      "working_directory": "my_projects/shift-allocation-pg",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 11-authorization --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe tools\\smoke.py --scenario authorization --output evidence/authorization.json"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 11-authorization --replace-with-backup",
+          ".venv/bin/python tools/smoke.py --scenario authorization --output evidence/authorization.json"
+        ]
+      },
+      "expected": [
+        "身份/门店/员工权限矩阵与旧事件重放拒绝均passed；正确路径仍通过。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "其他主体得到他人旧结果",
+          "fix": "视作实际漏洞；必须把当前资源授权移到所有收据重放前。"
+        }
+      ],
+      "evidence": [
+        "evidence/authorization.json，并解释401/403/404/409各自含义。"
+      ],
+      "learn": [
+        "所有响应路径都需当前授权，不只第一次创建。"
+      ]
+    },
+    {
+      "id": "12-lifecycle",
+      "title": "保持取消重送和恢复的稳定分配身份",
+      "why": "取消/恢复是同一业务分配的状态转换，不是删除后新建；不同操作不能复用事件键。",
+      "working_directory": "my_projects/shift-allocation-pg",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 12-lifecycle --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe tools\\smoke.py --scenario lifecycle --output evidence/lifecycle.json"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 12-lifecycle --replace-with-backup",
+          ".venv/bin/python tools/smoke.py --scenario lifecycle --output evidence/lifecycle.json"
+        ]
+      },
+      "expected": [
+        "取消version2，原取消重送不再变，恢复同ID/version3；过期版本409。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "恢复失败容量409",
+          "fix": "检查其他active占位；恢复必须遵守与create相同容量保护，不能强制绕过。"
+        }
+      ],
+      "evidence": [
+        "记录同一assignment_id全过程与原响应重放/当前GET差异。"
+      ],
+      "learn": [
+        "幂等重放返回历史响应，当前状态需读取。"
+      ]
+    },
+    {
+      "id": "13-concurrency",
+      "title": "复现错误并发，再证明统一锁保护所有写入",
+      "why": "真实两个连接先同时读到余量1的错误反例；正确API让双HTTP在锁前同步，再竞争。",
+      "working_directory": "my_projects/shift-allocation-pg",
+      "copy_files": [
+        "tools/unsafe_race.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 13-concurrency --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe tools\\unsafe_race.py",
+          ".\\.venv\\Scripts\\python.exe tools\\smoke.py --scenario concurrency --output evidence/concurrency.json",
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 13-concurrency --replace-with-backup",
+          ".venv/bin/python tools/unsafe_race.py",
+          ".venv/bin/python tools/smoke.py --scenario concurrency --output evidence/concurrency.json",
+          ".venv/bin/python -m unittest discover -s tests -v"
+        ]
+      },
+      "expected": [
+        "错误脚本expected_failure_reproduced：active2/cap1，只在自有临时schema。",
+        "正确不同事件一201一409；同事件双201但一分配一收据；restore/create最多一成功。",
+        "25测试通过，需求与capacity分离、有限锁等待也验证。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "只有一个请求进入门闩",
+          "fix": "检查同步点位置、HTTP线程与超时；不要改成顺序请求并称并发通过。"
+        }
+      ],
+      "evidence": [
+        "对比unsafe-race与concurrency报告；标出两请求真实进入同步点和SQL最终active。"
+      ],
+      "learn": [
+        "先锁存在的shift父行，再count；所有写入一致。",
+        "不把固定线程赢家当合同。"
+      ]
+    },
+    {
+      "id": "14-independent",
+      "title": "独立完成有权限与版本的跨班次原子调岗",
+      "why": "完整需求无答案。必须自己的设计/迁移/失败测试/修复/解释，复制参考不计独立贡献。",
+      "working_directory": "my_projects/shift-allocation-pg",
+      "copy_files": [
+        "docs/independent-change.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 14-independent --replace-with-backup",
+          "Get-Content docs\\independent-change.md"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 14-independent --replace-with-backup",
+          "cat docs/independent-change.md"
+        ]
+      },
+      "expected": [
+        "此阶段不会自动变为完成：先写合同、迁移与锁序决定，再实现并真实验证。",
+        "MY_CONTRIBUTIONS.md保留实际做过与未做的边界。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "不知道如何保证两个班次同时变更",
+          "fix": "先画失败状态和验收表，设计最小真实PG反例；不要把cancel+create两个HTTP当原子。"
+        }
+      ],
+      "evidence": [
+        "自己的设计、失败→修复、迁移前后对账、真实HTTP/SQL、个人commit diff。"
+      ],
+      "learn": [
+        "把单资源事务原则迁移到双资源冲突，保持归属和稳定身份。"
+      ]
+    },
+    {
+      "id": "15-delivery",
+      "title": "执行完整验收并准备纯源码交付",
+      "why": "本阶段材料先补齐，再以项目解释器验证；代码改变后旧摘要失效。源码schema/测试保留，token/环境/运行目录排除。",
+      "working_directory": "my_projects/shift-allocation-pg",
+      "copy_files": [
+        "tools/verify.py",
+        "docs/delivery.md",
+        "docs/coverage.md",
+        "docs/github.md",
+        "sources.json",
+        ".github/workflows/ci.yml"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 15-delivery --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe tools\\verify.py",
+          "py -3 ..\\..\\tools\\portfolio.py verify --project . --python .\\.venv\\Scripts\\python.exe",
+          "py -3 ..\\..\\tools\\portfolio.py publish-check --project .",
+          "py -3 ..\\..\\tools\\portfolio.py export --project . --dest ..\\..\\github_projects\\shift-allocation-pg"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 15-delivery --replace-with-backup",
+          ".venv/bin/python tools/verify.py",
+          "python3 ../../tools/portfolio.py verify --project . --python .venv/bin/python",
+          "python3 ../../tools/portfolio.py publish-check --project .",
+          "python3 ../../tools/portfolio.py export --project . --dest ../../github_projects/shift-allocation-pg"
+        ]
+      },
+      "expected": [
+        "四个完整验证步骤通过；无PG时明确阻塞，不跳过。",
+        "导出纯源码保留SQL/CI/README；不含runtime令牌和数据库。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "publish-check拒绝或source digest变化",
+          "fix": "检查实际原因；移除秘密，修复后重新验证；不能手改证明文件绕过。"
+        }
+      ],
+      "evidence": [
+        "本次验证摘要、真实报告、发布检查及导出目录清单。"
+      ],
+      "learn": [
+        "提供者基线测试通过不等于独立任务完成。",
+        "Q028迁移/Q045分页等缺口明确保留。"
+      ]
+    },
+    {
+      "id": "16-github",
+      "title": "上传自己的仓库，核实CI和简历表述",
+      "why": "先看导出文件和暂存diff，再创建自己的远端；Github实际URL/CI结果才是发布证据。公开前确认无秘密。",
+      "working_directory": "my_projects/shift-allocation-pg，然后进入 github_projects/shift-allocation-pg",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          "py -3 ..\\..\\tools\\portfolio.py apply --project . --phase 16-github --replace-with-backup",
+          "Set-Location ..\\..\\github_projects\\shift-allocation-pg",
+          "git init",
+          "git branch -M main",
+          "git status --short",
+          "git add .",
+          "git diff --cached --stat",
+          "git diff --cached --check",
+          "git diff --cached",
+          "git commit -m \"Add attributed PostgreSQL allocation portfolio\"",
+          "gh auth status",
+          "gh api user --jq .login",
+          "gh repo create shift-allocation-pg --public --source . --remote origin --push",
+          "gh run list --limit 5"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 16-github --replace-with-backup",
+          "cd ../../github_projects/shift-allocation-pg",
+          "git init",
+          "git branch -M main",
+          "git status --short",
+          "git add .",
+          "git diff --cached --stat",
+          "git diff --cached --check",
+          "git diff --cached",
+          "git commit -m \"Add attributed PostgreSQL allocation portfolio\"",
+          "gh auth status",
+          "gh api user --jq .login",
+          "gh repo create shift-allocation-pg --public --source . --remote origin --push",
+          "gh run list --limit 5"
+        ]
+      },
+      "expected": [
+        "上传前阅读docs/github.md；无账户连接时保留准备完成，不伪造仓库URL。",
+        "实际GitHub仓库和实际Actions通过链接记入贡献；CI只承诺Ubuntu PG service。",
+        "简历按复现/独立扩展真实完成范围写，不编造生产经历。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "同名仓库存在或gh未登录",
+          "fix": "先核对自己的账号和目标；走官方登录或换新名称；不覆盖他人仓库，不force push。"
+        }
+      ],
+      "evidence": [
+        "实际仓库/commit/CI URL；自己的独立贡献diff；一段能现场解释的演示。"
+      ],
+      "learn": [
+        "远端创建是发布，不是本机export；本地通过不等于CI通过。"
+      ]
+    }
+  ],
+  "independent_change": {
+    "title": "有版本与权限的跨班次原子调岗",
+    "brief": "保留assignment_id，来源与目标同事务授权、版本校验、容量保护与事件收据；包含现有数据的版本化迁移。见docs/independent-change.md。",
+    "acceptance": [
+      "成功两班次人数正确、分配身份不变、版本只增一次",
+      "真实第二写故障全部回滚，错误目标/跨店/权限/版本均拒绝",
+      "真实HTTP多连接抢目标容量，旧合同全回归",
+      "自己的设计/迁移/失败证据/个人提交可解释"
+    ],
+    "evidence": [
+      "合同与迁移对账",
+      "失败→修复与真实HTTP/SQL",
+      "个人commit diff和AI辅助记录"
+    ],
+    "answer_provided": false
+  },
+  "cv": {
+    "safe_after_independent_work": [
+      "Extended an attributed FastAPI/PostgreSQL baseline with [my implemented atomic transfer], versioned resource checks and real HTTP race/rollback evidence.",
+      "Verified [actual scenarios] with PostgreSQL17 and synthetic data; documented authorization, replay semantics and deployment limits."
+    ],
+    "must_not_claim": [
+      "Do not claim copied baseline as independently authored",
+      "Do not claim production OAuth/SSO, customers, employment, performance gains or cloud deployment",
+      "Do not claim Windows execution, remote GitHub CI, independent transfer, migrations or pagination unless actually completed and verified"
+    ]
+  },
+  "verification": {
+    "commands": [
+      [
+        "tools/verify.py"
+      ]
+    ],
+    "expected_artifacts": [
+      "evidence/verification.json",
+      "evidence/http-smoke.json",
+      "evidence/unsafe-race.json"
+    ]
+  }
+}

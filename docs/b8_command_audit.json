@@ -1,0 +1,4504 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-11-16T10:54:10.526465+00:00",
+  "scope": "PowerShell syntax parse and static command ordering only; no Windows execution and no execution of handbook command blocks, PostgreSQL administrative/login commands, HTTP manual steps, or GitHub publication",
+  "complete_six_projects": true,
+  "guides": [
+    {
+      "id": "ops-data-pipeline",
+      "handbook_sha256": "b5f73ed6112c982c95003f35c665dcda694dedeaa05646c18b54c37a0e5e4c4a",
+      "phase_count": 12
+    },
+    {
+      "id": "support-ticket-api",
+      "handbook_sha256": "f381024d94d589e27565140cceaef58e52348095a4f65ab5049f5ed1b61473ad",
+      "phase_count": 14
+    },
+    {
+      "id": "delivery-risk-ml",
+      "handbook_sha256": "c16eb08b2ad4a6a13f7b73330a989ebfe1bfbabeb10f2581fe374d9f4a496842",
+      "phase_count": 12
+    },
+    {
+      "id": "shift-quality-lab",
+      "handbook_sha256": "2d67986f1ef9a9a208404886fb9dd4f9737af5d8c30da6c9969297285ca2b7ec",
+      "phase_count": 16
+    },
+    {
+      "id": "shift-allocation-pg",
+      "handbook_sha256": "81ae9ea8f82a67873f7381b5e5489196d7d3cc31896f534c31ff0a8c809c9272",
+      "phase_count": 16
+    },
+    {
+      "id": "roster-optimizer",
+      "handbook_sha256": "38438b5c0442d47bcf2de2510dc1d2cad6df3e6612e17e53cab2e1d8154dbc21",
+      "phase_count": 15
+    }
+  ],
+  "syntax": {
+    "powershell_version": "7.7.0",
+    "platform": "Unix",
+    "edition": "Core",
+    "parser": "System.Management.Automation.Language.Parser.ParseInput",
+    "executed_handbook_commands": false,
+    "results": [
+      {
+        "project": "ops-data-pipeline",
+        "phase": "01-intake",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 6,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 5,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "02-data",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "02-data",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "02-data",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "02-data",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "03-contract",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "03-contract",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "03-contract",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "04-storage",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "04-storage",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "04-storage",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "04-storage",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "05-load",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "05-load",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "05-load",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "05-load",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "06-report",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "06-report",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "06-report",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "06-report",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "06-report",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "07-replay",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "07-replay",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "07-replay",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "07-replay",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "07-replay",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "08-rollback",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "08-rollback",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "08-rollback",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "08-rollback",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 0,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "08-rollback",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "08-rollback",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "09-corrections",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 5,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "09-corrections",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "09-corrections",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "09-corrections",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "09-corrections",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "09-corrections",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "10-tests",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "10-tests",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "10-tests",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "10-tests",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "10-tests",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "11-handoff",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "11-handoff",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "11-handoff",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "11-handoff",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "11-handoff",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "12-independent",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "12-independent",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "12-independent",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "ops-data-pipeline",
+        "phase": "12-independent",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "01-intake",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "02-environment",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 5,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "02-environment",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "02-environment",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "02-environment",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "02-environment",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "02-environment",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "03-contract",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "03-contract",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "03-contract",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "04-policy",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "04-policy",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "04-policy",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "05-storage",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "05-storage",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "05-storage",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "06-http",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "06-http",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "06-http",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "07-start-server",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "07-start-server",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "07-start-server",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "08-manual-request",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 6,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "08-manual-request",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "08-manual-request",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "08-manual-request",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "08-manual-request",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "09-retry-and-conflict",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "09-retry-and-conflict",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "10-reject-bad-input",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 6,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "10-reject-bad-input",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "10-reject-bad-input",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "10-reject-bad-input",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "11-real-http-restart",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "11-real-http-restart",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "11-real-http-restart",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "11-real-http-restart",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "12-review-transaction",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "12-review-transaction",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "12-review-transaction",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "12-review-transaction",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "13-independent-change",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "13-independent-change",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "13-independent-change",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "13-independent-change",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "14-delivery",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 6,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "14-delivery",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "14-delivery",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "14-delivery",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "14-delivery",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "14-delivery",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "support-ticket-api",
+        "phase": "14-delivery",
+        "kind": "command",
+        "index": 5,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "01-brief",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 5,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "01-brief",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "01-brief",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "01-brief",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "01-brief",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "01-brief",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "02-environment",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "02-environment",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "02-environment",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "02-environment",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "02-environment",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "03-data",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "03-data",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "03-data",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "03-data",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "04-data-contract",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "04-data-contract",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "04-data-contract",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "05-time-gates",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "05-time-gates",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "05-time-gates",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "06-pipeline",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "06-pipeline",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "06-pipeline",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "07-threshold",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "07-threshold",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "07-threshold",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "08-artifacts",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "08-artifacts",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "08-artifacts",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "08-artifacts",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "09-behavior-tests",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "09-behavior-tests",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "09-behavior-tests",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "09-behavior-tests",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "10-frozen-evaluation",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "10-frozen-evaluation",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "10-frozen-evaluation",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "10-frozen-evaluation",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "10-frozen-evaluation",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "11-batch-inference",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "11-batch-inference",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "11-batch-inference",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "11-batch-inference",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "12-handoff",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 9,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "12-handoff",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "12-handoff",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "12-handoff",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "12-handoff",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "12-handoff",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "12-handoff",
+        "kind": "command",
+        "index": 5,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "12-handoff",
+        "kind": "command",
+        "index": 6,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "12-handoff",
+        "kind": "command",
+        "index": 7,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "delivery-risk-ml",
+        "phase": "12-handoff",
+        "kind": "command",
+        "index": 8,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "01-intake",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 7,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 5,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 6,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "02-contract",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "02-contract",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "02-contract",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "02-contract",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "03-assertions",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "03-assertions",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "03-assertions",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "04-csv-cli",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 5,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "04-csv-cli",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "04-csv-cli",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "04-csv-cli",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "04-csv-cli",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "04-csv-cli",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "05-pytest",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "05-pytest",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "05-pytest",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "05-pytest",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "05-pytest",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "06-dedup-defect",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "06-dedup-defect",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "06-dedup-defect",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "06-dedup-defect",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "06-dedup-defect",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "07-status-defect",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "07-status-defect",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "07-status-defect",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "07-status-defect",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "07-status-defect",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "08-lifecycle-defect",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "08-lifecycle-defect",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "08-lifecycle-defect",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "08-lifecycle-defect",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "09-planning",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "09-planning",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "09-planning",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "09-planning",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "09-planning",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "10-fixtures",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "10-fixtures",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "10-fixtures",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "11-isolation-runs",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "11-isolation-runs",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "11-isolation-runs",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "11-isolation-runs",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "11-isolation-runs",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "12-refactor",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "12-refactor",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "12-refactor",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "12-refactor",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "13-repository-boundary",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "13-repository-boundary",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "13-repository-boundary",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "13-repository-boundary",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "14-independent-change",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "14-independent-change",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "14-independent-change",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "14-independent-change",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "15-handoff",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "15-handoff",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "15-handoff",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "15-handoff",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "16-release",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 5,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "16-release",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "16-release",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "16-release",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "16-release",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-quality-lab",
+        "phase": "16-release",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "01-intake",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "02-environment",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 5,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "02-environment",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "02-environment",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "02-environment",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "02-environment",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "02-environment",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "03-postgresql",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "03-postgresql",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "03-postgresql",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "03-postgresql",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 0,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "03-postgresql",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 0,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "03-postgresql",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "04-schema",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "04-schema",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "04-schema",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "04-schema",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "05-contract",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "05-contract",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "05-contract",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "06-identity",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "06-identity",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "06-identity",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "07-transaction",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "07-transaction",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "07-transaction",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "08-http",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "08-http",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "08-http",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "09-persistence",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "09-persistence",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "09-persistence",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "10-rollback",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "10-rollback",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "10-rollback",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "10-rollback",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "11-authorization",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "11-authorization",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "11-authorization",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "12-lifecycle",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "12-lifecycle",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "12-lifecycle",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "13-concurrency",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "13-concurrency",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "13-concurrency",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "13-concurrency",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "13-concurrency",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "14-independent",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "14-independent",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "14-independent",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "15-delivery",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 5,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "16-github",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 14,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "16-github",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "16-github",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "16-github",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "16-github",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "16-github",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "16-github",
+        "kind": "command",
+        "index": 5,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "16-github",
+        "kind": "command",
+        "index": 6,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "16-github",
+        "kind": "command",
+        "index": 7,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "16-github",
+        "kind": "command",
+        "index": 8,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "16-github",
+        "kind": "command",
+        "index": 9,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "16-github",
+        "kind": "command",
+        "index": 10,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "16-github",
+        "kind": "command",
+        "index": 11,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "16-github",
+        "kind": "command",
+        "index": 12,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "shift-allocation-pg",
+        "phase": "16-github",
+        "kind": "command",
+        "index": 13,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "01-intake",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 8,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 5,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 6,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "01-intake",
+        "kind": "command",
+        "index": 7,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "02-contract",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "02-contract",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "02-contract",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "03-data",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "03-data",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "03-data",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "03-data",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "04-checker",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "04-checker",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "04-checker",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "05-contract-tests",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "05-contract-tests",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "05-contract-tests",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "06-greedy",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "06-greedy",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "06-greedy",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "06-greedy",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "07-order",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "07-order",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "07-order",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "08-cpsat",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "08-cpsat",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "08-cpsat",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "08-cpsat",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "08-cpsat",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "09-enumeration",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 5,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "09-enumeration",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "09-enumeration",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "09-enumeration",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "09-enumeration",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "09-enumeration",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "10-regression",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "10-regression",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "10-regression",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "11-benchmark",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "11-benchmark",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "11-benchmark",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "11-benchmark",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "12-lineage",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 4,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "12-lineage",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "12-lineage",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "12-lineage",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "12-lineage",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "13-independent",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 3,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "13-independent",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "13-independent",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "13-independent",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "14-documentation",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 2,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "14-documentation",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "14-documentation",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "phase_block",
+        "index": null,
+        "syntax_ok": true,
+        "command_ast_count": 17,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 0,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 1,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 2,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 3,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 4,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 5,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 6,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 7,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 8,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 9,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 10,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 11,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 12,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 13,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 14,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 15,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      },
+      {
+        "project": "roster-optimizer",
+        "phase": "15-delivery",
+        "kind": "command",
+        "index": 16,
+        "syntax_ok": true,
+        "command_ast_count": 1,
+        "errors": []
+      }
+    ]
+  },
+  "static_checks": [
+    {
+      "project": "ops-data-pipeline",
+      "prephase_setup": null,
+      "result": "passed",
+      "phases": [
+        {
+          "phase": "01-intake",
+          "result": "passed",
+          "cwd_at_end": "my_projects/ops-data-pipeline",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "create resolves to root tool and project destination",
+            "current directory becomes /CareerGym/my_projects/ops-data-pipeline",
+            "project virtual environment created",
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "02-data",
+          "result": "passed",
+          "cwd_at_end": "my_projects/ops-data-pipeline",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "03-contract",
+          "result": "passed",
+          "cwd_at_end": "my_projects/ops-data-pipeline",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "04-storage",
+          "result": "passed",
+          "cwd_at_end": "my_projects/ops-data-pipeline",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "05-load",
+          "result": "passed",
+          "cwd_at_end": "my_projects/ops-data-pipeline",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "06-report",
+          "result": "passed",
+          "cwd_at_end": "my_projects/ops-data-pipeline",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "07-replay",
+          "result": "passed",
+          "cwd_at_end": "my_projects/ops-data-pipeline",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "08-rollback",
+          "result": "passed",
+          "cwd_at_end": "my_projects/ops-data-pipeline",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "09-corrections",
+          "result": "passed",
+          "cwd_at_end": "my_projects/ops-data-pipeline",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "10-tests",
+          "result": "passed",
+          "cwd_at_end": "my_projects/ops-data-pipeline",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "11-handoff",
+          "result": "passed",
+          "cwd_at_end": "my_projects/ops-data-pipeline",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "12-independent",
+          "result": "passed",
+          "cwd_at_end": "my_projects/ops-data-pipeline",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        }
+      ],
+      "findings": []
+    },
+    {
+      "project": "support-ticket-api",
+      "prephase_setup": null,
+      "result": "passed",
+      "phases": [
+        {
+          "phase": "01-intake",
+          "result": "passed",
+          "cwd_at_end": "my_projects/support-ticket-api",
+          "venv_exists_before_next_phase": false,
+          "events": [
+            "create resolves to root tool and project destination",
+            "current directory becomes /CareerGym/my_projects/support-ticket-api",
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "02-environment",
+          "result": "passed",
+          "cwd_at_end": "my_projects/support-ticket-api",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands",
+            "project virtual environment created",
+            "requirements file exists before pip install"
+          ]
+        },
+        {
+          "phase": "03-contract",
+          "result": "passed",
+          "cwd_at_end": "my_projects/support-ticket-api",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "04-policy",
+          "result": "passed",
+          "cwd_at_end": "my_projects/support-ticket-api",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "05-storage",
+          "result": "passed",
+          "cwd_at_end": "my_projects/support-ticket-api",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "06-http",
+          "result": "passed",
+          "cwd_at_end": "my_projects/support-ticket-api",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "07-start-server",
+          "result": "passed",
+          "cwd_at_end": "my_projects/support-ticket-api",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "08-manual-request",
+          "result": "passed",
+          "cwd_at_end": "my_projects/support-ticket-api",
+          "venv_exists_before_next_phase": true,
+          "events": []
+        },
+        {
+          "phase": "09-retry-and-conflict",
+          "result": "passed",
+          "cwd_at_end": "my_projects/support-ticket-api",
+          "venv_exists_before_next_phase": true,
+          "events": []
+        },
+        {
+          "phase": "10-reject-bad-input",
+          "result": "passed",
+          "cwd_at_end": "my_projects/support-ticket-api",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "11-real-http-restart",
+          "result": "passed",
+          "cwd_at_end": "my_projects/support-ticket-api",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "12-review-transaction",
+          "result": "passed",
+          "cwd_at_end": "my_projects/support-ticket-api",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "13-independent-change",
+          "result": "passed",
+          "cwd_at_end": "my_projects/support-ticket-api",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "14-delivery",
+          "result": "passed",
+          "cwd_at_end": "my_projects/support-ticket-api",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        }
+      ],
+      "findings": []
+    },
+    {
+      "project": "delivery-risk-ml",
+      "prephase_setup": null,
+      "result": "passed",
+      "phases": [
+        {
+          "phase": "01-brief",
+          "result": "passed",
+          "cwd_at_end": "my_projects/delivery-risk-ml",
+          "venv_exists_before_next_phase": false,
+          "events": [
+            "create resolves to root tool and project destination",
+            "current directory becomes /CareerGym/my_projects/delivery-risk-ml",
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "02-environment",
+          "result": "passed",
+          "cwd_at_end": "my_projects/delivery-risk-ml",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands",
+            "project virtual environment created",
+            "requirements file exists before pip install"
+          ]
+        },
+        {
+          "phase": "03-data",
+          "result": "passed",
+          "cwd_at_end": "my_projects/delivery-risk-ml",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "04-data-contract",
+          "result": "passed",
+          "cwd_at_end": "my_projects/delivery-risk-ml",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "05-time-gates",
+          "result": "passed",
+          "cwd_at_end": "my_projects/delivery-risk-ml",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "06-pipeline",
+          "result": "passed",
+          "cwd_at_end": "my_projects/delivery-risk-ml",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "07-threshold",
+          "result": "passed",
+          "cwd_at_end": "my_projects/delivery-risk-ml",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "08-artifacts",
+          "result": "passed",
+          "cwd_at_end": "my_projects/delivery-risk-ml",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "09-behavior-tests",
+          "result": "passed",
+          "cwd_at_end": "my_projects/delivery-risk-ml",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "10-frozen-evaluation",
+          "result": "passed",
+          "cwd_at_end": "my_projects/delivery-risk-ml",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "11-batch-inference",
+          "result": "passed",
+          "cwd_at_end": "my_projects/delivery-risk-ml",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "12-handoff",
+          "result": "passed",
+          "cwd_at_end": "my_projects/delivery-risk-ml",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        }
+      ],
+      "findings": []
+    },
+    {
+      "project": "shift-quality-lab",
+      "prephase_setup": null,
+      "result": "passed",
+      "phases": [
+        {
+          "phase": "01-intake",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "create resolves to root tool and project destination",
+            "current directory becomes /CareerGym/my_projects/shift-quality-lab",
+            "project virtual environment created",
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "02-contract",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "03-assertions",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "04-csv-cli",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "05-pytest",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands",
+            "requirements file exists before pip install"
+          ]
+        },
+        {
+          "phase": "06-dedup-defect",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "07-status-defect",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "08-lifecycle-defect",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "09-planning",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "10-fixtures",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "11-isolation-runs",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "12-refactor",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "13-repository-boundary",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "14-independent-change",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "15-handoff",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "16-release",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-quality-lab",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands",
+            "export destination available for subsequent explicit directory change: /CareerGym/github_projects/shift-quality-lab"
+          ]
+        }
+      ],
+      "findings": []
+    },
+    {
+      "project": "shift-allocation-pg",
+      "prephase_setup": null,
+      "result": "passed",
+      "phases": [
+        {
+          "phase": "01-intake",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": false,
+          "events": [
+            "create resolves to root tool and project destination",
+            "current directory becomes /CareerGym/my_projects/shift-allocation-pg",
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "02-environment",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands",
+            "project virtual environment created",
+            "requirements file exists before pip install"
+          ]
+        },
+        {
+          "phase": "03-postgresql",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "04-schema",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "05-contract",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "06-identity",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "07-transaction",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "08-http",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "09-persistence",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "10-rollback",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "11-authorization",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "12-lifecycle",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "13-concurrency",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "14-independent",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "15-delivery",
+          "result": "passed",
+          "cwd_at_end": "my_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands",
+            "export destination available for subsequent explicit directory change: /CareerGym/github_projects/shift-allocation-pg"
+          ]
+        },
+        {
+          "phase": "16-github",
+          "result": "passed",
+          "cwd_at_end": "github_projects/shift-allocation-pg",
+          "venv_exists_before_next_phase": false,
+          "events": [
+            "phase files available before subsequent commands",
+            "export excludes the project virtual environment; exported directory has no venv",
+            "current directory becomes /CareerGym/github_projects/shift-allocation-pg"
+          ]
+        }
+      ],
+      "findings": []
+    },
+    {
+      "project": "roster-optimizer",
+      "prephase_setup": null,
+      "result": "passed",
+      "phases": [
+        {
+          "phase": "01-intake",
+          "result": "passed",
+          "cwd_at_end": "my_projects/roster-optimizer",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "create resolves to root tool and project destination",
+            "current directory becomes /CareerGym/my_projects/roster-optimizer",
+            "project virtual environment created",
+            "phase files available before subsequent commands",
+            "requirements file exists before pip install"
+          ]
+        },
+        {
+          "phase": "02-contract",
+          "result": "passed",
+          "cwd_at_end": "my_projects/roster-optimizer",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "03-data",
+          "result": "passed",
+          "cwd_at_end": "my_projects/roster-optimizer",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "04-checker",
+          "result": "passed",
+          "cwd_at_end": "my_projects/roster-optimizer",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "05-contract-tests",
+          "result": "passed",
+          "cwd_at_end": "my_projects/roster-optimizer",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "06-greedy",
+          "result": "passed",
+          "cwd_at_end": "my_projects/roster-optimizer",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "07-order",
+          "result": "passed",
+          "cwd_at_end": "my_projects/roster-optimizer",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "08-cpsat",
+          "result": "passed",
+          "cwd_at_end": "my_projects/roster-optimizer",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "09-enumeration",
+          "result": "passed",
+          "cwd_at_end": "my_projects/roster-optimizer",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "10-regression",
+          "result": "passed",
+          "cwd_at_end": "my_projects/roster-optimizer",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "11-benchmark",
+          "result": "passed",
+          "cwd_at_end": "my_projects/roster-optimizer",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "12-lineage",
+          "result": "passed",
+          "cwd_at_end": "my_projects/roster-optimizer",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "13-independent",
+          "result": "passed",
+          "cwd_at_end": "my_projects/roster-optimizer",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "14-documentation",
+          "result": "passed",
+          "cwd_at_end": "my_projects/roster-optimizer",
+          "venv_exists_before_next_phase": true,
+          "events": [
+            "phase files available before subsequent commands"
+          ]
+        },
+        {
+          "phase": "15-delivery",
+          "result": "passed",
+          "cwd_at_end": "github_projects/roster-optimizer",
+          "venv_exists_before_next_phase": false,
+          "events": [
+            "phase files available before subsequent commands",
+            "export destination available for subsequent explicit directory change: /CareerGym/github_projects/roster-optimizer",
+            "export excludes the project virtual environment; exported directory has no venv",
+            "current directory becomes /CareerGym/github_projects/roster-optimizer"
+          ]
+        }
+      ],
+      "findings": []
+    }
+  ],
+  "manual_preconditions": [
+    {
+      "project": "support-ticket-api",
+      "phase": "08-manual-request",
+      "requirement": "Second terminal must be opened in the same project directory; the handbook explicitly says to keep terminal one running."
+    },
+    {
+      "project": "support-ticket-api",
+      "phase": "14-delivery",
+      "requirement": "Git commands require prior git init using the separate publication guide; handbook expected text states this. AST checks do not initialize a repo."
+    },
+    {
+      "project": "shift-allocation-pg",
+      "phase": "03-postgresql",
+      "requirement": "Read docs/setup.md and manually provision a dedicated PostgreSQL17 database, non-superuser owner role, and private authentication configuration before check_environment.py. Default DSN supplies no password; static parsing does not perform SQL administration, password entry, installation, startup, or login."
+    },
+    {
+      "project": "shift-allocation-pg",
+      "phase": "08-http",
+      "requirement": "Terminal A remains running; terminal B must enter the same project directory and use the project interpreter for HTTP requests. Manual two-terminal interactions are not executed by this audit."
+    },
+    {
+      "project": "shift-allocation-pg",
+      "phase": "16-github",
+      "requirement": "Git/gh installation, identity/login, target repository choice, actual repository creation, push, and remote Actions outcomes are manual external prerequisites; none are executed here."
+    },
+    {
+      "project": "roster-optimizer",
+      "phase": "15-delivery",
+      "requirement": "Git and GitHub publication requires installed Git/gh, successful gh auth status, chosen repository name, and account authorization. Syntax/order parsing does not perform git init, create a repository, push, or verify remote CI."
+    },
+    {
+      "project": "all",
+      "phase": "environment",
+      "requirement": "The project-supported Python version and Windows py launcher must exist; real Windows runtime is not verified by Linux PowerShell parsing."
+    }
+  ],
+  "current_audit_adaptations": [
+    {
+      "project": "roster-optimizer",
+      "phase": "15-delivery",
+      "change": "Track explicit portfolio export destination before allowing a directory change; exported directory does not inherit source .venv. This corrects a static-auditor false positive, not a handbook bug."
+    },
+    {
+      "project": "all",
+      "change": "Also check explicitly named pytest/unittest test files, --input paths, and Path(...).read_text paths against starter plus phase copy order."
+    }
+  ],
+  "summary": {
+    "projects": 6,
+    "phases": 85,
+    "individual_commands": 309,
+    "phase_blocks": 85,
+    "syntax_errors": 0,
+    "static_findings": 0
+  },
+  "status": "passed",
+  "previous_release_corrections_preserved": [
+    {
+      "project": "ops-data-pipeline",
+      "issue": "First phase cwd label omitted initial CareerGym root; mixed python and py launchers made setup ambiguous",
+      "fix": "First cwd label explicitly includes root-to-project transition; all PowerShell root-tool commands use py -3. POSIX commands unchanged."
+    },
+    {
+      "project": "delivery-risk-ml",
+      "issue": "Create and cd were only in prerequisites prose; the first command block began with apply and Windows commands mixed launchers",
+      "fix": "Author placed create and Set-Location/cd at the beginning of phase 01, changed its cwd label to root-to-project, and standardized PowerShell root-tool commands on py -3."
+    }
+  ],
+  "current_release_findings": "Final six-handbook syntax and static order audit has zero findings; previous release fixes are historical, not newly discovered."
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c3b">
+  <title>CareerGym · 服务启动了，为什么还不能用？</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/docker.css">
+  <link rel="stylesheet" href="/feedback.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到Docker学习内容</a>
+  <div class="app-shell docker-shell">
+    <aside class="sidebar" aria-label="Docker课程导航">
+      <a class="brand" href="/docker"><span class="brand-mark" aria-hidden="true">c<span>g</span></span><span>CareerGym<small>把知识变成能做的事</small></span></a>
+      <div class="course-links"><a href="/projects">项目实操与GitHub</a><a href="/catalog">完整课程地图</a><a href="/rules">规则与批次练习</a><a href="/git">Git 版本交付</a><a href="/">Python 文件练习</a><a href="/sql">SQL 三表查询</a><span aria-current="page">Docker 故障诊断</span></div>
+      <div class="lesson-label">DOCKER · 观察与恢复</div>
+      <h2 class="sidebar-title">启动只是开始，<br>证据说明结果。</h2>
+      <nav id="navigation" aria-label="Docker学习步骤"></nav>
+      <div class="sidebar-note"><span class="dot"></span><strong>连接本机Docker</strong><p>命令、配置、HTTP与SQL分别留证。没有可用引擎时，实作保持未完成。</p></div>
+      <button class="text-button sidebar-backup" id="export-state">下载脱敏学习记录 ↗</button>
+      <button class="text-button sidebar-backup" id="feedback-open">记录这一步的卡点 ↗</button>
+      <button class="text-button sidebar-backup" id="browser-backups">取回浏览器备用草稿 ↗</button>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar"><div class="breadcrumb">Docker工作台 <span>/</span><span id="stage-name">正在打开</span></div><div class="save-indicator" id="save-status" role="status"><span class="dot"></span>正在连接本机</div></header>
+      <div id="notice" class="notice" hidden role="alert"></div>
+      <div id="recovery" class="recovery" hidden></div>
+      <main id="main" tabindex="-1"><div class="loading"><span class="spinner"></span><h1>正在读取实验与上次记录</h1><p>先检查当前事实，不沿用上次的运行状态。</p></div></main>
+      <footer class="footer"><span>配置、实际环境与学习证据，分开核对。</span><button class="text-button" id="environment-button">查看本机环境详情</button></footer>
+    </div>
+  </div>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><h2 id="dialog-title"></h2><button id="close-dialog" class="icon-button" aria-label="关闭详情">×</button></div><div id="dialog-content"></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="/common.js" defer></script>
+  <script src="/feedback.js" defer></script>
+  <script src="/docker.js" defer></script>
+</body>
+</html>

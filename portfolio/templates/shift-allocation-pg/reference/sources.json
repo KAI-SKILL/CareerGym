@@ -1,0 +1,62 @@
+{
+  "retrieved_at": "2026-11-16",
+  "source_policy": "Primary official documentation; no upstream project code copied. These are implementation sources, not learner completion evidence.",
+  "sources": [
+    {
+      "id": "pg-locks",
+      "title": "PostgreSQL 17 explicit locking",
+      "url": "https://www.postgresql.org/docs/17/explicit-locking.html",
+      "retrieved_at": "2026-11-16",
+      "used_for": "Row locks, advisory locks and finite lock strategy"
+    },
+    {
+      "id": "pg-constraints",
+      "title": "PostgreSQL 17 constraints",
+      "url": "https://www.postgresql.org/docs/17/ddl-constraints.html",
+      "retrieved_at": "2026-11-16",
+      "used_for": "Composite foreign keys, uniqueness; cross-row capacity is not a simple CHECK"
+    },
+    {
+      "id": "psycopg-transactions",
+      "title": "Psycopg 3 transaction management",
+      "url": "https://www.psycopg.org/psycopg3/docs/basic/transactions.html",
+      "retrieved_at": "2026-11-16",
+      "used_for": "Connection contexts commit/rollback and close"
+    },
+    {
+      "id": "pg-password",
+      "title": "PostgreSQL17 password files",
+      "url": "https://www.postgresql.org/docs/17/libpq-pgpass.html",
+      "retrieved_at": "2026-11-16",
+      "used_for": "Private connection password configuration"
+    },
+    {
+      "id": "fastapi-security",
+      "title": "FastAPI security tutorial",
+      "url": "https://fastapi.tiangolo.com/tutorial/security/",
+      "retrieved_at": "2026-11-16",
+      "used_for": "Distinguish framework security facilities from local demo identity"
+    },
+    {
+      "id": "github-pg",
+      "title": "GitHub PostgreSQL service containers",
+      "url": "https://docs.github.com/en/actions/tutorials/use-containerized-services/create-postgresql-service-containers",
+      "retrieved_at": "2026-11-16",
+      "used_for": "Linux runners and PostgreSQL service jobs"
+    },
+    {
+      "id": "github-checkout",
+      "title": "Official actions/checkout repository",
+      "url": "https://github.com/actions/checkout",
+      "retrieved_at": "2026-11-16",
+      "used_for": "Versioned checkout action"
+    },
+    {
+      "id": "github-python",
+      "title": "Official actions/setup-python repository",
+      "url": "https://github.com/actions/setup-python",
+      "retrieved_at": "2026-11-16",
+      "used_for": "Versioned Python setup action"
+    }
+  ]
+}

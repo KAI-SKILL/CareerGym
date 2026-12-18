@@ -1,0 +1,8 @@
+{
+  "title": "Synthetic warehouse incident",
+  "affected": 10,
+  "downtime": false,
+  "critical_service": false,
+  "service_state": "active",
+  "maintenance_approved": false
+}

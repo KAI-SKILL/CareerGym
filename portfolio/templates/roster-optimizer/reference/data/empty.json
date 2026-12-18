@@ -1,0 +1,21 @@
+{
+  "schema_version": "roster-v1",
+  "enabled_rules": [
+    "qualification",
+    "availability",
+    "coverage",
+    "no_overlap",
+    "max_assignments"
+  ],
+  "cost_unit": "synthetic_point",
+  "shift_types": [
+    "day",
+    "night"
+  ],
+  "employees": [],
+  "slots": [],
+  "metadata": {
+    "synthetic": true,
+    "description": "Empty instance has one empty assignment at zero cost."
+  }
+}

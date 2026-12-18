@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-11-16",
+  "sources": [
+    {
+      "url": "https://scikit-learn.org/1.8/common_pitfalls.html",
+      "kind": "official documentation",
+      "use": "Use transformations fitted only on training data; Pipeline helps prevent preprocessing leakage."
+    },
+    {
+      "url": "https://scikit-learn.org/1.8/model_persistence.html",
+      "kind": "official documentation",
+      "use": "Pickle/joblib models require trusted sources and compatible environments. Hash checks alone do not make an untrusted model safe."
+    },
+    {
+      "url": "https://scikit-learn.org/1.8/modules/generated/sklearn.dummy.DummyClassifier.html",
+      "kind": "official documentation",
+      "use": "The prior dummy predicts class probabilities from training class frequencies."
+    },
+    {
+      "url": "https://scikit-learn.org/1.8/modules/classification_threshold.html",
+      "kind": "official documentation",
+      "use": "Keep decision-threshold selection separate from final evaluation."
+    },
+    {
+      "url": "https://github.com/actions/checkout",
+      "kind": "official documentation",
+      "use": "Official checkout action README; v7 checked by parent project research."
+    },
+    {
+      "url": "https://github.com/actions/setup-python",
+      "kind": "official documentation",
+      "use": "Official Python setup action README; v7 checked by parent project research."
+    }
+  ]
+}

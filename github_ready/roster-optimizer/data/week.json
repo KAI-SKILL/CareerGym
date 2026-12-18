@@ -1,0 +1,594 @@
+{
+  "schema_version": "roster-v1",
+  "enabled_rules": [
+    "qualification",
+    "availability",
+    "coverage",
+    "no_overlap",
+    "max_assignments"
+  ],
+  "cost_unit": "synthetic_point",
+  "shift_types": [
+    "morning",
+    "afternoon",
+    "night"
+  ],
+  "employees": [
+    {
+      "id": "E01",
+      "qualifications": [
+        "morning",
+        "afternoon"
+      ],
+      "available_slots": [
+        "d1-afternoon",
+        "d1-night",
+        "d2-morning",
+        "d2-afternoon",
+        "d2-night",
+        "d3-morning",
+        "d3-afternoon",
+        "d3-night",
+        "d4-morning",
+        "d4-afternoon",
+        "d5-morning",
+        "d5-afternoon",
+        "d5-night",
+        "d6-morning",
+        "d6-afternoon",
+        "d6-night",
+        "d7-morning",
+        "d7-afternoon",
+        "d7-night"
+      ],
+      "max_assignments": 3,
+      "costs": {
+        "d1-morning": 10,
+        "d1-afternoon": 11,
+        "d1-night": 12,
+        "d2-morning": 13,
+        "d2-afternoon": 14,
+        "d2-night": 10,
+        "d3-morning": 11,
+        "d3-afternoon": 12,
+        "d3-night": 13,
+        "d4-morning": 14,
+        "d4-afternoon": 10,
+        "d4-night": 11,
+        "d5-morning": 12,
+        "d5-afternoon": 13,
+        "d5-night": 14,
+        "d6-morning": 10,
+        "d6-afternoon": 11,
+        "d6-night": 12,
+        "d7-morning": 13,
+        "d7-afternoon": 14,
+        "d7-night": 10
+      }
+    },
+    {
+      "id": "E02",
+      "qualifications": [
+        "morning",
+        "afternoon"
+      ],
+      "available_slots": [
+        "d1-morning",
+        "d1-afternoon",
+        "d1-night",
+        "d2-morning",
+        "d2-afternoon",
+        "d2-night",
+        "d3-morning",
+        "d3-afternoon",
+        "d3-night",
+        "d4-morning",
+        "d4-night",
+        "d5-morning",
+        "d5-afternoon",
+        "d5-night",
+        "d6-morning",
+        "d6-afternoon",
+        "d6-night",
+        "d7-morning",
+        "d7-afternoon",
+        "d7-night"
+      ],
+      "max_assignments": 3,
+      "costs": {
+        "d1-morning": 13,
+        "d1-afternoon": 14,
+        "d1-night": 15,
+        "d2-morning": 16,
+        "d2-afternoon": 12,
+        "d2-night": 13,
+        "d3-morning": 14,
+        "d3-afternoon": 15,
+        "d3-night": 16,
+        "d4-morning": 12,
+        "d4-afternoon": 13,
+        "d4-night": 14,
+        "d5-morning": 15,
+        "d5-afternoon": 16,
+        "d5-night": 12,
+        "d6-morning": 13,
+        "d6-afternoon": 14,
+        "d6-night": 15,
+        "d7-morning": 16,
+        "d7-afternoon": 12,
+        "d7-night": 13
+      }
+    },
+    {
+      "id": "E03",
+      "qualifications": [
+        "morning",
+        "afternoon",
+        "night"
+      ],
+      "available_slots": [
+        "d1-morning",
+        "d1-afternoon",
+        "d1-night",
+        "d2-morning",
+        "d2-afternoon",
+        "d2-night",
+        "d3-morning",
+        "d3-afternoon",
+        "d3-night",
+        "d4-afternoon",
+        "d4-night",
+        "d5-morning",
+        "d5-afternoon",
+        "d5-night",
+        "d6-morning",
+        "d6-afternoon",
+        "d6-night",
+        "d7-morning",
+        "d7-afternoon"
+      ],
+      "max_assignments": 3,
+      "costs": {
+        "d1-morning": 16,
+        "d1-afternoon": 17,
+        "d1-night": 18,
+        "d2-morning": 14,
+        "d2-afternoon": 15,
+        "d2-night": 16,
+        "d3-morning": 17,
+        "d3-afternoon": 18,
+        "d3-night": 14,
+        "d4-morning": 15,
+        "d4-afternoon": 16,
+        "d4-night": 17,
+        "d5-morning": 18,
+        "d5-afternoon": 14,
+        "d5-night": 15,
+        "d6-morning": 16,
+        "d6-afternoon": 17,
+        "d6-night": 18,
+        "d7-morning": 14,
+        "d7-afternoon": 15,
+        "d7-night": 16
+      }
+    },
+    {
+      "id": "E04",
+      "qualifications": [
+        "morning",
+        "afternoon",
+        "night"
+      ],
+      "available_slots": [
+        "d1-morning",
+        "d1-afternoon",
+        "d1-night",
+        "d2-morning",
+        "d2-afternoon",
+        "d2-night",
+        "d3-morning",
+        "d3-afternoon",
+        "d4-morning",
+        "d4-afternoon",
+        "d4-night",
+        "d5-morning",
+        "d5-afternoon",
+        "d5-night",
+        "d6-morning",
+        "d6-afternoon",
+        "d6-night",
+        "d7-morning",
+        "d7-night"
+      ],
+      "max_assignments": 3,
+      "costs": {
+        "d1-morning": 19,
+        "d1-afternoon": 20,
+        "d1-night": 16,
+        "d2-morning": 17,
+        "d2-afternoon": 18,
+        "d2-night": 19,
+        "d3-morning": 20,
+        "d3-afternoon": 16,
+        "d3-night": 17,
+        "d4-morning": 18,
+        "d4-afternoon": 19,
+        "d4-night": 20,
+        "d5-morning": 16,
+        "d5-afternoon": 17,
+        "d5-night": 18,
+        "d6-morning": 19,
+        "d6-afternoon": 20,
+        "d6-night": 16,
+        "d7-morning": 17,
+        "d7-afternoon": 18,
+        "d7-night": 19
+      }
+    },
+    {
+      "id": "E05",
+      "qualifications": [
+        "morning",
+        "afternoon",
+        "night"
+      ],
+      "available_slots": [
+        "d1-morning",
+        "d1-afternoon",
+        "d1-night",
+        "d2-morning",
+        "d2-afternoon",
+        "d2-night",
+        "d3-morning",
+        "d3-night",
+        "d4-morning",
+        "d4-afternoon",
+        "d4-night",
+        "d5-morning",
+        "d5-afternoon",
+        "d5-night",
+        "d6-morning",
+        "d6-afternoon",
+        "d6-night",
+        "d7-afternoon",
+        "d7-night"
+      ],
+      "max_assignments": 3,
+      "costs": {
+        "d1-morning": 22,
+        "d1-afternoon": 18,
+        "d1-night": 19,
+        "d2-morning": 20,
+        "d2-afternoon": 21,
+        "d2-night": 22,
+        "d3-morning": 18,
+        "d3-afternoon": 19,
+        "d3-night": 20,
+        "d4-morning": 21,
+        "d4-afternoon": 22,
+        "d4-night": 18,
+        "d5-morning": 19,
+        "d5-afternoon": 20,
+        "d5-night": 21,
+        "d6-morning": 22,
+        "d6-afternoon": 18,
+        "d6-night": 19,
+        "d7-morning": 20,
+        "d7-afternoon": 21,
+        "d7-night": 22
+      }
+    },
+    {
+      "id": "E06",
+      "qualifications": [
+        "morning",
+        "afternoon",
+        "night"
+      ],
+      "available_slots": [
+        "d1-morning",
+        "d1-afternoon",
+        "d1-night",
+        "d2-morning",
+        "d2-afternoon",
+        "d2-night",
+        "d3-afternoon",
+        "d3-night",
+        "d4-morning",
+        "d4-afternoon",
+        "d4-night",
+        "d5-morning",
+        "d5-afternoon",
+        "d5-night",
+        "d6-morning",
+        "d6-afternoon",
+        "d7-morning",
+        "d7-afternoon",
+        "d7-night"
+      ],
+      "max_assignments": 3,
+      "costs": {
+        "d1-morning": 20,
+        "d1-afternoon": 21,
+        "d1-night": 22,
+        "d2-morning": 23,
+        "d2-afternoon": 24,
+        "d2-night": 20,
+        "d3-morning": 21,
+        "d3-afternoon": 22,
+        "d3-night": 23,
+        "d4-morning": 24,
+        "d4-afternoon": 20,
+        "d4-night": 21,
+        "d5-morning": 22,
+        "d5-afternoon": 23,
+        "d5-night": 24,
+        "d6-morning": 20,
+        "d6-afternoon": 21,
+        "d6-night": 22,
+        "d7-morning": 23,
+        "d7-afternoon": 24,
+        "d7-night": 20
+      }
+    },
+    {
+      "id": "E07",
+      "qualifications": [
+        "morning",
+        "afternoon",
+        "night"
+      ],
+      "available_slots": [
+        "d1-morning",
+        "d1-afternoon",
+        "d1-night",
+        "d2-morning",
+        "d2-afternoon",
+        "d3-morning",
+        "d3-afternoon",
+        "d3-night",
+        "d4-morning",
+        "d4-afternoon",
+        "d4-night",
+        "d5-morning",
+        "d5-afternoon",
+        "d5-night",
+        "d6-morning",
+        "d6-night",
+        "d7-morning",
+        "d7-afternoon",
+        "d7-night"
+      ],
+      "max_assignments": 3,
+      "costs": {
+        "d1-morning": 23,
+        "d1-afternoon": 24,
+        "d1-night": 25,
+        "d2-morning": 26,
+        "d2-afternoon": 22,
+        "d2-night": 23,
+        "d3-morning": 24,
+        "d3-afternoon": 25,
+        "d3-night": 26,
+        "d4-morning": 22,
+        "d4-afternoon": 23,
+        "d4-night": 24,
+        "d5-morning": 25,
+        "d5-afternoon": 26,
+        "d5-night": 22,
+        "d6-morning": 23,
+        "d6-afternoon": 24,
+        "d6-night": 25,
+        "d7-morning": 26,
+        "d7-afternoon": 22,
+        "d7-night": 23
+      }
+    },
+    {
+      "id": "E08",
+      "qualifications": [
+        "morning",
+        "afternoon",
+        "night"
+      ],
+      "available_slots": [
+        "d1-morning",
+        "d1-afternoon",
+        "d1-night",
+        "d2-morning",
+        "d2-night",
+        "d3-morning",
+        "d3-afternoon",
+        "d3-night",
+        "d4-morning",
+        "d4-afternoon",
+        "d4-night",
+        "d5-morning",
+        "d5-afternoon",
+        "d5-night",
+        "d6-afternoon",
+        "d6-night",
+        "d7-morning",
+        "d7-afternoon",
+        "d7-night"
+      ],
+      "max_assignments": 3,
+      "costs": {
+        "d1-morning": 26,
+        "d1-afternoon": 27,
+        "d1-night": 28,
+        "d2-morning": 24,
+        "d2-afternoon": 25,
+        "d2-night": 26,
+        "d3-morning": 27,
+        "d3-afternoon": 28,
+        "d3-night": 24,
+        "d4-morning": 25,
+        "d4-afternoon": 26,
+        "d4-night": 27,
+        "d5-morning": 28,
+        "d5-afternoon": 24,
+        "d5-night": 25,
+        "d6-morning": 26,
+        "d6-afternoon": 27,
+        "d6-night": 28,
+        "d7-morning": 24,
+        "d7-afternoon": 25,
+        "d7-night": 26
+      }
+    }
+  ],
+  "slots": [
+    {
+      "id": "d1-morning",
+      "type": "morning",
+      "start": "2026-01-05T00:00:00+00:00",
+      "end": "2026-01-05T08:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d1-afternoon",
+      "type": "afternoon",
+      "start": "2026-01-05T08:00:00+00:00",
+      "end": "2026-01-05T16:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d1-night",
+      "type": "night",
+      "start": "2026-01-05T16:00:00+00:00",
+      "end": "2026-01-06T00:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d2-morning",
+      "type": "morning",
+      "start": "2026-01-06T00:00:00+00:00",
+      "end": "2026-01-06T08:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d2-afternoon",
+      "type": "afternoon",
+      "start": "2026-01-06T08:00:00+00:00",
+      "end": "2026-01-06T16:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d2-night",
+      "type": "night",
+      "start": "2026-01-06T16:00:00+00:00",
+      "end": "2026-01-07T00:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d3-morning",
+      "type": "morning",
+      "start": "2026-01-07T00:00:00+00:00",
+      "end": "2026-01-07T08:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d3-afternoon",
+      "type": "afternoon",
+      "start": "2026-01-07T08:00:00+00:00",
+      "end": "2026-01-07T16:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d3-night",
+      "type": "night",
+      "start": "2026-01-07T16:00:00+00:00",
+      "end": "2026-01-08T00:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d4-morning",
+      "type": "morning",
+      "start": "2026-01-08T00:00:00+00:00",
+      "end": "2026-01-08T08:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d4-afternoon",
+      "type": "afternoon",
+      "start": "2026-01-08T08:00:00+00:00",
+      "end": "2026-01-08T16:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d4-night",
+      "type": "night",
+      "start": "2026-01-08T16:00:00+00:00",
+      "end": "2026-01-09T00:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d5-morning",
+      "type": "morning",
+      "start": "2026-01-09T00:00:00+00:00",
+      "end": "2026-01-09T08:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d5-afternoon",
+      "type": "afternoon",
+      "start": "2026-01-09T08:00:00+00:00",
+      "end": "2026-01-09T16:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d5-night",
+      "type": "night",
+      "start": "2026-01-09T16:00:00+00:00",
+      "end": "2026-01-10T00:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d6-morning",
+      "type": "morning",
+      "start": "2026-01-10T00:00:00+00:00",
+      "end": "2026-01-10T08:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d6-afternoon",
+      "type": "afternoon",
+      "start": "2026-01-10T08:00:00+00:00",
+      "end": "2026-01-10T16:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d6-night",
+      "type": "night",
+      "start": "2026-01-10T16:00:00+00:00",
+      "end": "2026-01-11T00:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d7-morning",
+      "type": "morning",
+      "start": "2026-01-11T00:00:00+00:00",
+      "end": "2026-01-11T08:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d7-afternoon",
+      "type": "afternoon",
+      "start": "2026-01-11T08:00:00+00:00",
+      "end": "2026-01-11T16:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "d7-night",
+      "type": "night",
+      "start": "2026-01-11T16:00:00+00:00",
+      "end": "2026-01-12T00:00:00+00:00",
+      "coverage": 1
+    }
+  ],
+  "metadata": {
+    "synthetic": true,
+    "description": "Eight fictional employees, seven start dates, three 8-hour shift types; cap is assignment COUNT, never weekly labor hours."
+  }
+}

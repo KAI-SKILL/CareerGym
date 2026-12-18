@@ -1,0 +1,619 @@
+{
+  "schema_version": 1,
+  "id": "ops-data-pipeline",
+  "title": "运营数据管道：质量、事务与可追溯报告",
+  "title_en": "Auditable operations data pipeline",
+  "role_targets": [
+    "Data Analyst",
+    "BI / Reporting Analyst",
+    "Analytics Engineer",
+    "Junior Data Engineer"
+  ],
+  "goal": "从文件夹与数据契约开始，用合成订单构建可复跑的 Python/SQLite 管道，解释坏数据、修订与指标，并用独立历史截止功能形成可核验作品。",
+  "prerequisites": [
+    "Python 3.11+；终端可调用 python（Windows 也可用 py -3）或 python3。",
+    "理解 Python 函数、字典、异常和基础 SQL SELECT/JOIN/GROUP BY；可边查边学。",
+    "从 CareerGym 解压根开始；创建后保持在 my_projects/ops-data-pipeline，不需要激活 venv、外部数据库或付费服务。",
+    "所有 apply 命令复制明确列出的提供者代码；出现冲突先比较，仅指定阶段有备份替换。"
+  ],
+  "provider_supplied": [
+    "starter 脚手架、全部 reference 实现、20 个基线测试、10 次 CLI 的验证脚本、合成 CSV、文档与 CI 配置。",
+    "这是一套可运行的指导式构建材料；复制/运行/导出不认定独立实现、掌握或真实工作经历。"
+  ],
+  "learner_work": [
+    "逐阶段手算、解释契约、运行命令、观察反例并记录自己的证据。",
+    "对每种异常写清楚为什么隔离或整批回滚，并解释历史版本与当前指针。",
+    "独立实现 --as-of-run，先编写失败反例，再提交实现、日志与可审查 diff。",
+    "亲自填写贡献、限制和验收状态；审查 GitHub 内容后再发布。"
+  ],
+  "deliverables": [
+    "独立项目源码文件夹与双语 README、AUTHORSHIP、数据来源。",
+    "SQLite 运行数据库及坏数据隔离记录（本地 artifacts，不上传私人数据库）。",
+    "初始与修订 HTML/CSV 报告及血缘 manifest。",
+    "真实测试日志和交付验收记录；独立改动 diff 与人工评审证据。",
+    "GitHub 源码项目、真实 Actions 结果（执行后才能填写）、诚实的英文简历描述。"
+  ],
+  "phases": [
+    {
+      "id": "01-intake",
+      "title": "01｜建立项目文件夹、环境与交付边界",
+      "why": "先定义业务问题、谁提供了代码、如何判断完成，再接入数据；起始程序必须真实暴露尚未实现。",
+      "working_directory": "CareerGym 解压根目录，然后进入 my_projects/ops-data-pipeline",
+      "copy_files": [
+        "AUTHORSHIP.md",
+        "requirements.txt",
+        ".gitignore"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 tools/portfolio.py create ops-data-pipeline --dest my_projects/ops-data-pipeline",
+          "Set-Location my_projects/ops-data-pipeline",
+          "py -3 -m venv .venv",
+          "py -3 ../../tools/portfolio.py apply --project . --phase 01-intake",
+          ".\\.venv\\Scripts\\python.exe --version",
+          ".\\.venv\\Scripts\\python.exe -m ops_pipeline"
+        ],
+        "posix": [
+          "python3 tools/portfolio.py create ops-data-pipeline --dest my_projects/ops-data-pipeline",
+          "cd my_projects/ops-data-pipeline",
+          "python3 -m venv .venv",
+          "python3 ../../tools/portfolio.py apply --project . --phase 01-intake",
+          "./.venv/bin/python --version",
+          "./.venv/bin/python -m ops_pipeline"
+        ]
+      },
+      "expected": [
+        "Python 版本为 3.11 或以上。最后一条命令应抛 NotImplementedError 并返回非零；这是起始检查，不是已完成。",
+        "当前项目文件夹是 CareerGym/my_projects/ops-data-pipeline；数据、源码和后续 artifacts 都放在此项目中。",
+        "requirements.txt 明示只有标准库，无需 pip install；无需给主学习程序安装额外依赖。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "py 或 python 不存在",
+          "fix": "先安装 Python 3.11+ 并重新打开终端；Windows 可用 python -m venv .venv 替代 py -3。"
+        },
+        {
+          "symptom": "目标目录已存在",
+          "fix": "保留已有目录，选新名字；后续相对路径须仍放在 my_projects 下，不要覆盖独立作业。"
+        }
+      ],
+      "evidence": [
+        "在自己的学习记录中写明：问题、金额口径、单来源范围、验收人；记录 Python 版本和起始失败。"
+      ],
+      "learn": [
+        "文件夹边界与解释器路径。",
+        "课程参考代码与自己的独立修改必须分开署名。",
+        "本阶段命令从 CareerGym 解压根目录开始，Set-Location/cd 后才应用阶段；之后阶段保持项目目录。"
+      ]
+    },
+    {
+      "id": "02-data",
+      "title": "02｜接收合成原始文件并手算基准",
+      "why": "理解数据来源与正确答案的推导，避免运行出数字便认为业务含义正确。",
+      "working_directory": "my_projects/ops-data-pipeline",
+      "copy_files": [
+        "data/customers.csv",
+        "data/orders_initial.csv",
+        "data/orders_corrections.csv",
+        "data/orders_conflict.csv",
+        "data/PROVENANCE.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 02-data",
+          ".\\.venv\\Scripts\\python.exe -c \"from pathlib import Path; print(Path('data/PROVENANCE.md').read_text(encoding='utf-8'))\"",
+          ".\\.venv\\Scripts\\python.exe -c \"from pathlib import Path; print(Path('data/orders_initial.csv').read_text(encoding='utf-8'))\""
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 02-data",
+          "./.venv/bin/python -c \"from pathlib import Path; print(Path('data/PROVENANCE.md').read_text(encoding='utf-8'))\"",
+          "./.venv/bin/python -c \"from pathlib import Path; print(Path('data/orders_initial.csv').read_text(encoding='utf-8'))\""
+        ]
+      },
+      "expected": [
+        "初始文件有 11 条数据行；7 条可入库、4 条需隔离；客户表有 5 个合成客户。",
+        "手算初始 paid 金额：12500 + 4000 + 7000 + 0 = 23500 cents；零金额 paid 仍计入 4 笔。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "把 23500 当成 NZD 23500",
+          "fix": "字段单位是 cents，展示金额为 NZD 235.00；不要用 float 接受 12.50 这类输入。"
+        }
+      ],
+      "evidence": [
+        "自己写一张逐行处置表：接收/拒绝、理由、是否计入 paid；保存手算结果和数据来源声明。"
+      ],
+      "learn": [
+        "订单粒度、版本粒度、批次粒度互不等同。",
+        "所有客户与交易都由课程合成，不是真实企业或个人数据。"
+      ]
+    },
+    {
+      "id": "03-contract",
+      "title": "03｜实现并观察 CSV 字段契约",
+      "why": "先检查字段，后检查跨表关系；用可说明的拒绝原因替代静默丢行。",
+      "working_directory": "my_projects/ops-data-pipeline",
+      "copy_files": [
+        "ops_pipeline/__init__.py",
+        "ops_pipeline/contract.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 03-contract",
+          ".\\.venv\\Scripts\\python.exe -c \"from ops_pipeline.contract import inspect_file; import json; print(json.dumps(inspect_file('data/orders_initial.csv'), indent=2))\""
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 03-contract",
+          "./.venv/bin/python -c \"from ops_pipeline.contract import inspect_file; import json; print(json.dumps(inspect_file('data/orders_initial.csv'), indent=2))\""
+        ]
+      },
+      "expected": [
+        "inspect 输出 input_rows=11、shape_valid_rows=8、rejected_rows=3；未知客户字段本身合法，因此此时尚未拒绝。",
+        "阅读 read_orders/validate_row：UTF-8、精确表头、严格整数、合法日期、状态枚举；错误行保留行号及原因。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "把 8 条字段合法行当成 8 条可入库",
+          "fix": "客户存在性属于存储层检查；下一阶段接入客户注册表后会再拒绝 1 行。"
+        },
+        {
+          "symptom": "导入模块不存在",
+          "fix": "确认在项目根执行并先 apply 本阶段；starter 本来缺少核心模块。"
+        }
+      ],
+      "evidence": [
+        "记录字段检查与客户检查区别；在自己的记录中解释金额上限、非法日期与异常列数为什么必须拒绝。"
+      ],
+      "learn": [
+        "本阶段 copy_files 是完整可检查的提供者代码来源；应阅读并解释关键分支，不计独立实现。",
+        "异常文件头与单行错误的处置不同：前者拒绝整份文件，后者进入隔离集合。"
+      ]
+    },
+    {
+      "id": "04-storage",
+      "title": "04｜建立 SQLite 表、历史版本与当前指针",
+      "why": "用显式业务键和外键约束表达状态，避免覆盖旧版本导致无法解释修订。",
+      "working_directory": "my_projects/ops-data-pipeline",
+      "copy_files": [
+        "ops_pipeline/schema.sql",
+        "ops_pipeline/storage.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 04-storage",
+          ".\\.venv\\Scripts\\python.exe -c \"from ops_pipeline.storage import initialize; print(initialize('artifacts/ops.db', 'data/customers.csv'))\"",
+          ".\\.venv\\Scripts\\python.exe -c \"import sqlite3; c=sqlite3.connect('artifacts/ops.db'); print(c.execute('SELECT name FROM sqlite_master WHERE type=? ORDER BY name', ('table',)).fetchall()); print(c.execute('SELECT COUNT(*) FROM customers').fetchone()); c.close()\""
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 04-storage",
+          "./.venv/bin/python -c \"from ops_pipeline.storage import initialize; print(initialize('artifacts/ops.db', 'data/customers.csv'))\"",
+          "./.venv/bin/python -c \"import sqlite3; c=sqlite3.connect('artifacts/ops.db'); print(c.execute('SELECT name FROM sqlite_master WHERE type=? ORDER BY name', ('table',)).fetchall()); print(c.execute('SELECT COUNT(*) FROM customers').fetchone()); c.close()\""
+        ]
+      },
+      "expected": [
+        "初始化返回 initialized、customer_count=5；再次运行同一客户文件为 already_initialized。",
+        "数据库含 customers、order_versions、current_orders、ingestion_runs、quarantine、metadata。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "Customer registry differs",
+          "fix": "客户表不可随意替换；保留原库，用新数据库路径做独立实验或设计迁移，不要删除证据。"
+        }
+      ],
+      "evidence": [
+        "画出 order_id/revision 与 current_orders 的关系，并解释外键和客户文件 hash 的作用。"
+      ],
+      "learn": [
+        "源码 schema.sql 可逐条阅读，storage.py 使用参数绑定和显式事务。",
+        "SQLite 不是外部数据库服务；artifacts/ops.db 是本地生成结果，不应提交 Git。"
+      ]
+    },
+    {
+      "id": "05-load",
+      "title": "05｜在一个事务中导入并隔离坏数据",
+      "why": "把输入、接受、拒绝以及状态变化算清楚，数据库写入必须具有明确的提交边界。",
+      "working_directory": "my_projects/ops-data-pipeline",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 05-load",
+          ".\\.venv\\Scripts\\python.exe -c \"from ops_pipeline.storage import ingest; import json; print(json.dumps(ingest('artifacts/ops.db', 'data/orders_initial.csv'), indent=2))\"",
+          ".\\.venv\\Scripts\\python.exe -c \"import sqlite3; c=sqlite3.connect('artifacts/ops.db'); print(c.execute('SELECT reason, COUNT(*) FROM quarantine GROUP BY reason ORDER BY reason').fetchall()); print(c.execute('SELECT COUNT(*) FROM orders').fetchone()); c.close()\""
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 05-load",
+          "./.venv/bin/python -c \"from ops_pipeline.storage import ingest; import json; print(json.dumps(ingest('artifacts/ops.db', 'data/orders_initial.csv'), indent=2))\"",
+          "./.venv/bin/python -c \"import sqlite3; c=sqlite3.connect('artifacts/ops.db'); print(c.execute('SELECT reason, COUNT(*) FROM quarantine GROUP BY reason ORDER BY reason').fetchall()); print(c.execute('SELECT COUNT(*) FROM orders').fetchone()); c.close()\""
+        ]
+      },
+      "expected": [
+        "首次导入 input_rows=11、accepted_rows=7、rejected_rows=4、inserted_rows=7。",
+        "orders 当前视图 7 行；未知客户与字段错误均有隔离记录。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "返回 already_ingested",
+          "fix": "说明同一文件已运行过；这不是失败。若要观察首次运行，请用新数据库路径并先 init。"
+        },
+        {
+          "symptom": "少了一行却没有隔离理由",
+          "fix": "检查你的改动是否绕过 rejected 集合；所有输入行都必须能在批次统计中解释。"
+        }
+      ],
+      "evidence": [
+        "记录 11=7+4 的核算，并用 SQL 保存四种拒绝原因；写出提交和回滚的边界。"
+      ],
+      "learn": [
+        "BEGIN IMMEDIATE、commit、rollback 的作用。",
+        "一个坏字段行不等于业务版本冲突：两种异常有不同处置策略。"
+      ]
+    },
+    {
+      "id": "06-report",
+      "title": "06｜写 SQL 指标并生成可追溯报告",
+      "why": "由 SQL 明确金额口径和零值群体，用一致性快照保证多张报表来自同一个数据库状态。",
+      "working_directory": "my_projects/ops-data-pipeline",
+      "copy_files": [
+        "ops_pipeline/daily.sql",
+        "ops_pipeline/customers.sql",
+        "ops_pipeline/reporting.py",
+        "ops_pipeline/__main__.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 06-report --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -m ops_pipeline summary --db artifacts/ops.db",
+          ".\\.venv\\Scripts\\python.exe -m ops_pipeline report --db artifacts/ops.db --out artifacts/report-initial",
+          ".\\.venv\\Scripts\\python.exe -c \"from pathlib import Path; print(Path('artifacts/report-initial/manifest.json').read_text(encoding='utf-8'))\""
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 06-report --replace-with-backup",
+          "./.venv/bin/python -m ops_pipeline summary --db artifacts/ops.db",
+          "./.venv/bin/python -m ops_pipeline report --db artifacts/ops.db --out artifacts/report-initial",
+          "./.venv/bin/python -c \"from pathlib import Path; print(Path('artifacts/report-initial/manifest.json').read_text(encoding='utf-8'))\""
+        ]
+      },
+      "expected": [
+        "首次替换 starter CLI 前先比较文件；--replace-with-backup 会保留原稿在 .careergym/backups。",
+        "summary 为 current_order_count=7、paid_order_count=4、paid_value_cents=23500；报告含 HTML、daily.csv、customers.csv、quarantine.csv、manifest.json。",
+        "用浏览器打开 artifacts/report-initial/index.html；客户 CSV 包含没有订单的 C005。manifest 含输入文件、SQL 与逻辑数据 hash。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "输出目录已存在",
+          "fix": "报告不会覆盖既有交付物；使用 artifacts/report-initial-rerun 等新名称。"
+        },
+        {
+          "symptom": "结果遗漏零付费客户",
+          "fix": "检查 customers.sql 是否以客户表 LEFT JOIN 订单；WHERE 条件放错会把 LEFT JOIN 变成内连接效果。"
+        }
+      ],
+      "evidence": [
+        "保存报告与 manifest；手动核对 23500、C005 零值行、退款口径；记录源文件 hash 与 SQL hash。"
+      ],
+      "learn": [
+        "先阅读当前 starter CLI 与 reference CLI，再接受有备份的替换；复制本身不算自己编程。",
+        "sum 的分母与 paid 数量、订单原始日期分组、退款与 paid 排除的差别。",
+        "HTML 转义与 CSV 公式文本防护也是交付质量。"
+      ]
+    },
+    {
+      "id": "07-replay",
+      "title": "07｜复跑同一批次并证明幂等",
+      "why": "每天重复收到相同文件是常见故障；证明重放没有重复算单，而不是只检查命令返回成功。",
+      "working_directory": "my_projects/ops-data-pipeline",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 07-replay",
+          ".\\.venv\\Scripts\\python.exe -m ops_pipeline ingest --db artifacts/ops.db --input data/orders_initial.csv",
+          ".\\.venv\\Scripts\\python.exe -m ops_pipeline summary --db artifacts/ops.db",
+          ".\\.venv\\Scripts\\python.exe -c \"import sqlite3; c=sqlite3.connect('artifacts/ops.db'); print({t:c.execute('SELECT COUNT(*) FROM '+t).fetchone()[0] for t in ('ingestion_runs','order_versions','quarantine')}); c.close()\""
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 07-replay",
+          "./.venv/bin/python -m ops_pipeline ingest --db artifacts/ops.db --input data/orders_initial.csv",
+          "./.venv/bin/python -m ops_pipeline summary --db artifacts/ops.db",
+          "./.venv/bin/python -c \"import sqlite3; c=sqlite3.connect('artifacts/ops.db'); print({t:c.execute('SELECT COUNT(*) FROM '+t).fetchone()[0] for t in ('ingestion_runs','order_versions','quarantine')}); c.close()\""
+        ]
+      },
+      "expected": [
+        "返回 already_ingested；付费总额仍为 23500。",
+        "ingestion_runs=1、order_versions=7、quarantine=4，重放不增加批次或隔离行。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "重放后数量增加",
+          "fix": "检查 hash 查询是否发生在写事务中；只比较文件名不足以满足本项目契约。"
+        }
+      ],
+      "evidence": [
+        "保存复跑前后指标及三张表行数；用自己的话说明为什么同字节改名仍是同一批次。"
+      ],
+      "learn": [
+        "这里只用文件 SHA-256 作为单来源批次身份；不同业务批次却同内容会被视为重放。",
+        "没有完整 source_system/batch_id、raw 落地恢复、水位协议，不能据此宣称完成那些能力。"
+      ]
+    },
+    {
+      "id": "08-rollback",
+      "title": "08｜故意触发版本冲突并核对整批回滚",
+      "why": "输入中的前一行已经有效写入后，后面发现同版本不同内容，必须撤销整个未提交批次。",
+      "working_directory": "my_projects/ops-data-pipeline",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 08-rollback",
+          ".\\.venv\\Scripts\\python.exe -m ops_pipeline ingest --db artifacts/ops.db --input data/orders_conflict.csv",
+          "$LASTEXITCODE",
+          ".\\.venv\\Scripts\\python.exe -m ops_pipeline summary --db artifacts/ops.db",
+          ".\\.venv\\Scripts\\python.exe -c \"import sqlite3; c=sqlite3.connect('artifacts/ops.db'); print(c.execute('SELECT COUNT(*) FROM orders WHERE order_id=?', ('ORD-009',)).fetchone()); print(c.execute('SELECT COUNT(*) FROM ingestion_runs').fetchone()); c.close()\""
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 08-rollback",
+          "./.venv/bin/python -m ops_pipeline ingest --db artifacts/ops.db --input data/orders_conflict.csv",
+          "echo $?",
+          "./.venv/bin/python -m ops_pipeline summary --db artifacts/ops.db",
+          "./.venv/bin/python -c \"import sqlite3; c=sqlite3.connect('artifacts/ops.db'); print(c.execute('SELECT COUNT(*) FROM orders WHERE order_id=?', ('ORD-009',)).fetchone()); print(c.execute('SELECT COUNT(*) FROM ingestion_runs').fetchone()); c.close()\""
+        ]
+      },
+      "expected": [
+        "第一条 ingest 故意失败：JSON error_type=VersionConflict，退出码 2；继续后面的检查。",
+        "paid_value_cents 仍 23500；ORD-009 不存在；ingestion_runs 仍 1，失败批次没有留下假成功记录。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "把退出码 2 当成课程不可运行",
+          "fix": "此处就是设计的反例；如果冲突命令返回 0 才需要修复。"
+        },
+        {
+          "symptom": "ORD-009 残留",
+          "fix": "说明逐行提交破坏批次原子性；恢复 commit 只在整个批次验证处理结束后执行。"
+        }
+      ],
+      "evidence": [
+        "记录实际非零退出码、错误 JSON、ORD-009 为 0 与回滚前后指标一致的输出。"
+      ],
+      "learn": [
+        "命令失败、运行证据和业务失败应区分。",
+        "同 revision 重复相同内容可幂等；同 revision 内容不同必须阻止静默覆写。"
+      ]
+    },
+    {
+      "id": "09-corrections",
+      "title": "09｜处理迟到修订并比较报告",
+      "why": "当前指标会被合法高版本修订改变；同时保留过去版本便于解释变化。",
+      "working_directory": "my_projects/ops-data-pipeline",
+      "copy_files": [],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 09-corrections",
+          ".\\.venv\\Scripts\\python.exe -m ops_pipeline ingest --db artifacts/ops.db --input data/orders_corrections.csv",
+          ".\\.venv\\Scripts\\python.exe -m ops_pipeline summary --db artifacts/ops.db",
+          ".\\.venv\\Scripts\\python.exe -m ops_pipeline report --db artifacts/ops.db --out artifacts/report-corrected",
+          ".\\.venv\\Scripts\\python.exe -c \"import sqlite3; c=sqlite3.connect('artifacts/ops.db'); print(c.execute('SELECT order_id, revision, status, amount_cents FROM order_versions ORDER BY order_id, revision').fetchall()); c.close()\""
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 09-corrections",
+          "./.venv/bin/python -m ops_pipeline ingest --db artifacts/ops.db --input data/orders_corrections.csv",
+          "./.venv/bin/python -m ops_pipeline summary --db artifacts/ops.db",
+          "./.venv/bin/python -m ops_pipeline report --db artifacts/ops.db --out artifacts/report-corrected",
+          "./.venv/bin/python -c \"import sqlite3; c=sqlite3.connect('artifacts/ops.db'); print(c.execute('SELECT order_id, revision, status, amount_cents FROM order_versions ORDER BY order_id, revision').fetchall()); c.close()\""
+        ]
+      },
+      "expected": [
+        "本批 updated_rows=3、inserted_rows=1；当前 8 笔订单、5 笔 paid、21400 cents。",
+        "历史表 11 行；解释 23500 + 1000 + 3000 - 7000 + 900 = 21400。",
+        "refunded 原额会单独列示，但不在 paid 金额里重复扣减。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "金额写成 14400",
+          "fix": "退款状态已从 paid 排除，不能再扣一次 7000。"
+        },
+        {
+          "symptom": "新报告还是旧结果",
+          "fix": "确认报告读取同一个 artifacts/ops.db，且导入命令已成功提交。"
+        }
+      ],
+      "evidence": [
+        "保存新旧报告、差异表和逐订单解释；标注这是合成场景，不是经营改善。"
+      ],
+      "learn": [
+        "业务版本先后与文件到达先后不同；低版本晚到不应覆盖高版本。",
+        "有历史表不等于已经实现历史截止报告；as-of 是最后独立任务。"
+      ]
+    },
+    {
+      "id": "10-tests",
+      "title": "10｜运行反例测试与完整命令验收",
+      "why": "用错误反例检验事务、数据质量、报表口径和输出安全，并从全新目录重复完整流程。",
+      "working_directory": "my_projects/ops-data-pipeline",
+      "copy_files": [
+        "tests/test_pipeline.py",
+        "tools/verify_project.py"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 10-tests",
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v",
+          ".\\.venv\\Scripts\\python.exe tools/verify_project.py",
+          ".\\.venv\\Scripts\\python.exe -m ops_pipeline verify --db artifacts/ops.db"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 10-tests",
+          "./.venv/bin/python -m unittest discover -s tests -v",
+          "./.venv/bin/python tools/verify_project.py",
+          "./.venv/bin/python -m ops_pipeline verify --db artifacts/ops.db"
+        ]
+      },
+      "expected": [
+        "参考基线有 20 个 unittest；实际输出应全部通过。不是读取一个写死的 passed.json。",
+        "verify_project.py 真实调用 10 次 CLI，包含预期失败、幂等与修订，写 artifacts/verification/latest.json 和 HTML。",
+        "数据库校验返回 ok=true；实际数量以你的当前输出记录为准，不能复制开发者测试记录当成自己的。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "测试发现 0 个",
+          "fix": "确认 tests/test_pipeline.py 存在且 cwd 是当前项目；0 tests 不是完成。"
+        },
+        {
+          "symptom": "失败但想删除断言",
+          "fix": "先复现根因；尤其保留错误反例。更改业务契约时要同步解释与新增反例。"
+        }
+      ],
+      "evidence": [
+        "保存实际完整测试日志、CLI 验证 JSON；写出至少 3 个反例为什么重要，并选一个修改输入观察失败原因。"
+      ],
+      "learn": [
+        "测试包含未知客户、坏 CSV、版本冲突回滚、低版本晚到、零值客户、HTML 转义和公式文本。",
+        "这些测试由提供者编写；运行通过只能证明基线可运行，不能证明你独立掌握。"
+      ]
+    },
+    {
+      "id": "11-handoff",
+      "title": "11｜交付审查、署名、持续集成与 GitHub 准备",
+      "why": "把可运行目录变成他人能复现的项目；将事实、来源、限制及自己做了什么写清楚。",
+      "working_directory": "my_projects/ops-data-pipeline",
+      "copy_files": [
+        "README.md",
+        "README.zh-CN.md",
+        "docs/acceptance.md",
+        "docs/evidence_log.md",
+        "docs/contribution.md",
+        ".github/workflows/verify.yml"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 11-handoff --replace-with-backup",
+          ".\\.venv\\Scripts\\python.exe -c \"from pathlib import Path; print(Path('docs/acceptance.md').read_text(encoding='utf-8'))\"",
+          ".\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v",
+          ".\\.venv\\Scripts\\python.exe tools/verify_project.py"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 11-handoff --replace-with-backup",
+          "./.venv/bin/python -c \"from pathlib import Path; print(Path('docs/acceptance.md').read_text(encoding='utf-8'))\"",
+          "./.venv/bin/python -m unittest discover -s tests -v",
+          "./.venv/bin/python tools/verify_project.py"
+        ]
+      },
+      "expected": [
+        "先比较 starter README；替换前备份留在 .careergym/backups；自己的实验结论写 docs/contribution.md，不覆盖为他人工作。",
+        "逐项检查 acceptance；README/署名/数据来源齐全；.gitignore 排除 .venv、数据库、运行产物和私有数据。",
+        "CI 已配置 Ubuntu/Windows × Python 3.11/3.12；只有你自己的远端 Actions 成功才可声称对应组合通过。",
+        "发布前先完成下阶段独立改动，然后使用 CareerGym 的 GitHub 发布手册检查 diff、实际证据和可见范围；本阶段不自动提交或推送。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "担心参考覆盖自己已写的 README",
+          "fix": "先读取并另存自己的变更，审查差异后才执行带备份 apply；不要反复盲目 apply 已修改阶段。"
+        },
+        {
+          "symptom": "仅有本地测试却写 CI 通过",
+          "fix": "将说明改成 CI configured；实际远端运行成功后再填写链接和状态。"
+        }
+      ],
+      "evidence": [
+        "自己填写 evidence_log 与 contribution；保存交付 checklist 逐项结果、源码 diff、实际环境；有失败项就保留未完成。"
+      ],
+      "learn": [
+        "备份目录不是独立成果；必须审查并解释差异。",
+        "简历可引用可复现功能和自己的修改，不能捏造企业使用、ROI 或生产规模。"
+      ]
+    },
+    {
+      "id": "12-independent",
+      "title": "12｜独立实现历史截止报告并接受人工评审",
+      "why": "通过一个参考代码尚未实现的变化证明自己能理解、设计、修改、测试和说明。",
+      "working_directory": "my_projects/ops-data-pipeline",
+      "copy_files": [
+        "docs/independent_change.md"
+      ],
+      "commands": {
+        "powershell": [
+          "py -3 ../../tools/portfolio.py apply --project . --phase 12-independent",
+          ".\\.venv\\Scripts\\python.exe -c \"from pathlib import Path; print(Path('docs/independent_change.md').read_text(encoding='utf-8'))\"",
+          ".\\.venv\\Scripts\\python.exe -m ops_pipeline report --help"
+        ],
+        "posix": [
+          "python3 ../../tools/portfolio.py apply --project . --phase 12-independent",
+          "./.venv/bin/python -c \"from pathlib import Path; print(Path('docs/independent_change.md').read_text(encoding='utf-8'))\"",
+          "./.venv/bin/python -m ops_pipeline report --help"
+        ]
+      },
+      "expected": [
+        "当前 --help 没有 --as-of-run：这项尚未实现，不提供答案。",
+        "先写设计和会失败的新测试，再自己实现；验收由 below independent_change 条件和人工审查决定。",
+        "最终用自己的修改重新运行原有测试及新增反例，更新署名、README、验收记录后再发布。"
+      ],
+      "troubleshooting": [
+        {
+          "symptom": "只复制参考就想勾选独立完成",
+          "fix": "保持未完成；必须提交独立 diff、先失败后通过的测试和截止报告对比。"
+        },
+        {
+          "symptom": "用 order_date 过滤替代批次可见性",
+          "fix": "这是错误边界；同一天订单可以晚到，要用首次已提交批次与版本可见性推导。"
+        }
+      ],
+      "evidence": [
+        "设计说明、自己的代码 diff、新增反例的失败/成功日志、run1 与 run2 报告对比、人工 review 结论。"
+      ],
+      "learn": [
+        "截止点、可见版本、跨报表一致性；新增功能必须保留原默认行为。",
+        "自动验证只检验提供者基线，绝不会自动认定本阶段或整门课程掌握。"
+      ]
+    }
+  ],
+  "independent_change": {
+    "title": "独立增加 --as-of-run 历史截止报告",
+    "brief": "参考实现只有当前快照。自行设计并实现 report --as-of-run <run_id>，按当时已提交批次重建各订单可见的最大版本；不提供 SQL 或实现答案。",
+    "acceptance": [
+      "保留无参数当前报告行为；原基线测试继续通过。",
+      "导入两批后 cutoff=1 为 7/4/23500；cutoff=2 为 8/5/21400。",
+      "非法/未知 cutoff 非零退出且没有半成品报告目录。",
+      "低版本迟到不替换可见高版本；晚到的新订单即使 order_date 很早也不泄漏到过去。",
+      "日报、客户、隔离记录、manifest 来源及指标说明使用同一 cutoff；解释客户表不变假设。",
+      "新增测试先在未实现基线上失败、实现后通过；人工核对设计、SQL、CLI、实际差异与证据。"
+    ],
+    "evidence": [
+      "自己的设计说明与 commit diff。",
+      "新增反例实际失败/通过日志，不能只写 expected。",
+      "两个截止点实际报告和人工 review 记录。",
+      "更新 docs/contribution.md、AUTHORSHIP.md 与 README，保留参考来源。"
+    ],
+    "answer_provided": false
+  },
+  "cv": {
+    "safe_after_independent_work": [
+      "Extended a guided Python/SQLite operations pipeline with point-in-time reporting by committed ingestion batch; validated revision visibility, idempotent replay and atomic conflict rollback using synthetic fixtures.",
+      "Built reproducible SQL/CSV/HTML reports for synthetic order data and documented data-quality quarantine, source fingerprints and tested metric definitions. Replace this sentence with the exact parts you independently implemented and verified."
+    ],
+    "must_not_claim": [
+      "Production deployment, employer/client adoption, cost/revenue improvement or dataset scale that was not measured.",
+      "Entirely independently authored reference code or provider tests.",
+      "A remote CI pass before running GitHub Actions.",
+      "Complete multi-source event ingestion, raw recovery, watermarks or full Q062 coverage.",
+      "Historical as-of functionality before the independent task is actually implemented and reviewed."
+    ]
+  },
+  "verification": {
+    "commands": [
+      [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      [
+        "tools/verify_project.py"
+      ]
+    ],
+    "expected_artifacts": [
+      "artifacts/verification/latest.json",
+      "artifacts/verification/index.html"
+    ]
+  }
+}

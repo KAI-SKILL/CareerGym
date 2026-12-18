@@ -1,0 +1,11 @@
+shift_id,employee_id,site_id,minutes,status,notes
+S001,E001,SITE-A,60,completed,"training, synthetic"
+S002,E001,SITE-B,30,completed,"line one
+line two"
+S003,E002,SITE-A,90,cancelled,retained for audit
+S004,E003,SITE-B,-1,completed,invalid first
+S004,E003,SITE-B,45,completed,valid retry
+S002,E004,SITE-A,20,completed,duplicate id
+S005,E004,SITE-A,10,,empty status
+
+S006,E005,SITE-A,0,completed,zero actual minutes

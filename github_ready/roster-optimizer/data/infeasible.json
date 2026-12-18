@@ -1,0 +1,43 @@
+{
+  "schema_version": "roster-v1",
+  "enabled_rules": [
+    "qualification",
+    "availability",
+    "coverage",
+    "no_overlap",
+    "max_assignments"
+  ],
+  "cost_unit": "synthetic_point",
+  "shift_types": [
+    "day",
+    "night"
+  ],
+  "employees": [
+    {
+      "id": "A",
+      "qualifications": [
+        "day"
+      ],
+      "available_slots": [
+        "exclusive"
+      ],
+      "max_assignments": 1,
+      "costs": {
+        "exclusive": 1
+      }
+    }
+  ],
+  "slots": [
+    {
+      "id": "exclusive",
+      "type": "night",
+      "start": "2026-01-05T01:00:00+00:00",
+      "end": "2026-01-05T02:00:00+00:00",
+      "coverage": 1
+    }
+  ],
+  "metadata": {
+    "synthetic": true,
+    "description": "Night shift without a night-qualified employee is provably infeasible."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "requirements": {
+    "P-zero": {"required_headcount": 0, "capacity": 1},
+    "P-none": {"required_headcount": 2, "capacity": 3},
+    "P-partial": {"required_headcount": 2, "capacity": 3},
+    "P-over-demand": {"required_headcount": 1, "capacity": 3},
+    "P-over-capacity": {"required_headcount": 1, "capacity": 1},
+    "P-cancelled": {"required_headcount": 1, "capacity": 2}
+  },
+  "assignments": [
+    {"assignment_id": "A1", "shift_id": "P-partial", "employee_id": "E001", "status": "active"},
+    {"assignment_id": "A2", "shift_id": "P-over-demand", "employee_id": "E001", "status": "active"},
+    {"assignment_id": "A3", "shift_id": "P-over-demand", "employee_id": "E002", "status": "active"},
+    {"assignment_id": "A4", "shift_id": "P-over-capacity", "employee_id": "E001", "status": "active"},
+    {"assignment_id": "A5", "shift_id": "P-over-capacity", "employee_id": "E002", "status": "active"},
+    {"assignment_id": "A6", "shift_id": "P-cancelled", "employee_id": "E001", "status": "cancelled"}
+  ]
+}

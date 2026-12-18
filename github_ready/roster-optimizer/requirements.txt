@@ -1,0 +1,3 @@
+# Direct runtime dependency pinned to the actually tested release.
+# Transitive packages are resolved by pip; record pip freeze for each environment.
+ortools==9.15.6755

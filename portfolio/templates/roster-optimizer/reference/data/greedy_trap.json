@@ -1,0 +1,68 @@
+{
+  "schema_version": "roster-v1",
+  "enabled_rules": [
+    "qualification",
+    "availability",
+    "coverage",
+    "no_overlap",
+    "max_assignments"
+  ],
+  "cost_unit": "synthetic_point",
+  "shift_types": [
+    "day",
+    "night"
+  ],
+  "employees": [
+    {
+      "id": "A",
+      "qualifications": [
+        "day",
+        "night"
+      ],
+      "available_slots": [
+        "flex",
+        "exclusive"
+      ],
+      "max_assignments": 1,
+      "costs": {
+        "flex": 1,
+        "exclusive": 1
+      }
+    },
+    {
+      "id": "B",
+      "qualifications": [
+        "day"
+      ],
+      "available_slots": [
+        "flex",
+        "exclusive"
+      ],
+      "max_assignments": 1,
+      "costs": {
+        "flex": 2,
+        "exclusive": 2
+      }
+    }
+  ],
+  "slots": [
+    {
+      "id": "flex",
+      "type": "day",
+      "start": "2026-01-05T00:00:00+00:00",
+      "end": "2026-01-05T01:00:00+00:00",
+      "coverage": 1
+    },
+    {
+      "id": "exclusive",
+      "type": "night",
+      "start": "2026-01-05T01:00:00+00:00",
+      "end": "2026-01-05T02:00:00+00:00",
+      "coverage": 1
+    }
+  ],
+  "metadata": {
+    "synthetic": true,
+    "description": "Flexible first, exclusive second. Greedy A/flex fails; B/flex and A/exclusive cost 3."
+  }
+}

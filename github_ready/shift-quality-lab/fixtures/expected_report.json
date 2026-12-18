@@ -1,0 +1,141 @@
+{
+  "accepted": [
+    {
+      "shift_id": "S001",
+      "employee_id": "E001",
+      "site_id": "SITE-A",
+      "minutes": 60,
+      "status": "completed",
+      "notes": "training, synthetic",
+      "source": {
+        "record": 1,
+        "physical_start": 2,
+        "physical_end": 2
+      }
+    },
+    {
+      "shift_id": "S002",
+      "employee_id": "E001",
+      "site_id": "SITE-B",
+      "minutes": 30,
+      "status": "completed",
+      "notes": "line one\nline two",
+      "source": {
+        "record": 2,
+        "physical_start": 3,
+        "physical_end": 4
+      }
+    },
+    {
+      "shift_id": "S003",
+      "employee_id": "E002",
+      "site_id": "SITE-A",
+      "minutes": 90,
+      "status": "cancelled",
+      "notes": "retained for audit",
+      "source": {
+        "record": 3,
+        "physical_start": 5,
+        "physical_end": 5
+      }
+    },
+    {
+      "shift_id": "S004",
+      "employee_id": "E003",
+      "site_id": "SITE-B",
+      "minutes": 45,
+      "status": "completed",
+      "notes": "valid retry",
+      "source": {
+        "record": 5,
+        "physical_start": 7,
+        "physical_end": 7
+      }
+    },
+    {
+      "shift_id": "S006",
+      "employee_id": "E005",
+      "site_id": "SITE-A",
+      "minutes": 0,
+      "status": "completed",
+      "notes": "zero actual minutes",
+      "source": {
+        "record": 9,
+        "physical_start": 11,
+        "physical_end": 11
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "record": 4,
+      "code": "MINUTES",
+      "row": {
+        "shift_id": "S004",
+        "employee_id": "E003",
+        "site_id": "SITE-B",
+        "minutes": "-1",
+        "status": "completed",
+        "notes": "invalid first",
+        "source": {
+          "record": 4,
+          "physical_start": 6,
+          "physical_end": 6
+        }
+      }
+    },
+    {
+      "record": 6,
+      "code": "DUPLICATE_SHIFT",
+      "row": {
+        "shift_id": "S002",
+        "employee_id": "E004",
+        "site_id": "SITE-A",
+        "minutes": 20,
+        "status": "completed",
+        "notes": "duplicate id",
+        "source": {
+          "record": 6,
+          "physical_start": 8,
+          "physical_end": 8
+        }
+      }
+    },
+    {
+      "record": 7,
+      "code": "STATUS",
+      "row": {
+        "shift_id": "S005",
+        "employee_id": "E004",
+        "site_id": "SITE-A",
+        "minutes": 10,
+        "status": "",
+        "notes": "empty status",
+        "source": {
+          "record": 7,
+          "physical_start": 9,
+          "physical_end": 9
+        }
+      }
+    },
+    {
+      "record": 8,
+      "code": "IDENTIFIER",
+      "row": {
+        "source": {
+          "record": 8,
+          "physical_start": 10,
+          "physical_end": 10
+        },
+        "minutes": null
+      }
+    }
+  ],
+  "summary": {
+    "accepted_count": 5,
+    "rejected_count": 4,
+    "completed_count": 4,
+    "cancelled_count": 1,
+    "worked_minutes": 135
+  }
+}

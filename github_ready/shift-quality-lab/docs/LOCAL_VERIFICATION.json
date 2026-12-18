@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "project_id": "shift-quality-lab",
+  "at": "2026-11-16T10:57:47.538965+00:00",
+  "status": "passed",
+  "source_digest": "a6d4bdb9e70a2366af41c8670f59efd1004ff6fbc4598b07a3b1d8d5b6a5f8bd",
+  "platform": "linux",
+  "learner_mastery": false,
+  "independent_change_verified": false,
+  "github_uploaded": false,
+  "github_ci_verified": false,
+  "commands": [
+    {
+      "argv": [
+        "tools/verify_project.py"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "seconds": 34.072
+    }
+  ],
+  "meaning": "提供材料在此开发环境的真实验收；没有证明用户独立完成、真实业务收益或远端CI通过。"
+}

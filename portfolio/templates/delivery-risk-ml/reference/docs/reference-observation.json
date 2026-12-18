@@ -1,0 +1,282 @@
+{
+  "kind": "provider_reference_engineering_observation",
+  "learner_independent_work": false,
+  "synthetic": true,
+  "observed_at_utc": "2026-11-16T08:07:55.358736+00:00",
+  "platform": "Linux",
+  "python": "3.12.14",
+  "tests": {
+    "run": 19,
+    "result": "passed"
+  },
+  "dataset": {
+    "dataset_sha256": "8807a9393042c1ca6895f1cdccf40da45d5066acd6527172c7cb36da3bbf8bf0",
+    "rows": 900,
+    "features": [
+      "distance_km",
+      "weight_kg",
+      "booked_hour",
+      "carrier_backlog",
+      "promised_days",
+      "service_level",
+      "region"
+    ],
+    "excluded_post_outcome": [
+      "actual_transit_days",
+      "delayed",
+      "label_available_at"
+    ],
+    "splits": {
+      "train": {
+        "rows": 535,
+        "start": "2024-01-01",
+        "end": "2025-06-19",
+        "window_rows": 540,
+        "label_cutoff": "2025-06-23",
+        "waiting_for_labels": [
+          "SYN-0534",
+          "SYN-0537",
+          "SYN-0538",
+          "SYN-0539",
+          "SYN-0540"
+        ],
+        "positive": 166,
+        "negative": 369
+      },
+      "validation": {
+        "rows": 177,
+        "start": "2025-06-24",
+        "end": "2025-12-17",
+        "window_rows": 180,
+        "label_cutoff": "2025-12-20",
+        "waiting_for_labels": [
+          "SYN-0718",
+          "SYN-0719",
+          "SYN-0720"
+        ],
+        "positive": 59,
+        "negative": 118
+      },
+      "holdout": {
+        "rows": 180,
+        "start": "2025-12-21",
+        "end": "2026-06-18",
+        "window_rows": 180,
+        "label_cutoff": "2026-07-01",
+        "waiting_for_labels": [],
+        "positive": 74,
+        "negative": 106
+      }
+    }
+  },
+  "metrics": {
+    "threshold_selection": {
+      "dataset": "validation",
+      "objective": "f1",
+      "candidates": [
+        {
+          "threshold": 0.05,
+          "f1": 0.5370370370370371
+        },
+        {
+          "threshold": 0.1,
+          "f1": 0.5729166666666666
+        },
+        {
+          "threshold": 0.15,
+          "f1": 0.5853658536585366
+        },
+        {
+          "threshold": 0.2,
+          "f1": 0.5733333333333334
+        },
+        {
+          "threshold": 0.25,
+          "f1": 0.5633802816901409
+        },
+        {
+          "threshold": 0.3,
+          "f1": 0.5714285714285714
+        },
+        {
+          "threshold": 0.35,
+          "f1": 0.5641025641025641
+        },
+        {
+          "threshold": 0.4,
+          "f1": 0.5555555555555556
+        },
+        {
+          "threshold": 0.45,
+          "f1": 0.5436893203883495
+        },
+        {
+          "threshold": 0.5,
+          "f1": 0.4782608695652174
+        },
+        {
+          "threshold": 0.55,
+          "f1": 0.46511627906976744
+        },
+        {
+          "threshold": 0.6,
+          "f1": 0.40963855421686746
+        },
+        {
+          "threshold": 0.65,
+          "f1": 0.38961038961038963
+        },
+        {
+          "threshold": 0.7,
+          "f1": 0.20588235294117646
+        },
+        {
+          "threshold": 0.75,
+          "f1": 0.18181818181818182
+        },
+        {
+          "threshold": 0.8,
+          "f1": 0.125
+        },
+        {
+          "threshold": 0.85,
+          "f1": 0.03333333333333333
+        },
+        {
+          "threshold": 0.9,
+          "f1": 0.0
+        },
+        {
+          "threshold": 0.95,
+          "f1": 0.0
+        }
+      ],
+      "tie_break": "closest to 0.5, then higher threshold",
+      "selected": 0.15
+    },
+    "validation_model": {
+      "rows": 177,
+      "threshold": 0.15,
+      "accuracy": 0.615819209039548,
+      "precision": 0.45714285714285713,
+      "recall": 0.8135593220338984,
+      "f1": 0.5853658536585366,
+      "roc_auc": 0.753662740591784,
+      "average_precision": 0.6207398692981002,
+      "brier": 0.18518449218799707,
+      "confusion_matrix_tn_fp_fn_tp": [
+        61,
+        57,
+        11,
+        48
+      ],
+      "denominators": {
+        "precision": 105,
+        "recall": 59,
+        "f1": 164
+      },
+      "metric_defined": {
+        "precision": true,
+        "recall": true,
+        "f1": true,
+        "roc_auc": true,
+        "average_precision": true
+      },
+      "undefined_reasons": {}
+    },
+    "holdout_model": {
+      "rows": 180,
+      "threshold": 0.15,
+      "accuracy": 0.6722222222222223,
+      "precision": 0.5663716814159292,
+      "recall": 0.8648648648648649,
+      "f1": 0.6844919786096256,
+      "roc_auc": 0.7942376338602753,
+      "average_precision": 0.7385557081712661,
+      "brier": 0.19397424492358376,
+      "confusion_matrix_tn_fp_fn_tp": [
+        57,
+        49,
+        10,
+        64
+      ],
+      "denominators": {
+        "precision": 113,
+        "recall": 74,
+        "f1": 187
+      },
+      "metric_defined": {
+        "precision": true,
+        "recall": true,
+        "f1": true,
+        "roc_auc": true,
+        "average_precision": true
+      },
+      "undefined_reasons": {}
+    },
+    "holdout_dummy_prior": {
+      "rows": 180,
+      "threshold": 0.5,
+      "accuracy": 0.5888888888888889,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "average_precision": 0.4111111111111111,
+      "brier": 0.25226560301239315,
+      "confusion_matrix_tn_fp_fn_tp": [
+        106,
+        0,
+        74,
+        0
+      ],
+      "denominators": {
+        "precision": 0,
+        "recall": 74,
+        "f1": 74
+      },
+      "metric_defined": {
+        "precision": false,
+        "recall": true,
+        "f1": true,
+        "roc_auc": true,
+        "average_precision": true
+      },
+      "undefined_reasons": {
+        "precision": "zero denominator"
+      }
+    },
+    "holdout_tuned": false,
+    "production_validated": false
+  },
+  "parameters": {
+    "model": "LogisticRegression",
+    "max_iter": 1000,
+    "random_state": 17,
+    "threshold_policy": "validation F1 on fixed 0.05..0.95 grid"
+  },
+  "versions": {
+    "scikit-learn": "1.8.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "source_sha256": {
+    "__init__.py": "bbc3e3bb46cb2c0a11efec7149cd1250354f26c91b5ee88f49efa2e45a23291f",
+    "__main__.py": "28fa693ff97df3ab93c4e6a498d23d2ca3e6d12710fc208c40cba6e5ad66b8fd",
+    "data.py": "66b32dbb94c6b70889e70eeadc5f68ed268210137878ec86955bb5ddc857f574",
+    "model.py": "aecd8f24701d8a22982184ccb7ae65ae303822e0497422a7d6d1ea8299c4717b",
+    "report.py": "6483942617cc52254e1c8d2d4ea544704a1b52406e1d66f4a74d14ef89a07466",
+    "workflow.py": "ead3877473383a1ec3057eea5a0386a792524b7a1fbd4764ed15b17cf7c5caa3"
+  },
+  "reload_predictions_identical": true,
+  "limitations": [
+    "Synthetic teaching data; no real commercial inference.",
+    "This observation is not a learner execution record.",
+    "Windows workflow configured; Windows execution not observed here.",
+    "A viewed holdout must not become a tuning set.",
+    "GitHub Actions results require a real remote run."
+  ]
+}

@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.careergym/
+runtime/
+artifacts/
+evidence/
+.env
+.env.*
+*.log
+*.dump
+LOCAL_VERIFICATION.json

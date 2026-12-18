@@ -1,0 +1,46 @@
+{
+  "checked_on": "2026-11-16",
+  "scope": "Primary documentation informs APIs and contracts; no source claims learner completion.",
+  "sources": [
+    {
+      "title": "Python CSV",
+      "url": "https://docs.python.org/3/library/csv.html",
+      "used_for": "newline handling, quoting, record vs physical line location"
+    },
+    {
+      "title": "Python os",
+      "url": "https://docs.python.org/3/library/os.html#os.replace",
+      "used_for": "atomic publication primitives and filesystem limitations"
+    },
+    {
+      "title": "Python deepcopy",
+      "url": "https://docs.python.org/3.12/library/copy.html",
+      "used_for": "nested mutable fixture isolation"
+    },
+    {
+      "title": "pytest fixtures",
+      "url": "https://docs.pytest.org/en/stable/how-to/fixtures.html",
+      "used_for": "function fixtures and dependency injection"
+    },
+    {
+      "title": "pytest tmp_path",
+      "url": "https://docs.pytest.org/en/stable/how-to/tmp_path.html",
+      "used_for": "per-test temporary paths; pytest may retain recent temporary roots for diagnosis, fresh paths prevent reuse"
+    },
+    {
+      "title": "pytest parameterization",
+      "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+      "used_for": "separate boundary test cases"
+    },
+    {
+      "title": "pytest exit codes",
+      "url": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+      "used_for": "distinguish failed assertions from collection/environment errors"
+    },
+    {
+      "title": "Git ignore",
+      "url": "https://git-scm.com/docs/gitignore",
+      "used_for": "ignoring does not untrack already tracked files"
+    }
+  ]
+}
